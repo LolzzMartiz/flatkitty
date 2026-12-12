@@ -1,7 +1,7 @@
 # FlatSplit SaaS image. python slim is multi-arch, so this builds natively on an Oracle A1 (arm64) VM.
 #   docker build -t flatsplit .                  # web + worker (default target)
 #   docker build -t flatsplit-backup --target backup .
-FROM python:3.12-slim AS base
+FROM python:3.13-slim AS base
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1 \
     TZ=Asia/Kolkata FLATSPLIT_MODE=saas FLATSPLIT_DATA=/data FLATSPLIT_SECRETS_DIR=/data/secrets \
     FLATSPLIT_HOST=0.0.0.0 FLATSPLIT_PORT=8000
