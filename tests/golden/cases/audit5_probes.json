@@ -1,0 +1,214 @@
+[
+ {
+  "id": "a5_e01",
+  "tags": [
+   "audit5"
+  ],
+  "msg": {
+   "sender": "ICICI Bank <alerts@icicibank.com>",
+   "subject": "Transaction alert",
+   "date": "2026-12-06T15:00+05:30",
+   "text": "Dear Customer, your ICICI Bank Debit Card XX9988 has been used for a transaction of INR 500.00 on Dec 06, 2026 at 15:00:11. Info: AMAZON PAY INDIA PRIVA."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "amount": 50000,
+   "direction": "out"
+  }
+ },
+ {
+  "id": "a5_e02",
+  "tags": [
+   "audit5"
+  ],
+  "msg": {
+   "sender": "Amazon Pay <no-reply@amazonpay.in>",
+   "subject": "Money added to your Amazon Pay balance",
+   "date": "2026-12-06T15:01+05:30",
+   "text": "Rs 500.00 has been added to your Amazon Pay balance using your ICICI Bank Debit Card ending 9988."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "transfer"
+  }
+ },
+ {
+  "id": "a5_e07",
+  "tags": [
+   "audit5"
+  ],
+  "msg": {
+   "sender": "ICICI Bank <alerts@icicibank.com>",
+   "subject": "Transaction alert",
+   "date": "2026-12-07T20:00+05:30",
+   "text": "Dear Customer, your ICICI Bank Debit Card XX9988 has been used for a transaction of INR 649.00 on Dec 07, 2026 at 20:00:11. Info: ONE97 COMMUNICATIONS LTD"
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "amount": 64900,
+   "direction": "out"
+  }
+ },
+ {
+  "id": "a5_e08",
+  "tags": [
+   "audit5"
+  ],
+  "msg": {
+   "sender": "Paytm <no-reply@paytm.com>",
+   "subject": "Money added to your Paytm Wallet",
+   "date": "2026-12-07T19:55+05:30",
+   "text": "Rs. 649.00 has been added to your Paytm Wallet from your bank account."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "transfer"
+  }
+ },
+ {
+  "id": "a5_e09",
+  "tags": [
+   "audit5"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "You have done a UPI txn. Check details!",
+   "date": "2026-12-07T19:55+05:30",
+   "text": "Dear Customer, Rs.649.00 has been debited from account 2222 to VPA paytm-addmoney@paytm Paytm Add Money on 07-12-26. Your UPI transaction reference number is 433600000771."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "transfer",
+   "amount": 64900,
+   "direction": "out"
+  }
+ },
+ {
+  "id": "a5_e12",
+  "tags": [
+   "audit5"
+  ],
+  "msg": {
+   "sender": "Amazon <return@amazon.in>",
+   "subject": "Your refund has been processed",
+   "date": "2026-12-03T10:00+05:30",
+   "text": "Hi, we have processed a refund of Rs 499.00 for your return of order #402-5550001-5550001. The amount will be credited to your original payment method in 3-5 business days."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "amount": 49900,
+   "direction": "in"
+  }
+ },
+ {
+  "id": "a5_e13",
+  "tags": [
+   "audit5"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "Account credited",
+   "date": "2026-12-04T09:00+05:30",
+   "text": "Dear Customer, Rs.499.00 has been credited to your account 2222 by VPA amazonrefunds@apl AMAZON on 04-12-26. UPI ref 433611119001."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "amount": 49900,
+   "direction": "in"
+  }
+ },
+ {
+  "id": "a5_e16",
+  "tags": [
+   "audit5"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "Account credited",
+   "date": "2026-12-04T12:00+05:30",
+   "text": "Dear Customer, Rs.499.00 has been credited to your account 2222 by VPA rohan.refund@okaxis ROHAN VERMA on 04-12-26. UPI ref 433611119003."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "income",
+   "amount": 49900,
+   "direction": "in"
+  }
+ },
+ {
+  "id": "a5_n8",
+  "tags": [
+   "audit5"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "Account credited",
+   "date": "2026-12-04T12:00+05:30",
+   "text": "Dear Customer, Rs.350.00 has been credited to your account 2222 by VPA rahul.refund@okaxis RAHUL SHAH on 04-12-26. UPI ref 433611119101."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "income",
+   "amount": 35000,
+   "direction": "in"
+  }
+ },
+ {
+  "id": "a5_n9",
+  "tags": [
+   "audit5"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "Account credited",
+   "date": "2026-12-04T12:00+05:30",
+   "text": "Dear Customer, Rs.351.00 has been credited to your account 2222 by VPA swiggyrefunds@icici SWIGGY on 04-12-26. UPI ref 433611119102."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "amount": 35100,
+   "direction": "in"
+  }
+ },
+ {
+  "id": "a5_n10",
+  "tags": [
+   "audit5"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "Account credited",
+   "date": "2026-12-04T12:00+05:30",
+   "text": "Dear Customer, Rs.352.00 has been credited to your account 2222 by VPA flat.refunds@okicici PRIYA NAIR on 04-12-26. UPI ref 433611119103."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "income",
+   "amount": 35200,
+   "direction": "in"
+  }
+ },
+ {
+  "id": "a5_e17",
+  "tags": [
+   "audit5"
+  ],
+  "msg": {
+   "sender": "CRED <protect@cred.club>",
+   "subject": "cashback credited",
+   "date": "2026-12-05T11:00+05:30",
+   "text": "Rs 120 cashback has been credited to your bank account linked to UPI."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "income",
+   "amount": 12000,
+   "direction": "in"
+  }
+ }
+]

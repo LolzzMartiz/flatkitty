@@ -1,0 +1,22 @@
+# DRAFT: Beszel hub on micro #1 (about 60 MB), agent on every other VM.  Example only; adjust before use.
+# Hub UI stays on 127.0.0.1:8090 (ssh -L 8090:127.0.0.1:8090 micro-mon). Agents connect over WireGuard (ops/wireguard) or the VM's private IP.
+# Alerts (set in the hub UI after first login, per system): CPU > 25% avg 6 days is the reclaim-guard; also disk > 80%, RAM > 90%.
+name: flatsplit-beszel
+services:
+  hub:
+    image: henrygd/beszel:latest
+    ports: ["127.0.0.1:8090:8090"]
+    volumes: ["beszel_data:/beszel_data"]
+    mem_limit: 128m
+    restart: unless-stopped
+    logging: { driver: json-file, options: { max-size: "5m", max-file: "3" } }
+  # Agent block: copy to the monitored VM's compose file, set KEY from the hub's "Add system" dialog.
+  # agent:
+  #   image: henrygd/beszel-agent:latest
+  #   network_mode: host
+  #   volumes: ["/var/run/docker.sock:/var/run/docker.sock:ro"]
+  #   environment: { PORT: "45876", KEY: "<hub public key>" }
+  #   mem_limit: 48m
+  #   restart: unless-stopped
+volumes:
+  beszel_data:

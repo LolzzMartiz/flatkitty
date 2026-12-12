@@ -1,0 +1,115 @@
+[
+ {
+  "id": "a_hdfc_si_netflix_card",
+  "tags": [
+   "mandate",
+   "multi_currency"
+  ],
+  "msg": {
+   "sender": "alerts@hdfcbank.net",
+   "subject": "Alert : Update on your HDFC Bank Credit Card",
+   "date": "2026-12-09T09:00+05:30",
+   "text": "USD 15.99 has been debited from your HDFC Bank Credit Card ending 1111 towards NETFLIX.COM on 09 Dec, 2026 at 08:58:00."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 1599,
+   "currency": "USD",
+   "merchant": "Netflix"
+  }
+ },
+ {
+  "id": "a_axis_autopay_notice",
+  "tags": [
+   "mandate",
+   "noise"
+  ],
+  "msg": {
+   "sender": "alerts@axisbank.com",
+   "subject": "Upcoming AutoPay debit reminder",
+   "date": "2026-12-09T10:00+05:30",
+   "text": "Dear Customer, INR 199.00 will be auto-debited from your account XX1234 on 12-12-26 for SPOTIFY. Reply STOP to cancel the mandate."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "a_icici_mandate_created",
+  "tags": [
+   "mandate",
+   "noise"
+  ],
+  "msg": {
+   "sender": "ICICI Bank <customercare@icicibank.com>",
+   "subject": "Mandate registered successfully",
+   "date": "2026-12-09T11:00+05:30",
+   "text": "Your UPI AutoPay mandate for INR 649.00 per month in favour of HOTSTAR has been successfully created. UMRN ICIC0000000000789."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "a_hdfc_nach_sip",
+  "tags": [
+   "mandate"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.bank.in>",
+   "subject": "Account update for your HDFC Bank A/c",
+   "date": "2026-12-10T09:00+05:30",
+   "text": "Dear Customer, Rs. 5,000.00 has been debited from your account ending XX2222 on 10-12-26 towards NACH-DR- ICICI PRUDENTIAL MF-UMRN HDFC7000000000999. Available balance: Rs. 20,000.00"
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "investment",
+   "direction": "out",
+   "amount": 500000,
+   "mandate_ref": "HDFC7000000000999"
+  }
+ },
+ {
+  "id": "a_sbi_emi_ecs",
+  "tags": [
+   "mandate"
+  ],
+  "msg": {
+   "sender": "SBI <donotreply.sbiatm@alerts.sbi.co.in>",
+   "subject": "Transaction alert",
+   "date": "2026-12-10T10:00+05:30",
+   "text": "Your a/c no. XXXX1234 is debited for Rs.8,200.00 on 10Dec26 towards ECS/NACH mandate of BAJAJ FINANCE UMRN SBIN7000000000321."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 820000,
+   "mandate_ref": "SBIN7000000000321"
+  }
+ },
+ {
+  "id": "a_hdfc_upi_autopay_debit",
+  "tags": [
+   "mandate",
+   "upi_p2m"
+  ],
+  "msg": {
+   "sender": "alerts@hdfcbank.net",
+   "subject": "UPI Mandate: debit executed",
+   "date": "2026-12-10T11:00+05:30",
+   "text": "Dear Customer, Rs.199.00 has been debited from account 2222 to VPA spotify@axisb SPOTIFY on 10-12-26 via UPI AutoPay. Your UPI transaction reference number is 433400000051."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 19900,
+   "merchant": "Spotify"
+  }
+ }
+]

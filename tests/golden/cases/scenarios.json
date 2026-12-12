@@ -1,0 +1,16 @@
+[
+ {"id": "scn_alert_links_to_invoice", "type": "scenario", "tags": ["matching"],
+  "steps": [
+   {"email": {"sender": "Zomato <noreply@zomato.com>", "subject": "Your Zomato order from Meghana Foods", "date": "2026-11-13T21:00+05:30",
+              "text": "Thanks for ordering from Meghana Foods. Total paid ₹ 612.50 Paid via card"}},
+   {"email": {"sender": "alerts@hdfcbank.net", "subject": "Alert : Update on your HDFC Bank Credit Card", "date": "2026-11-13T20:58+05:30",
+              "text": "Rs. 612.50 has been debited from your HDFC Bank Credit Card ending 1111 towards ZOMATO on 13 Nov, 2026 at 20:57:00."}}],
+  "expect": {"counted": [["Zomato", 61250]], "linked": 1, "review": 1}},
+ {"id": "scn_two_spends_same_amount_far_apart", "type": "scenario", "tags": ["matching"],
+  "steps": [
+   {"email": {"sender": "Domino's <do-not-reply@dominos.co.in>", "subject": "Order Confirmed - Domino's Pizza", "date": "2026-11-14T13:00+05:30",
+              "text": "Your order 98765432 is confirmed. Grand Total: Rs. 499.00."}},
+   {"email": {"sender": "alerts@hdfcbank.net", "subject": "Alert : Update on your HDFC Bank Credit Card", "date": "2026-11-15T21:00+05:30",
+              "text": "Rs. 499.00 has been debited from your HDFC Bank Credit Card ending 1111 towards AMAZON on 15 Nov, 2026 at 20:59:00."}}],
+  "expect": {"counted_total": 99800, "linked": 0, "review": 1}}
+]

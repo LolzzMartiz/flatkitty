@@ -1,0 +1,116 @@
+[
+ {
+  "file": "hh0-000-hdfc_card.eml",
+  "household": 0,
+  "kind": "hdfc_card",
+  "expect_paise": 15001,
+  "auth": "mx.relay.test; dkim=pass header.d=hdfcbank.net header.s=sel; spf=pass smtp.mailfrom=alerts@hdfcbank.net; dmarc=pass header.from=hdfcbank.net",
+  "envelope": "alerts@hdfcbank.net"
+ },
+ {
+  "file": "hh0-001-sbi_card.eml",
+  "household": 0,
+  "kind": "sbi_card",
+  "expect_paise": 15274,
+  "auth": "mx.relay.test; dkim=pass header.d=sbicard.com header.s=sel; spf=pass smtp.mailfrom=onlinesbicard@sbicard.com; dmarc=pass header.from=sbicard.com",
+  "envelope": "onlinesbicard@sbicard.com"
+ },
+ {
+  "file": "hh0-002-hdfc_upi.eml",
+  "household": 0,
+  "kind": "hdfc_upi",
+  "expect_paise": 15547,
+  "auth": "mx.relay.test; dkim=pass header.d=hdfcbank.net header.s=sel; spf=pass smtp.mailfrom=alerts@hdfcbank.net; dmarc=pass header.from=hdfcbank.net",
+  "envelope": "alerts@hdfcbank.net"
+ },
+ {
+  "file": "hh0-003-zomato.eml",
+  "household": 0,
+  "kind": "zomato",
+  "expect_paise": 15820,
+  "auth": "mx.relay.test; dkim=pass header.d=zomato.com header.s=s1; spf=pass smtp.mailfrom=noreply@zomato.com; dmarc=pass header.from=zomato.com",
+  "envelope": "noreply@zomato.com"
+ },
+ {
+  "file": "hh0-004-dominos.eml",
+  "household": 0,
+  "kind": "dominos",
+  "expect_paise": 16093,
+  "auth": "mx.relay.test; dkim=pass header.d=dominos.co.in header.s=s1; spf=pass smtp.mailfrom=do-not-reply@dominos.co.in; dmarc=pass header.from=dominos.co.in",
+  "envelope": "do-not-reply@dominos.co.in"
+ },
+ {
+  "file": "hh0-005-eatsure.eml",
+  "household": 0,
+  "kind": "eatsure",
+  "expect_paise": 16366,
+  "auth": "mx.relay.test; dkim=pass header.d=eatsure.com header.s=s1; spf=pass smtp.mailfrom=noreply@eatsure.com; dmarc=pass header.from=eatsure.com",
+  "envelope": "noreply@eatsure.com"
+ },
+ {
+  "file": "hh0-006-hdfc_card.eml",
+  "household": 0,
+  "kind": "hdfc_card",
+  "expect_paise": 16639,
+  "auth": "mx.relay.test; dkim=pass header.d=hdfcbank.net header.s=sel; spf=pass smtp.mailfrom=alerts@hdfcbank.net; dmarc=pass header.from=hdfcbank.net",
+  "envelope": "alerts@hdfcbank.net"
+ },
+ {
+  "file": "hh0-007-sbi_card.eml",
+  "household": 0,
+  "kind": "sbi_card",
+  "expect_paise": 16212,
+  "auth": "mx.relay.test; dkim=pass header.d=sbicard.com header.s=sel; spf=pass smtp.mailfrom=onlinesbicard@sbicard.com; dmarc=pass header.from=sbicard.com",
+  "envelope": "onlinesbicard@sbicard.com"
+ },
+ {
+  "file": "hh0-008-hdfc_upi.eml",
+  "household": 0,
+  "kind": "hdfc_upi",
+  "expect_paise": 16485,
+  "auth": "mx.relay.test; dkim=pass header.d=hdfcbank.net header.s=sel; spf=pass smtp.mailfrom=alerts@hdfcbank.net; dmarc=pass header.from=hdfcbank.net",
+  "envelope": "alerts@hdfcbank.net"
+ },
+ {
+  "file": "hh0-009-zomato.eml",
+  "household": 0,
+  "kind": "zomato",
+  "expect_paise": 16758,
+  "auth": "mx.relay.test; dkim=pass header.d=zomato.com header.s=s1; spf=pass smtp.mailfrom=noreply@zomato.com; dmarc=pass header.from=zomato.com",
+  "envelope": "noreply@zomato.com"
+ },
+ {
+  "file": "hh0-010-dominos.eml",
+  "household": 0,
+  "kind": "dominos",
+  "expect_paise": 17031,
+  "auth": "mx.relay.test; dkim=pass header.d=dominos.co.in header.s=s1; spf=pass smtp.mailfrom=do-not-reply@dominos.co.in; dmarc=pass header.from=dominos.co.in",
+  "envelope": "do-not-reply@dominos.co.in"
+ },
+ {
+  "file": "hh0-011-eatsure.eml",
+  "household": 0,
+  "kind": "eatsure",
+  "expect_paise": 17304,
+  "auth": "mx.relay.test; dkim=pass header.d=eatsure.com header.s=s1; spf=pass smtp.mailfrom=noreply@eatsure.com; dmarc=pass header.from=eatsure.com",
+  "envelope": "noreply@eatsure.com"
+ },
+ {
+  "file": "hh0-000.sms.json",
+  "household": 0,
+  "kind": "sms",
+  "expect_paise": 20003
+ },
+ {
+  "file": "hh0-001.sms.json",
+  "household": 0,
+  "kind": "sms",
+  "expect_paise": 20094
+ },
+ {
+  "file": "hh0-002.sms.json",
+  "household": 0,
+  "kind": "sms",
+  "expect_paise": 20185
+ }
+]

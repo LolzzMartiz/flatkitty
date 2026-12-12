@@ -1,0 +1,12 @@
+/* "Needs review" panel for lifecycle links (static/lifecycle-review.js). */
+#lc-review-root { position: fixed; left: 12px; bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 40; max-width: min(360px, calc(100vw - 24px)); }
+.lc-rv { background: var(--card, #fff); color: var(--ink, #1d1b18); border: 1px solid var(--line, #e6e0d6); border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,.08); }
+.lc-rv-head { cursor: pointer; padding: 10px 14px; font-weight: 600; }
+.lc-rv-list { list-style: none; margin: 0; padding: 0 14px 10px; max-height: 50vh; overflow: auto; }
+.lc-rv-item { padding: 10px 0; border-top: 1px solid var(--line, #e6e0d6); font-size: 14px; }
+.lc-rv-merchant { font-weight: 600; margin-top: 2px; }
+.lc-rv-cand, .lc-rv-why { color: var(--muted, #6b655c); margin-top: 2px; }
+.lc-rv-why { font-size: 12px; }
+.lc-rv-acts { display: flex; gap: 8px; margin-top: 8px; }
+.lc-rv-acts button { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line, #e6e0d6); background: transparent; color: inherit; cursor: pointer; }
+.lc-rv-acts .lc-rv-yes { background: var(--ink, #1d1b18); color: var(--card, #fff); border-color: transparent; }

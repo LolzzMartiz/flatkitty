@@ -1,0 +1,150 @@
+[
+ {
+  "id": "c_hdfc_card_swiggy_inr",
+  "tags": [
+   "card"
+  ],
+  "msg": {
+   "sender": "alerts@hdfcbank.net",
+   "subject": "Alert : Update on your HDFC Bank Credit Card",
+   "date": "2026-12-05T10:00+05:30",
+   "text": "Rs. 389.00 has been debited from your HDFC Bank Credit Card ending 1111 towards SWIGGY on 05 Dec, 2026 at 09:58:00."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 38900,
+   "merchant": "Swiggy"
+  }
+ },
+ {
+  "id": "c_hdfc_card_amazon",
+  "tags": [
+   "card"
+  ],
+  "msg": {
+   "sender": "alerts@hdfcbank.net",
+   "subject": "Alert : Update on your HDFC Bank Credit Card",
+   "date": "2026-12-05T11:00+05:30",
+   "text": "Rs. 2,499.00 has been debited from your HDFC Bank Credit Card ending 1111 towards AMAZON PAY INDIA on 05 Dec, 2026 at 10:58:00."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 249900,
+   "merchant": "Amazon"
+  }
+ },
+ {
+  "id": "c_icici_card_spent",
+  "tags": [
+   "card"
+  ],
+  "msg": {
+   "sender": "credit_cards@icicibank.com",
+   "subject": "Transaction alert for your ICICI Bank Credit Card",
+   "date": "2026-12-05T12:00+05:30",
+   "text": "Dear Customer, INR 1,150.00 spent using ICICI Bank Card XX9001 on 05-Dec-26 at UBER INDIA. Avl Limit: INR 1,50,000.00."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 115000,
+   "merchant": "Uber"
+  }
+ },
+ {
+  "id": "c_icici_card_zomato",
+  "tags": [
+   "card"
+  ],
+  "msg": {
+   "sender": "credit_cards@icicibank.com",
+   "subject": "Transaction alert for your ICICI Bank Credit Card",
+   "date": "2026-12-05T13:00+05:30",
+   "text": "Dear Customer, INR 520.00 spent using ICICI Bank Card XX9001 on 05-Dec-26 at ZOMATO. Avl Limit: INR 1,48,000.00."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 52000,
+   "merchant": "Zomato"
+  }
+ },
+ {
+  "id": "c_axis_card_spent",
+  "tags": [
+   "card"
+  ],
+  "msg": {
+   "sender": "alerts@axisbank.com",
+   "subject": "Transaction alert on Axis Bank Credit Card no. XX4321",
+   "date": "2026-12-06T10:00+05:30",
+   "text": "Thank you for using your Axis Bank Credit Card no. XX4321 for INR 899.00 at MYNTRA on 06-12-26 10:00:00. Available limit INR 80,000."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 89900,
+   "merchant": "Myntra"
+  }
+ },
+ {
+  "id": "c_sbi_card_spent",
+  "tags": [
+   "card"
+  ],
+  "msg": {
+   "sender": "SBI Card <cbssbi.cardalert@sbicard.com>",
+   "subject": "Transaction alert from SBI Card",
+   "date": "2026-12-06T11:00+05:30",
+   "text": "Rs.725.00 spent on your SBI Credit Card ending 5678 at BIGBASKET on 06/12/26. Avl Limit Rs 90,000.00."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 72500,
+   "merchant": "Bigbasket"
+  }
+ },
+ {
+  "id": "c_hdfc_card_declined",
+  "tags": [
+   "card",
+   "failed"
+  ],
+  "msg": {
+   "sender": "alerts@hdfcbank.net",
+   "subject": "Transaction declined on your HDFC Bank Credit Card",
+   "date": "2026-12-06T12:00+05:30",
+   "text": "Your transaction of Rs. 4,999.00 at FLIPKART on your HDFC Bank Credit Card ending 1111 was declined due to insufficient limit."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "failed"
+  }
+ },
+ {
+  "id": "c_icici_card_ecom_otp_noise",
+  "tags": [
+   "card",
+   "noise"
+  ],
+  "msg": {
+   "sender": "credit_cards@icicibank.com",
+   "subject": "OTP for ICICI Bank Credit Card transaction",
+   "date": "2026-12-06T13:00+05:30",
+   "text": "654321 is the OTP for your ICICI Bank Credit Card XX9001 transaction of INR 1,150.00 at UBER INDIA. Valid for 10 minutes. Do not share."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ }
+]

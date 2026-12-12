@@ -1,0 +1,143 @@
+[
+ {
+  "id": "aud6_S1_leg_wallet_genuine_rescan",
+  "type": "scenario",
+  "tags": [
+   "audit6",
+   "rescan"
+  ],
+  "setup": {
+   "self_names": "Arjun Mehta"
+  },
+  "note": "card leg, wallet mail, second card leg, then rescan + reprocess: totals identical before and after; wallet pairing removed 2026-12-06; owner question later",
+  "steps": [
+   {
+    "email": {
+     "sender": "ICICI Bank <alerts@icicibank.com>",
+     "subject": "Transaction alert",
+     "date": "2026-12-06T10:00+05:30",
+     "text": "Dear Customer, your ICICI Bank Debit Card XX9988 has been used for a transaction of INR 500.00 on Dec 06, 2026 at 10:00:11. Info: AMAZON PAY INDIA PRIVA.",
+     "msg_id": "c1"
+    }
+   },
+   {
+    "email": {
+     "sender": "Amazon Pay <no-reply@amazonpay.in>",
+     "subject": "Money added to your Amazon Pay balance",
+     "date": "2026-12-06T10:05+05:30",
+     "text": "Rs 500.00 has been added to your Amazon Pay balance using your ICICI Bank Debit Card ending 9988.",
+     "msg_id": "w1"
+    }
+   },
+   {
+    "email": {
+     "sender": "ICICI Bank <alerts@icicibank.com>",
+     "subject": "Transaction alert",
+     "date": "2026-12-06T11:00+05:30",
+     "text": "Dear Customer, your ICICI Bank Debit Card XX9988 has been used for a transaction of INR 500.00 on Dec 06, 2026 at 11:00:11. Info: AMAZON PAY INDIA PRIVA.",
+     "msg_id": "c2"
+    }
+   },
+   {
+    "rescan": 1
+   },
+   {
+    "reprocess": 1
+   }
+  ],
+  "expect": {
+   "spend_total": 100000
+  }
+ },
+ {
+  "id": "aud6_S2_wallet_first_then_leg_rescan_then_new",
+  "type": "scenario",
+  "tags": [
+   "audit6",
+   "rescan"
+  ],
+  "setup": {
+   "self_names": "Arjun Mehta"
+  },
+  "note": "wallet mail, card leg, rescan, a new card leg: totals identical across the rescan; wallet pairing removed 2026-12-06; owner question later",
+  "steps": [
+   {
+    "email": {
+     "sender": "Amazon Pay <no-reply@amazonpay.in>",
+     "subject": "Money added to your Amazon Pay balance",
+     "date": "2026-12-06T10:05+05:30",
+     "text": "Rs 500.00 has been added to your Amazon Pay balance using your ICICI Bank Debit Card ending 9988.",
+     "msg_id": "w1"
+    }
+   },
+   {
+    "email": {
+     "sender": "ICICI Bank <alerts@icicibank.com>",
+     "subject": "Transaction alert",
+     "date": "2026-12-06T10:00+05:30",
+     "text": "Dear Customer, your ICICI Bank Debit Card XX9988 has been used for a transaction of INR 500.00 on Dec 06, 2026 at 10:00:11. Info: AMAZON PAY INDIA PRIVA.",
+     "msg_id": "c1"
+    }
+   },
+   {
+    "rescan": 1
+   },
+   {
+    "email": {
+     "sender": "ICICI Bank <alerts@icicibank.com>",
+     "subject": "Transaction alert",
+     "date": "2026-12-06T12:30+05:30",
+     "text": "Dear Customer, your ICICI Bank Debit Card XX9988 has been used for a transaction of INR 500.00 on Dec 06, 2026 at 12:30:11. Info: AMAZON PAY INDIA PRIVA.",
+     "msg_id": "c3"
+    }
+   }
+  ],
+  "expect": {
+   "spend_total": 100000
+  }
+ },
+ {
+  "id": "aud6_S2b_same_no_rescan",
+  "type": "scenario",
+  "tags": [
+   "audit6",
+   "rescan"
+  ],
+  "setup": {
+   "self_names": "Arjun Mehta"
+  },
+  "note": "same mails without the rescan: same total; wallet pairing removed 2026-12-06; owner question later",
+  "steps": [
+   {
+    "email": {
+     "sender": "Amazon Pay <no-reply@amazonpay.in>",
+     "subject": "Money added to your Amazon Pay balance",
+     "date": "2026-12-06T10:05+05:30",
+     "text": "Rs 500.00 has been added to your Amazon Pay balance using your ICICI Bank Debit Card ending 9988.",
+     "msg_id": "w1"
+    }
+   },
+   {
+    "email": {
+     "sender": "ICICI Bank <alerts@icicibank.com>",
+     "subject": "Transaction alert",
+     "date": "2026-12-06T10:00+05:30",
+     "text": "Dear Customer, your ICICI Bank Debit Card XX9988 has been used for a transaction of INR 500.00 on Dec 06, 2026 at 10:00:11. Info: AMAZON PAY INDIA PRIVA.",
+     "msg_id": "c1"
+    }
+   },
+   {
+    "email": {
+     "sender": "ICICI Bank <alerts@icicibank.com>",
+     "subject": "Transaction alert",
+     "date": "2026-12-06T12:30+05:30",
+     "text": "Dear Customer, your ICICI Bank Debit Card XX9988 has been used for a transaction of INR 500.00 on Dec 06, 2026 at 12:30:11. Info: AMAZON PAY INDIA PRIVA.",
+     "msg_id": "c3"
+    }
+   }
+  ],
+  "expect": {
+   "spend_total": 100000
+  }
+ }
+]

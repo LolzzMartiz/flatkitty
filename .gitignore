@@ -1,0 +1,20 @@
+data/
+secrets/
+logs/
+backups/
+.venv
+__pycache__/
+*.pyc
+*.bak*
+.env
+.code-review-graph/
+.pytest_cache/
+
+# WireGuard secrets (generated on the VM)
+ops/wireguard/*.key
+ops/wireguard/wg0.conf
+ops/wireguard/peers.txt
+out/
+
+.wrangler/
+data-dev/

@@ -1,0 +1,24 @@
+From: Test Owner <owner@example.com>
+To: TOKEN@in.localhost
+Subject: Fwd: You have done a UPI txn. Check details!
+Date: Fri, 20 Nov 2026 19:05:00 +0530
+Message-ID: <synthetic-fwd-0001@example.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Sharing this one.
+
+---------- Forwarded message ---------
+From: HDFC Bank InstaAlerts <alerts@hdfcbank.net>
+Date: Fri, 20 Nov 2026 at 18:40
+Subject: Alert : Update on your HDFC Bank Credit Card
+To: <owner@example.com>
+
+Dear Customer,
+
+Rs. 645.00 has been debited from your HDFC Bank Credit Card ending 1111 towards BLINKIT on 20 Nov, 2026 at 18:39:12.
+
+If you did not authorize this transaction, please call us.
+
+Warm Regards,
+HDFC Bank

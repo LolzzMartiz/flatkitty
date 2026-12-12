@@ -1,0 +1,1204 @@
+[
+ {
+  "id": "ap_paytm_topup_bank",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "Paytm <no-reply@paytm.com>",
+   "subject": "Money added to your Paytm Wallet",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Rs. 1,000.00 has been added to your Paytm Wallet from your bank account."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "transfer"
+  }
+ },
+ {
+  "id": "ap_paytm_topup_card",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "Paytm <no-reply@paytm.com>",
+   "subject": "Money added to your Paytm Wallet",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Rs. 1,000.00 has been added to your Paytm Wallet using your HDFC Credit Card XX1234."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "transfer",
+   "direction": "in",
+   "amount": 100000,
+   "merchant": "Paytm Wallet"
+  }
+ },
+ {
+  "id": "ap_hdfc_leg_addmoney",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "You have done a UPI txn. Check details!",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Dear Customer, Rs.1000.00 has been debited from account 2222 to VPA paytm-addmoney@paytm Paytm Add Money on 13-12-26. Your UPI transaction reference number is 433600000099."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "transfer",
+   "direction": "out",
+   "amount": 100000,
+   "merchant": "Paytm Add Money"
+  }
+ },
+ {
+  "id": "ap_cred_small_upi",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "You have done a UPI txn. Check details!",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Dear Customer, Rs.199.00 has been debited from account 2222 to VPA cred.club@axisb CRED on 13-12-26. Your UPI transaction reference number is 433600000065."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "card_bill",
+   "direction": "out",
+   "amount": 19900,
+   "merchant": "Cred"
+  }
+ },
+ {
+  "id": "ap_cred_store_upi",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "You have done a UPI txn. Check details!",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Dear Customer, Rs.2499.00 has been debited from account 2222 to VPA cred.store@axisb CRED STORE on 13-12-26. Your UPI transaction reference number is 433600000066."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 249900,
+   "merchant": "Cred Store"
+  }
+ },
+ {
+  "id": "ap_vpa_dot_ref",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "You have done a UPI txn. Check details!",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Dear Customer, Rs.350.00 has been debited from account 2222 to VPA swiggy.stores@icici.Ref no 433600000067."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 35000,
+   "merchant": "Swiggy"
+  }
+ },
+ {
+  "id": "ap_flatmate_superset",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "You have received money",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Dear Customer, You have received Rs 6000.00 from ARJUN KUMAR MEHTA on 13-12-26."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "income",
+   "direction": "in",
+   "amount": 600000,
+   "merchant": "Arjun Kumar Mehta"
+  }
+ },
+ {
+  "id": "ap_flatmate_mehta_arjun_s",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "You have received money",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Dear Customer, You have received Rs 6000.00 from MEHTA ARJUN S on 13-12-26."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "income",
+   "direction": "in",
+   "amount": 600000,
+   "merchant": "Mehta Arjun S"
+  }
+ },
+ {
+  "id": "ap_self_exact",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "You have received money",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Dear Customer, You have received Rs 6000.00 from ARJUN MEHTA on 13-12-26."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "transfer",
+   "direction": "in",
+   "amount": 600000,
+   "merchant": "Arjun Mehta"
+  }
+ },
+ {
+  "id": "ap_other_person",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "You have received money",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Dear Customer, You have received Rs 6000.00 from RAHUL SHARMA on 13-12-26."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "income",
+   "direction": "in",
+   "amount": 600000,
+   "merchant": "Rahul Sharma"
+  }
+ },
+ {
+  "id": "ap_amazon_return_policy",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "Amazon.in <order-update@amazon.in>",
+   "subject": "Your Amazon.in order #408-1111111-2222222",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Order Total: ₹ 1,299.00. Not happy? Return within 7 days to get a refund ₹ 1,299.00 to your original payment method."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 129900,
+   "merchant": "Amazon"
+  }
+ },
+ {
+  "id": "ap_uber_ride_receipt",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "Uber Receipts <noreply@uber.com>",
+   "subject": "Your Thursday evening trip with Uber",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Thanks for riding, Arjun. Total ₹ 245.67. Paid with UPI. How was your ride? Rate your driver."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 24567,
+   "merchant": "Uber"
+  }
+ },
+ {
+  "id": "ap_zomato_order_from",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "Zomato <noreply@zomato.com>",
+   "subject": "Your Zomato order from Burger King",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Order ID 123456. Burger King. Total ₹ 412.50. Paid via UPI. Rate your order on the app!",
+   "labels": [
+    "CATEGORY_PROMOTIONS"
+   ]
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 41250,
+   "merchant": "Zomato"
+  }
+ },
+ {
+  "id": "ap_swiggy_deliv_rate",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "Swiggy <noreply@swiggy.in>",
+   "subject": "Your Swiggy order was delivered",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Your order from Meghana Foods was delivered. Order Total: ₹ 650.00. How was your meal? Rate your order to help us.",
+   "labels": [
+    "CATEGORY_UPDATES"
+   ]
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 65000,
+   "merchant": "Swiggy"
+  }
+ },
+ {
+  "id": "ap_blinkit_on_way",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "Blinkit <noreply@blinkit.com>",
+   "subject": "Your Blinkit order is on its way",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Items: Milk, Bread. Bill amount ₹ 312. Paid using Paytm UPI.",
+   "labels": [
+    "CATEGORY_PROMOTIONS"
+   ]
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 31200,
+   "merchant": "Blinkit"
+  }
+ },
+ {
+  "id": "ap_amazon_shipped",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "Amazon.in <shipment-tracking@amazon.in>",
+   "subject": "Your Amazon.in order of \"Boat Airdopes\" has shipped",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Arriving Friday. Item subtotal ₹1,299.00. Payment: UPI.",
+   "labels": [
+    "CATEGORY_PROMOTIONS"
+   ]
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 129900,
+   "merchant": "Amazon"
+  }
+ },
+ {
+  "id": "ap_uber_eats_payment",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "Uber Receipts <noreply@uber.com>",
+   "subject": "Your payment to Uber for your trip",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Thanks for riding. Total ₹ 245.67. Paid with Google Pay.",
+   "labels": [
+    "CATEGORY_PROMOTIONS"
+   ]
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 24567,
+   "merchant": "Uber"
+  }
+ },
+ {
+  "id": "ap_bms_booking",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "BookMyShow <tickets@bookmyshow.com>",
+   "subject": "Your booking is confirmed - Free popcorn inside",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Dune 3, PVR. 2 tickets. Amount ₹ 560.00 charged.",
+   "labels": [
+    "CATEGORY_PROMOTIONS"
+   ]
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 56000,
+   "merchant": "BookMyShow"
+  }
+ },
+ {
+  "id": "ap_zomato_partial_cancel",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "Zomato <noreply@zomato.com>",
+   "subject": "Update on your Zomato order",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "One item in your order has been cancelled by the restaurant. Total paid ₹ 450.00 for the remaining items."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 45000,
+   "merchant": "Zomato"
+  }
+ },
+ {
+  "id": "ap_swiggy_confirm_feedback",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "Swiggy <noreply@swiggy.in>",
+   "subject": "Order delivered: Meghana Foods",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Thanks for ordering. Grand Total ₹ 720.00. Share your feedback with us."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 72000,
+   "merchant": "Swiggy"
+  }
+ },
+ {
+  "id": "ap_blinkit_promo_order",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "Blinkit <noreply@blinkit.com>",
+   "subject": "Get 50% off on your next order",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Use code SAVE50. Min order ₹ 199.",
+   "labels": [
+    "CATEGORY_PROMOTIONS"
+   ]
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "nb_fb_zepto_to_pay",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "Zepto <noreply@zeptonow.com>",
+   "subject": "Your Zepto order was delivered",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Items delivered in 9 minutes. To pay ₹ 220.00. Rate your order and tell us how we did."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 22000,
+   "merchant": "Zepto"
+  }
+ },
+ {
+  "id": "nb_fb_swiggy_amount_paid",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "Swiggy <noreply@swiggy.in>",
+   "subject": "Delivered: Truffles",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "How was your meal? Amount paid ₹ 480.00 via UPI. Rate your order."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 48000,
+   "merchant": "Swiggy"
+  }
+ },
+ {
+  "id": "nb_fb_pure_request",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "Swiggy <noreply@swiggy.in>",
+   "subject": "Rate your order from Domino's",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "How was your meal? Rate your order and share your feedback."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "nb_fb_savings_only",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "Zomato <noreply@zomato.com>",
+   "subject": "Rate your experience",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "You saved ₹ 50 on your last order. Rate us and leave a review."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "nb_fb_uber_charged",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "Uber Receipts <noreply@uber.com>",
+   "subject": "Thanks for riding with Uber",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Rate your driver. ₹ 180.00 charged to your Visa card."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 18000,
+   "merchant": "Uber"
+  }
+ },
+ {
+  "id": "nb_fb_ola_paid",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "Ola <noreply@olacabs.com>",
+   "subject": "Your Ola ride receipt",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Tell us how your trip was. Paid ₹ 130.00 by Ola Money."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 13000,
+   "merchant": "Ola"
+  }
+ },
+ {
+  "id": "nb_promo_total_paid",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "Zomato <noreply@zomato.com>",
+   "subject": "Your Zomato order summary",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Total paid ₹ 399.00 via UPI. Order from Pizza Hut.",
+   "labels": [
+    "CATEGORY_PROMOTIONS"
+   ]
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 39900,
+   "merchant": "Zomato"
+  }
+ },
+ {
+  "id": "nb_promo_charged",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "Blinkit <noreply@blinkit.com>",
+   "subject": "Your Blinkit order",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Amount ₹ 275.00 charged to your card.",
+   "labels": [
+    "CATEGORY_PROMOTIONS"
+   ]
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 27500,
+   "merchant": "Blinkit"
+  }
+ },
+ {
+  "id": "nb_promo_paid_using",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "Swiggy <noreply@swiggy.in>",
+   "subject": "Your Swiggy Instamart order",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Bill amount ₹ 540. Paid using Amazon Pay UPI.",
+   "labels": [
+    "CATEGORY_PROMOTIONS"
+   ]
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 54000,
+   "merchant": "Swiggy"
+  }
+ },
+ {
+  "id": "nb_promo_pitch_next_order",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "Zomato <noreply@zomato.com>",
+   "subject": "Flat 20% off on your next order",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Use code ZOMATO20. Minimum order ₹ 299. Pay using HDFC cards and save more.",
+   "labels": [
+    "CATEGORY_PROMOTIONS"
+   ]
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "nb_promo_pitch_sale",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "Amazon.in <order-update@amazon.in>",
+   "subject": "Mega Sale starts tonight",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Deals starting at ₹ 99 only. Hurry, ends tonight.",
+   "labels": [
+    "CATEGORY_PROMOTIONS"
+   ]
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "nb_promo_pitch_gold",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "Swiggy <noreply@swiggy.in>",
+   "subject": "Treat yourself: free delivery on all orders",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Get free delivery above ₹ 199 with Swiggy One. Limited offer.",
+   "labels": [
+    "CATEGORY_PROMOTIONS"
+   ]
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "nb_cancel_item_grand_total",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "Swiggy <noreply@swiggy.in>",
+   "subject": "One item cancelled in your order",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "An item was cancelled by the restaurant. Grand Total ₹ 380.00 charged for the rest."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 38000,
+   "merchant": "Swiggy"
+  }
+ },
+ {
+  "id": "nb_cancel_full",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "Zomato <noreply@zomato.com>",
+   "subject": "Your order has been cancelled",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Sorry, your order has been cancelled by the restaurant. You have not been charged."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "nb_cancel_trip_no_amount",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "Uber Receipts <noreply@uber.com>",
+   "subject": "Your trip was cancelled",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Your trip has been cancelled. No charge applied."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "nb_cancel_fee_charged",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "Uber Receipts <noreply@uber.com>",
+   "subject": "Booking cancelled",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Your booking was cancelled. Cancellation fee ₹ 100.00 charged to your card."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 10000,
+   "merchant": "Uber"
+  }
+ },
+ {
+  "id": "nb_cancel_amount_paid_partial",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "Zomato <noreply@zomato.com>",
+   "subject": "Order updated",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Part of your order was cancelled. Amount paid ₹ 260.00 for the delivered items."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 26000,
+   "merchant": "Zomato"
+  }
+ },
+ {
+  "id": "nb_cancel_full_order_total",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "Amazon.in <order-update@amazon.in>",
+   "subject": "Your Amazon.in order has been cancelled",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Your order #408-2222222-3333333 has been cancelled. Order Total ₹ 999.00. Nothing was charged."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "nb_refund_flipkart_policy",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "Flipkart <noreply@flipkart.com>",
+   "subject": "Order Confirmed: your order OD123456789",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Order Total ₹ 799.00. Easy returns: return the item and you get a refund of ₹ 799.00."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 79900,
+   "merchant": "Flipkart"
+  }
+ },
+ {
+  "id": "nb_refund_myntra_policy",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "Myntra <noreply@myntra.com>",
+   "subject": "Your Myntra order has been placed",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Total Paid ₹ 1,499.00. Return within 14 days for a full refund ₹ 1,499.00."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 149900,
+   "merchant": "Myntra"
+  }
+ },
+ {
+  "id": "nb_refund_amazon_real",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "Amazon.in <order-update@amazon.in>",
+   "subject": "Your refund for order #408-3333333-4444444",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Your refund of ₹ 450.00 has been processed to your original payment method."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "direction": "in",
+   "amount": 45000,
+   "merchant": "Amazon"
+  }
+ },
+ {
+  "id": "nb_refund_swiggy_real",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "Swiggy <noreply@swiggy.in>",
+   "subject": "Refund processed for your Swiggy order",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "₹ 80.00 has been refunded to your source account."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "direction": "in",
+   "amount": 8000,
+   "merchant": "Swiggy"
+  }
+ },
+ {
+  "id": "nb_refund_paid_with_policy",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "Amazon.in <order-update@amazon.in>",
+   "subject": "Your Amazon.in order",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Thank you. ₹ 999.00 paid. Return within 10 days for a refund of ₹ 999.00."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 99900,
+   "merchant": "Amazon"
+  }
+ },
+ {
+  "id": "nb_refund_initiated",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "Zomato <noreply@zomato.com>",
+   "subject": "Refund initiated for your order",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Refund initiated: ₹ 120.00 will reach you in 5 days."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "direction": "in",
+   "amount": 12000,
+   "merchant": "Zomato"
+  }
+ },
+ {
+  "id": "nb_paytm_upper_leg",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "You have done a UPI txn. Check details!",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Dear Customer, Rs.500.00 has been debited from account 2222 to VPA paytm-addmoney@ptybl PAYTM ADD MONEY on 13-12-26. Your UPI transaction reference number is 433600000101."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "transfer",
+   "direction": "out",
+   "amount": 50000,
+   "merchant": "Paytm Add Money"
+  }
+ },
+ {
+  "id": "nb_paytm_qr_merchant_spend",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "You have done a UPI txn. Check details!",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Dear Customer, Rs.120.00 has been debited from account 2222 to VPA paytmqr900001@paytm HILLTOP MOMO CAFE on 13-12-26. Your UPI transaction reference number is 433600000102."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 12000,
+   "merchant": "Hilltop Momo Cafe"
+  }
+ },
+ {
+  "id": "nb_paytm_wallet_pay",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "Paytm <no-reply@paytm.com>",
+   "subject": "Payment successful",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Paid ₹ 300.00 to Cafe Coffee Day using Paytm Wallet."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 30000
+  }
+ },
+ {
+  "id": "nb_paytm_topup_card2",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "Paytm <no-reply@paytm.com>",
+   "subject": "Money added to your Paytm Wallet",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Rs. 250.00 has been added to your Paytm Wallet using your ICICI Debit Card XX9988."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "transfer",
+   "direction": "in",
+   "amount": 25000,
+   "merchant": "Paytm Wallet"
+  }
+ },
+ {
+  "id": "nb_paytm_topup_bank2",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "Paytm <no-reply@paytm.com>",
+   "subject": "Money added to your Paytm Wallet",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Rs. 2,500.00 has been added to your Paytm Wallet from your bank account."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "transfer"
+  }
+ },
+ {
+  "id": "nb_paytm_addmoney_dotted",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "You have done a UPI txn. Check details!",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Dear Customer, Rs.1500.00 has been debited from account 2222 to VPA paytm-addmoney@paytm Paytm Add Money on 14-12-26. Your UPI transaction reference number is 433600000103."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "transfer",
+   "direction": "out",
+   "amount": 150000,
+   "merchant": "Paytm Add Money"
+  }
+ },
+ {
+  "id": "nb_cred_dreamplug_small",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "You have done a UPI txn. Check details!",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Dear Customer, Rs.199.00 has been debited from account 2222 to VPA dreamplug@axisb Dreamplug on 13-12-26. Your UPI transaction reference number is 433600000110."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 19900,
+   "merchant": "Dreamplug"
+  }
+ },
+ {
+  "id": "nb_cred_dreamplug_big",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "You have done a UPI txn. Check details!",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Dear Customer, Rs.15000.00 has been debited from account 2222 to VPA dreamplug@axisb Dreamplug on 13-12-26. Your UPI transaction reference number is 433600000111."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "card_bill",
+   "direction": "out",
+   "amount": 1500000,
+   "merchant": "Dreamplug"
+  }
+ },
+ {
+  "id": "nb_cred_club_big",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "You have done a UPI txn. Check details!",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Dear Customer, Rs.25000.00 has been debited from account 2222 to VPA cred.club@axisb CRED on 13-12-26. Your UPI transaction reference number is 433600000112."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "card_bill",
+   "direction": "out",
+   "amount": 2500000,
+   "merchant": "Cred"
+  }
+ },
+ {
+  "id": "nb_cred_club_wording_small",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "You have done a UPI txn. Check details!",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Dear Customer, Rs.450.00 has been debited from account 2222 to VPA cred.club@axisb CRED CLUB on 13-12-26. Your UPI transaction reference number is 433600000113."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "card_bill",
+   "direction": "out",
+   "amount": 45000,
+   "merchant": "Cred Club"
+  }
+ },
+ {
+  "id": "nb_cred_dreamplug_1000",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "You have done a UPI txn. Check details!",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Dear Customer, Rs.1000.00 has been debited from account 2222 to VPA dreamplug@axisb Dreamplug on 13-12-26. Your UPI transaction reference number is 433600000114."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "card_bill",
+   "direction": "out",
+   "amount": 100000,
+   "merchant": "Dreamplug"
+  }
+ },
+ {
+  "id": "nb_cred_store_big",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "You have done a UPI txn. Check details!",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Dear Customer, Rs.12999.00 has been debited from account 2222 to VPA cred.store@axisb CRED STORE on 13-12-26. Your UPI transaction reference number is 433600000115."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 1299900,
+   "merchant": "Cred Store"
+  }
+ },
+ {
+  "id": "nb_self_0_rahul_arjun_mehta",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "You have received money",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Dear Customer, You have received Rs 750.00 from RAHUL ARJUN MEHTA on 13-12-26."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "income",
+   "direction": "in",
+   "amount": 75000,
+   "merchant": "Rahul Arjun Mehta"
+  }
+ },
+ {
+  "id": "nb_self_1_arjun_m",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "You have received money",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Dear Customer, You have received Rs 750.00 from ARJUN M on 13-12-26."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "income",
+   "direction": "in",
+   "amount": 75000,
+   "merchant": "Arjun M"
+  }
+ },
+ {
+  "id": "nb_self_2_mehta_arjun",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "You have received money",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Dear Customer, You have received Rs 750.00 from MEHTA ARJUN on 13-12-26."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "transfer",
+   "direction": "in",
+   "amount": 75000,
+   "merchant": "Mehta Arjun"
+  }
+ },
+ {
+  "id": "nb_self_3_arjun_mehta_sharma",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "You have received money",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Dear Customer, You have received Rs 750.00 from ARJUN MEHTA SHARMA on 13-12-26."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "income",
+   "direction": "in",
+   "amount": 75000,
+   "merchant": "Arjun Mehta Sharma"
+  }
+ },
+ {
+  "id": "nb_self_4_a_mehta",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "You have received money",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Dear Customer, You have received Rs 750.00 from A MEHTA on 13-12-26."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "income",
+   "direction": "in",
+   "amount": 75000,
+   "merchant": "A Mehta"
+  }
+ },
+ {
+  "id": "nb_self_5_arjun_mehta",
+  "tags": [
+   "audit"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "You have received money",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Dear Customer, You have received Rs 750.00 from ARJUN MEHTA on 13-12-26."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "transfer",
+   "direction": "in",
+   "amount": 75000,
+   "merchant": "Arjun Mehta"
+  }
+ }
+]

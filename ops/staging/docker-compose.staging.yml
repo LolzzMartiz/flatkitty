@@ -1,0 +1,21 @@
+# Staging override (project name fsstaging). Use with the micro stack, only web + worker + backup:
+#   docker compose -p fsstaging -f docker-compose.yml -f docker-compose.micro.yml -f ops/staging/docker-compose.staging.yml up -d web worker backup
+# web is published on 127.0.0.1:18000 only (no public port, no tunnel, no caddy). Backups go to /srv/flatsplit-staging/backups
+# (NOT /srv/flatsplit-backups, which is the production backup pull target on the same VM).
+services:
+  web:
+    image: flatsplit:${STAGING_TAG:-latest}
+    ports: !override
+      - "127.0.0.1:18000:8000"
+  worker:
+    image: flatsplit:${STAGING_TAG:-latest}
+  backup:
+    image: flatsplit-backup:${STAGING_TAG:-latest}
+    volumes: !override
+      - data:/data
+      - /srv/flatsplit-staging/backups:/backups
+
+volumes:
+  data:
+    driver: local
+    driver_opts: !override { type: none, o: bind, device: /srv/flatsplit-staging/data }

@@ -1,0 +1,15 @@
+.git
+.venv
+data
+secrets
+logs
+backups
+models
+tests
+docs/saas
+docs/audit
+docs/agents
+**/__pycache__
+**/*.pyc
+*.bak*
+.env

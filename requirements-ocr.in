@@ -1,0 +1,6 @@
+# Optional OCR extra for scanned PDF/image receipts (about 1.6 GB RAM). Not in the default image.
+paddleocr
+paddlepaddle
+pypdfium2
+numpy
+pillow

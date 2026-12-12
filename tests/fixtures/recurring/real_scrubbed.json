@@ -1,0 +1,393 @@
+{
+ "_about": "Real email FORMATS with every personal value replaced (names, addresses, account/order/card/customer numbers, links, amounts). '[at]' stands for the at-sign; the test loader restores it. body_source: real = wording copied from a real email; reconstructed = the real body was not available, so the body is a best guess at the format and must be checked against a real email.",
+ "cases": [
+  {
+   "id": "rentickle_order_a",
+   "body_source": "reconstructed",
+   "sender": "Sales <support[at]rentickle.com>",
+   "subject": "Rentickle: New Order # 800555101",
+   "date": "2026-10-23T09:27+05:30",
+   "text": "Hi Asha Rao,\n\nThank you for your order. Your order # 800555101 has been placed.\n\nProduct | Tenure | Qty | Monthly Rent | Refundable Deposit\nOrtho Mattress 6x5 | 6 Months | 2 | Rs 515.00 | Rs 0.00\n\nSubtotal (monthly rent): Rs 1,030.00\nGST @18%: Rs 185.40\n\nTeam Rentickle",
+   "attachment_text": "",
+   "expect": [
+    {
+     "kind": "order",
+     "brand": "rentickle",
+     "ref": "800555101",
+     "amount": 121540,
+     "amount_rank": 1,
+     "cadence": "monthly"
+    }
+   ]
+  },
+  {
+   "id": "rentickle_order_b",
+   "body_source": "reconstructed",
+   "sender": "Sales <support[at]rentickle.com>",
+   "subject": "Rentickle: New Order # 800555104",
+   "date": "2026-10-23T11:18+05:30",
+   "text": "Hi Asha Rao,\n\nThank you for your order. Your order # 800555104 has been placed.\n\nProduct | Tenure | Qty | Monthly Rent | Refundable Deposit\nOrtho Mattress 6x6 | 6 Months | 1 | Rs 612.00 | Rs 0.00\n\nSubtotal (monthly rent): Rs 612.00\nGST @18%: Rs 110.16\n\nTeam Rentickle",
+   "attachment_text": "",
+   "expect": [
+    {
+     "kind": "order",
+     "brand": "rentickle",
+     "ref": "800555104",
+     "amount": 72216,
+     "amount_rank": 1,
+     "cadence": "monthly"
+    }
+   ]
+  },
+  {
+   "id": "payu_order_success",
+   "body_source": "real (subject only, body empty)",
+   "sender": "\"payment-report[at]payu.in\" <payment-report[at]payu.in>",
+   "subject": "Your Order at AVA LIFESTYLE PRODUCTS & SERVICES PRIVATE LIMITED is successful",
+   "date": "2026-10-23T09:27+05:30",
+   "text": "",
+   "attachment_text": "",
+   "expect": []
+  },
+  {
+   "id": "rentickle_order_approved",
+   "body_source": "real (subject only, body empty)",
+   "sender": "Rentickle <support[at]rentickle.com>",
+   "subject": "Order Approved #800555101",
+   "date": "2026-10-26T18:35+05:30",
+   "text": "",
+   "attachment_text": "",
+   "expect": []
+  },
+  {
+   "id": "hdfc_mandate_accepted_a",
+   "body_source": "reconstructed",
+   "sender": "alerts <alerts[at]hdfcbank.bank.in>",
+   "subject": "HDFC Bank NACH Debit Mandate Update",
+   "date": "2026-11-03T16:37+05:30",
+   "text": "Dear Customer,\n\nGreetings from HDFC Bank!\n\nWe wish to inform you that the NACH Debit Mandate with UMRN HDFC7000000000012345 has been accepted.\n\nIssued to : AVA LIFESTYLE PRODUCTS & SERVICES PRIVATE LIMITED\nMaximum amount : Rs 1215.00\nFrequency : As and when presented\nAccount : XX1111\n\nWarm Regards,\nHDFC Bank",
+   "attachment_text": "",
+   "expect": [
+    {
+     "kind": "mandate",
+     "brand": "rentickle",
+     "ref": "HDFC7000000000012345",
+     "amount": 121500,
+     "amount_rank": 3,
+     "pay_method": "auto-debit",
+     "detail_contains": "AVA LIFESTYLE",
+     "detail_not_contains": "(payee)"
+    }
+   ]
+  },
+  {
+   "id": "hdfc_mandate_rejected_b",
+   "body_source": "reconstructed",
+   "sender": "alerts <alerts[at]hdfcbank.bank.in>",
+   "subject": "HDFC Bank NACH Debit Mandate Update",
+   "date": "2026-11-03T16:36+05:30",
+   "text": "Dear Customer,\n\nGreetings from HDFC Bank!\n\nWe wish to inform you that the NACH Debit Mandate with UMRN HDFC7000000000067890 Issued to AVA LIFESTYLE PRODUCTS & SERVICES PRIVATE LIMITED for maximum value of Rs 723.00 has been rejected.\nReason : Signature mismatch\n\nWarm Regards,\nHDFC Bank",
+   "attachment_text": "",
+   "expect": [
+    {
+     "kind": "mandate_rejected",
+     "brand": "rentickle",
+     "ref": "HDFC7000000000067890",
+     "amount": 72300,
+     "pay_method": "link",
+     "warning_startswith": "Auto-debit failed",
+     "detail_contains": "AVA LIFESTYLE"
+    }
+   ]
+  },
+  {
+   "id": "rentickle_ecs_reminder_a",
+   "body_source": "real",
+   "sender": "Rentickle Support <payment.collections[at]rentickle.com>",
+   "subject": "Upcoming ECS auto-debit reminder for Order #800555101",
+   "date": "2026-11-20T09:00+05:30",
+   "text": "Dear Asha Rao,\r\n\r\nGreetings from <a href=\"https://www.rentickle.com\" target=\"_blank\" rel=\"noopener noreferrer\">\r\n    Rentickle\r\n  </a> !!\r\n\r\nWe wish to inform you that we will be depositing your ECS of Account No - 50100999911111 dated 27/11/2026 of Rs 1,215 towards the payment of monthly rental.\r\n\r\nWe request you to kindly keep your account sufficiently funded.\r\n\r\nThank You for choosing us as your rental partner.\r\n\r\nRegards\r\nTeam Rentickle.",
+   "attachment_text": "",
+   "expect": [
+    {
+     "kind": "reminder",
+     "brand": "rentickle",
+     "ref": "800555101",
+     "amount": 121500,
+     "amount_rank": 2,
+     "due_on": "2026-11-27",
+     "pay_method": "auto-debit"
+    }
+   ]
+  },
+  {
+   "id": "rentickle_nach_form_rejected_b",
+   "body_source": "real (subject only, body empty)",
+   "sender": "Rentickle <ecs.operations[at]rentickle.com>",
+   "subject": "Rentickle :- NACH form rejected - Action required: #800555104",
+   "date": "2026-11-12T19:00+05:30",
+   "text": "",
+   "attachment_text": "",
+   "expect": [
+    {
+     "kind": "mandate_rejected",
+     "brand": "rentickle",
+     "ref": "800555104",
+     "pay_method": "link",
+     "warning_startswith": "Auto-debit failed"
+    }
+   ]
+  },
+  {
+   "id": "rentickle_next_due_reminder_b",
+   "body_source": "real",
+   "sender": "Rentickle Support <payment.collections[at]rentickle.com>",
+   "subject": "Rentickle: Next Due Date Payment Reminder For Order No. #800555104",
+   "date": "2026-11-20T09:00+05:30",
+   "text": "Dear ASHA RAO,\n\nGreetings from Rentickle.com !!\n\nPlease be informed that this is in reference to your running Order Id #800555104, we would like to bring to your kind notice that Rs 722.16/- is due or will get due on 27 November 2026. Thus we are forwarding you a payment link to initiate the payment.\n\nPAYMENT LINK:\nhttps://u.payu.in/RENTKL/AbCdEf123456\n\nRequest you to also share the transaction details once the payment is made.\n\nWe sincerely hope that you will take all the necessary steps to ensure that the remaining dues are soon processed. We request your cooperation.\n\nKindly be informed non payment after due date will be charged with late fees of Rs 1500 mentioned in the agreement. Please clear the dues before or on your due date to avoid the same.\n\nThank you,\nRentickle!",
+   "attachment_text": "",
+   "expect": [
+    {
+     "kind": "reminder",
+     "brand": "rentickle",
+     "ref": "800555104",
+     "amount": 72216,
+     "amount_rank": 2,
+     "due_on": "2026-11-27",
+     "pay_method": "link"
+    }
+   ]
+  },
+  {
+   "id": "payu_paid_via_link_b",
+   "body_source": "real (subject only, body empty)",
+   "sender": "PayU India <noreply[at]payu.in>",
+   "subject": "INR 722.16 paid via payment Link to AVA LIFESTYLE PRODUCTS & SERVICES PRIVATE LIMITED",
+   "date": "2026-11-20T09:06+05:30",
+   "text": "",
+   "attachment_text": "",
+   "expect": []
+  },
+  {
+   "id": "rentomojo_order_breakdown",
+   "body_source": "real (attachment text; FAQ shortened after the auto-debit answer)",
+   "sender": "RENTOMOJO <jo[at]rentomojo.com>",
+   "subject": "Peek Inside for Your Order Breakdown and Delivery Details",
+   "date": "2026-10-26T11:15+05:30",
+   "text": "",
+   "attachment_text": "--- attachment: order-details.pdf (ocr) ---\nThank You For Renting with us\nOrder Details\nBilled to\nOrder ID\n:\n105999001\nAsha rao\nOrder Date\n21 Oct 2026\n[PHONE]\n:\nSample Road, Sample Village, Bengaluru, Kamataka 560001.\nProduct(s) Rent\n;\nRs3800/mo\nIndia\nMojo Secure\nPremium\n:\nN/A\nGST\n:\nRs684/mo\nTotal Rent\n:\nRs 4484/mo\nPlan Details\nS.No\nPlan name\nRent\nMojo Secure Premium\nGst\nDeposit\nMinimum Tenure\nCoupon Applied\nRental Start Date\nRent + GST + Premium\nComfort\n1\nBASIC (8\nRs\n3800mo\nN/A\nRs 684hmo\nRs 3799\n3 Months\nNA\n24 Oct 2026\nRs 4484\nProducts)\nTenure Rental Schedule (3 Months)\nS.No\nMonth / Product\nRent for the month(Pro-Rata)\nMojo Secure Premium\nGST\nCoupon Discount\nRent+GST+\nname\nPremium\nOct 2026\nRs 887\nRs0\nRs 160\nRs0\nRs 1047\n1\nNov 2026\nRs 3800\nRs 0\nRs 684\nRs 0\nRs 4484\n2\nDec 2026\nRs 3800\nRs0\nRs 684\nRs0\nRs 4484\n3\nPlease note:\n• If any products are closed before the end of the tenure, early closure charges equivalent to up to one month's rental will be applicable for each product.\nPlease refer to the appendix for detailed information\n• The delivery date / Installation date can be different for different products resulting in different rent charged for each product\n日\nrererale\nFrequently Asked Questions\nA. PAYMENT MODES AND OPTIONS\n1. How can I pay my monthly rentals?\nBefore your rental due date, you shal receive a payment link to your registered email ID and phone number where you can opt for payment through UPI / Netbanking / Debit / Credit\ncard.\nFor a more convenient and hassle-free experience, we also have AuTO-DEBIT option to automaticaly help pay the rental amount from your account on the 5th of every month.\nAltematively, you can also save up to 5% on your rentals by opting for Advance RentaL.\n2.What is Auto-Debit?\nThe auto debit payment option is an easy and secure way that facilitate automatic payment of the rental amount from your account on the 5th of every month.\n",
+   "expect": [
+    {
+     "kind": "order",
+     "brand": "rentomojo",
+     "ref": "105999001",
+     "amount": 448400,
+     "amount_rank": 4,
+     "due_day": 5,
+     "deposit": 379900,
+     "tenure_months": 3,
+     "started_on": "2026-10-24",
+     "cadence": "monthly"
+    }
+   ]
+  },
+  {
+   "id": "rentomojo_card_unlisted",
+   "body_source": "real (subject only, body empty)",
+   "sender": "RENTOMOJO <no-reply[at]rentomojo.com>",
+   "subject": "Asha rao, your card has been unlisted.`",
+   "date": "2026-11-08T14:45+05:30",
+   "text": "",
+   "attachment_text": "",
+   "expect": [
+    {
+     "kind": "autopay_off",
+     "brand": "rentomojo",
+     "pay_method": "link"
+    }
+   ]
+  },
+  {
+   "id": "tata_payment_invoice",
+   "body_source": "real",
+   "sender": "<notifications[at]tataplayfiber.com>",
+   "subject": "Payment Invoice for your Tata Play Fiber account",
+   "date": "2026-10-25T15:46+05:30",
+   "text": "Dear Customer, Thank you for recharging your Tata Play Fiber account. Your Tata Play Fiber account BA4000000001 has been credited with a recharge of 10620.00. You can log on to our app or our website to download your invoice. Tata Play Fiber app is available on both App Store & Google Play Store. In case of a query, you may reach us on our customer service number [PHONE] or write to us at care[at]tataplayfiber.com. Regards, Tata Play FiberClick here to unsubscribe",
+   "attachment_text": "--- attachment: Invoice_C2400000001_2026_10_25.pdf (pdf-text) ---\nKAI2627000000001Invoice No:\nPAN No :\nCustomer ID: C2400000001\nState with PIN:\nGSTIN :\nAddress:\nKarnataka - 560001\nLandline Number:\n12,Floor-2,SAMPLE RESIDENCY,SAMPLE\nRESIDENCY ,Sample Road,Sample ,Bengaluru\nMs ASHA RAO\nDate:\nTPBB GSTIN:\nState Code: 29\n29AAAAA0000A1Z5\nPlace of Supply: Karnataka\n25/10/2026 15:46\nAddress: C/o Sample Logistics Pvt Ltd, SY\nNO:1/1,Sample Village, Sample Hobli\nSample Post, Bangalore East\nBangalore,Karnataka-560002\nSubscriber Name:\nSr.No. HSN /SAC Description of Goods /Description of services Base Amount Discount Amount Total Amount\n1 998422 Internet Access Services 9,000.00 0.00 10,620.00\nSUMMARY OF CHARGES AMOUNT\nBase Amount\nTax Amount\nCGST @9%\nSGST/UTGST @9%\nIGST @0%\nAmount in words\n:\n:\n:\n:\n:\n:\nINR 9,000.00\nINR 1,620.00\nINR 810.00\nINR 810.00\nINR 0.00\nRs. Ten Thousand Six Hundred Twenty only\n \nStyle of our Business : Internet access services in wired mode\nReverse Charged Applicable : No\nRegistered Office: Unit 1, 1st Floor, Sample House, Sample Road,\nSample Area (East) Mumbai - 400001\n \n \n \npage 1/1",
+   "expect": [
+    {
+     "kind": "started",
+     "brand": "tata play fiber",
+     "item_kind": "utility",
+     "amount": 1062000,
+     "amount_rank": 4,
+     "started_on": "2026-10-25",
+     "cadence": "yearly"
+    }
+   ]
+  },
+  {
+   "id": "tata_plan_annexure",
+   "body_source": "real (attachment truncated after page 2 of 12, as the app truncates it)",
+   "sender": "<notifications[at]tataplayfiber.com>",
+   "subject": "Tata Play Fiber Plan annexure",
+   "date": "2026-10-25T18:09+05:30",
+   "text": "Hello, Thank you for subscribing to Tata Play Fiber Plan. Please find the plan annexure in the attachment. In case of a query, you may reach us on our customer service number [PHONE] or write to us at care[at]tataplayfiber.com. Happy binging! Regards, Tata Play FiberClick here to unsubscribe",
+   "attachment_text": "--- attachment: Annexure_C2400000001_2026_10_25.pdf (ocr) ---\nYour Tata Play Fiber Annexure\nSubscriber Name:\nMs ASHA RAO\nAnnexure Number:\nKAAX262700000001\nCustomer ID:\nC2400000001\nDate:\n25/10/26\nAddress:\n12,Floor-2,SAMPLE RESIDENCY,SAMPLE\nRESIDENCY,Sample Road,Sample\nPlace of Supply:\nKarnataka\n,Bengaluru\nAddress:\nC/o Sample Logistics Pvt Ltd, SY\nNO:1/1,Sample Village, Sample\nState with PIN:\nKarmataka-560001\nHobli Sample Post, Bangalore\nEast Bangalore,Karnataka-560002\nLandlne Number:\nGSTIN:\nState Code:\n29\nPAN No:\nTPBB GSTIN:\n29AAAAA0000A1Z5\nPlease find below indicative details of appropriation of amount paid by you towards 200 Mbps 12M Lite Plan\nPeriod From\nPeriod To\nDays\nAmount with GST\n25/10/2026\n23/11/2026\n30\n885.00\nPlease note that Tax Invoice is issued for receipt of amount of recharge done. Annexure contains the details of plan subscribe for\nspecified period and the payment made by way of current recharge amount or balance of credit available in your wallet or both. The\nabove appropriation is indicative breakup for your understanding only and has no legal binding on Tata Play Broadband Private\nLimited (Formerly known as Tata Sky Broadband Private Limited ).\nPlease also note that this Annexure is subject to all the terms and conditions mentioned in the CAF duly signed by you.\nThis is computer generated annexure and therefore does not require any signature.\nFor any support:\n[PHONE]\nwww.tataplayfiber.com\nSelfcare Portal: myaccount.tataplayfiber.com/Selfcare\ncare[at]tataplayfiber.com\nDownload Tata Play Fiber App\nTATA* and TATA PLAY FIBER* are registered trademarks of Tata Sons Private Limited used under License by Tata Play Broadband Private Limited.\npage 1/12\nYour Tata Play Fiber Annexure\nSubscriber Name:\nMs ASHA RAO\nAnnexure Number:\nKAAX262700000001\nCustomer ID:\nC2400000001\nDate:\n25/10/26\nPlease find below indicative details of appropriation of amount paid by you towards 200 Mbps 12M Lite Plan\nPeriod From\nPeriod To\nDays\nAmount with GST\n24/11/2026\n23/12/2026\n30\n885.00\nPlease note that Tax Invoice is issued for receipt of amount of recharge done.\npage 2/12",
+   "expect": [
+    {
+     "kind": "order",
+     "brand": "tata play fiber",
+     "item_kind": "utility",
+     "started_on": "2026-10-25",
+     "due_on": "2027-10-20",
+     "tenure_months": 12,
+     "cadence": "yearly"
+    }
+   ]
+  },
+  {
+   "id": "tata_recharge_link",
+   "body_source": "real",
+   "sender": "Support.DigiSales[at]tataplayfiber.co.in",
+   "subject": "Tata Play Fiber Broadband Limited : Recharge Link",
+   "date": "2026-10-25T15:34+05:30",
+   "text": "Hi,\nTata Sky Broadband is now Tata Play Fiber.\nThank you for choosing Tata Play Fiber.\nTo complete the order, request to click on the link and make the payment as per the mentioned amount\nhttps://www.tataplayfiber.com/recharge/my-account?AbCdEfGhIjKlMnOp\n_________++++++++++_________ DISCLAIMER: This communication (including any accompanying documents / attachments) is intended only for the use of the addressee(s) and contains information that is PRIVILEGED AND CONFIDENTIAL.",
+   "attachment_text": "",
+   "expect": []
+  },
+  {
+   "id": "cred_smart_statement_sep",
+   "body_source": "real (long whitespace runs kept, shortened)",
+   "sender": "CRED <protect[at]cred.club>",
+   "subject": "Important : New smart statement for your HDFC Bank card XXXX-4821 is here",
+   "date": "2026-10-03T09:15+05:30",
+   "text": "                                                            Asha,                                        your credit card bill for September has                       been generated                                                            HDFC Bank                                             •••• 4821                                                                    bill summary                                               total amount due                                         ₹1,24,560.00                                                         minimum due                                         ₹6,230.00                                                    due date                 October 21, 2026                     bill generated on Sep 30, 2026      pay before the due date to avoid interest charges & protect your credit score. Pay now paying on CRED comes with perks • no late fees. ever. we cover you against delays or processing hiccups. • you get instant bank confirmation when your payment goes through",
+   "attachment_text": "",
+   "expect": [
+    {
+     "kind": "statement",
+     "item_kind": "card_bill",
+     "card_bank": "HDFC",
+     "card_last4": "4821",
+     "amount": 12456000,
+     "min_due": 623000,
+     "due_on": "2026-10-21",
+     "statement_on": "2026-09-30"
+    }
+   ]
+  },
+  {
+   "id": "cred_smart_statement_oct",
+   "body_source": "real",
+   "sender": "CRED <protect[at]cred.club>",
+   "subject": "Important : New smart statement for your HDFC Bank card XXXX-4821 is here",
+   "date": "2026-11-03T09:46+05:30",
+   "text": " Asha, your credit card bill for October has been generated HDFC Bank •••• 4821 bill summary total amount due ₹17,342.00 minimum due ₹870.00 due date November 21, 2026 bill generated on Oct 31, 2026 pay before the due date to avoid interest charges & protect your credit score. Pay now paying on CRED comes with perks • no late fees. ever. we cover you against delays or processing hiccups. • you get instant bank confirmation when your payment goes through ",
+   "attachment_text": "",
+   "expect": [
+    {
+     "kind": "statement",
+     "item_kind": "card_bill",
+     "card_bank": "HDFC",
+     "card_last4": "4821",
+     "amount": 1734200,
+     "min_due": 87000,
+     "due_on": "2026-11-21",
+     "statement_on": "2026-10-31"
+    }
+   ]
+  },
+  {
+   "id": "cred_due_reminder",
+   "body_source": "real",
+   "sender": "CRED <protect[at]cred.club>",
+   "subject": "Your credit card bill is due on Nov 21, 2026: Pay now to maintain your credit score",
+   "date": "2026-11-17T15:35+05:30",
+   "text": " Asha, your credit card payment is due HDFC Bank •••• 4821 Due amount Due date ₹17,342 Nov 21, 2026 pay before the due date to avoid late fees & protect your credit score. Pay now paying on CRED comes with perks • no late fees. ever. we cover you against delays or processing hiccups. • you get instant bank confirmation when your payment goes through • you earn exclusive rewards when you pay your full bill CRED PROTECT Active Your card is protected with CRED for timely reminders and hidden charge detection. latest statement detected bill amount 31st October, 2026 17,342.00 CRED protect scanned your latest statement for this card and detected no hidden charges . Review details CRED protect detected over ₹809cr in extra charges for members like you in the last month. copyright © 2026 Dreamplug Technologies Pvt Ltd. all rights reserved. unsubscribe",
+   "attachment_text": "",
+   "expect": [
+    {
+     "kind": "reminder",
+     "item_kind": "card_bill",
+     "card_bank": "HDFC",
+     "card_last4": "4821",
+     "amount": 1734200,
+     "due_on": "2026-11-21"
+    }
+   ]
+  },
+  {
+   "id": "cred_due_reminder_cardless",
+   "body_source": "real wording with the card number removed (the case the real run hit)",
+   "sender": "CRED <protect[at]cred.club>",
+   "subject": "Your credit card bill is due on Nov 21, 2026: Pay now to maintain your credit score",
+   "date": "2026-11-17T15:35+05:30",
+   "text": " Asha, your credit card payment is due HDFC Bank Due amount Due date ₹17,342 Nov 21, 2026 pay before the due date to avoid late fees & protect your credit score. Pay now",
+   "attachment_text": "",
+   "expect": [
+    {
+     "kind": "reminder",
+     "item_kind": "card_bill",
+     "card_bank": "HDFC",
+     "card_last4": null,
+     "amount": 1734200,
+     "due_on": "2026-11-21"
+    }
+   ]
+  }
+ ],
+ "backfill_query_must_match": [
+  {
+   "sender": "CRED <protect[at]cred.club>",
+   "subject": "Important : New smart statement for your HDFC Bank card XXXX-4821 is here"
+  },
+  {
+   "sender": "CRED <protect[at]cred.club>",
+   "subject": "Your credit card bill is due on Nov 21, 2026: Pay now to maintain your credit score"
+  },
+  {
+   "sender": "<notifications[at]tataplayfiber.com>",
+   "subject": "Payment Invoice for your Tata Play Fiber account"
+  },
+  {
+   "sender": "<notifications[at]tataplayfiber.com>",
+   "subject": "Tata Play Fiber Plan annexure"
+  },
+  {
+   "sender": "Rentickle Support <payment.collections[at]rentickle.com>",
+   "subject": "Upcoming ECS auto-debit reminder for Order #800555101"
+  },
+  {
+   "sender": "Rentickle <ecs.operations[at]rentickle.com>",
+   "subject": "Rentickle :- NACH form rejected - Action required: #800555104"
+  },
+  {
+   "sender": "alerts <alerts[at]hdfcbank.bank.in>",
+   "subject": "HDFC Bank NACH Debit Mandate Update"
+  },
+  {
+   "sender": "RENTOMOJO <jo[at]rentomojo.com>",
+   "subject": "Peek Inside for Your Order Breakdown and Delivery Details"
+  },
+  {
+   "sender": "RENTOMOJO <no-reply[at]rentomojo.com>",
+   "subject": "Asha rao, your card has been unlisted.`"
+  }
+ ],
+ "needs_attachments_true": [
+  {
+   "sender": "RENTOMOJO <jo[at]rentomojo.com>",
+   "subject": "Peek Inside for Your Order Breakdown and Delivery Details"
+  },
+  {
+   "sender": "<notifications[at]tataplayfiber.com>",
+   "subject": "Payment Invoice for your Tata Play Fiber account"
+  },
+  {
+   "sender": "<notifications[at]tataplayfiber.com>",
+   "subject": "Tata Play Fiber Plan annexure"
+  }
+ ]
+}

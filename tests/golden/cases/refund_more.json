@@ -1,0 +1,116 @@
+[
+ {
+  "id": "r_hdfc_card_refund",
+  "tags": [
+   "refund"
+  ],
+  "msg": {
+   "sender": "alerts@hdfcbank.net",
+   "subject": "Refund credited to your credit card",
+   "date": "2026-12-07T10:00+05:30",
+   "text": "Rs. 899.00 has been credited to your HDFC Bank Credit Card ending 1111 on 07 Dec, 2026 as a refund from MYNTRA."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "direction": "in",
+   "amount": 89900
+  }
+ },
+ {
+  "id": "r_axis_card_refund",
+  "tags": [
+   "refund"
+  ],
+  "msg": {
+   "sender": "alerts@axisbank.com",
+   "subject": "Credit alert on Axis Bank Credit Card",
+   "date": "2026-12-07T11:00+05:30",
+   "text": "INR 899.00 refund from MYNTRA has been credited to your Axis Bank Credit Card no. XX4321 on 07-12-26."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "direction": "in",
+   "amount": 89900
+  }
+ },
+ {
+  "id": "r_zomato_refund_wallet",
+  "tags": [
+   "refund",
+   "food"
+  ],
+  "msg": {
+   "sender": "Zomato <noreply@zomato.com>",
+   "subject": "Refund for your Zomato order",
+   "date": "2026-12-07T12:00+05:30",
+   "text": "Hi, we have refunded ₹ 312.00 for order #7654321 to your Zomato credits."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "direction": "in",
+   "amount": 31200,
+   "merchant": "Zomato"
+  }
+ },
+ {
+  "id": "r_blinkit_refund",
+  "tags": [
+   "refund",
+   "food"
+  ],
+  "msg": {
+   "sender": "Blinkit <noreply@blinkit.com>",
+   "subject": "Refund initiated for missing item",
+   "date": "2026-12-07T13:00+05:30",
+   "text": "We have initiated a refund of ₹ 85.00 for a missing item in your order. It will reach your source account in 2-3 days."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "direction": "in",
+   "amount": 8500,
+   "merchant": "Blinkit"
+  }
+ },
+ {
+  "id": "r_amazon_refund_processed",
+  "tags": [
+   "refund"
+  ],
+  "msg": {
+   "sender": "Amazon.in <refunds@amazon.in>",
+   "subject": "Your refund of ₹2,100.00 has been processed",
+   "date": "2026-12-08T10:00+05:30",
+   "text": "Hello, we have processed your refund of ₹2,100.00 for order 404-7654321-1234567. Refund will be credited to your original payment method."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "direction": "in",
+   "amount": 210000,
+   "merchant": "Amazon"
+  }
+ },
+ {
+  "id": "r_sbi_upi_reversal",
+  "tags": [
+   "refund",
+   "reversal"
+  ],
+  "msg": {
+   "sender": "SBI <donotreply.sbiatm@alerts.sbi.co.in>",
+   "subject": "Transaction alert",
+   "date": "2026-12-08T11:00+05:30",
+   "text": "Dear Customer, your UPI txn of Rs 349.00 on 01Dec26 has failed and the amount has been reversed to your A/c XX1234. Refno 433000000011. -SBI"
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "reversal",
+   "direction": "in",
+   "amount": 34900
+  }
+ }
+]

@@ -1,0 +1,379 @@
+[
+ {
+  "id": "scn3_c1",
+  "type": "scenario",
+  "tags": [
+   "audit3"
+  ],
+  "setup": {
+   "self_names": "Arjun Mehta"
+  },
+  "note": "C1 instamart delivered+UPI debit+refund credit: spend 1146 once, refund in 146",
+  "steps": [
+   {
+    "email": {
+     "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+     "subject": "You have done a UPI txn. Check details!",
+     "date": "2026-12-05T09:59+05:30",
+     "text": "Dear Customer, Rs.1146.00 has been debited from account 2222 to VPA swiggy@icici Swiggy on 05-12-26. Your UPI transaction reference number is 433600000700."
+    }
+   },
+   {
+    "email": {
+     "sender": "Swiggy Instamart <noreply@swiggy.in>",
+     "subject": "Your Instamart order was delivered",
+     "date": "2026-12-05T10:00+05:30",
+     "text": "Your order has been delivered. Total paid: Rs 1,146.00. 1 item was unavailable; refund of Rs 146.00 has been initiated to your original payment method."
+    }
+   },
+   {
+    "email": {
+     "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+     "subject": "Account credited",
+     "date": "2026-12-05T13:00+05:30",
+     "text": "Dear Customer, Rs.146.00 has been credited to your account 2222 by VPA swiggy@icici SWIGGY REFUND on 05-12-26. UPI ref 433600000777."
+    }
+   }
+  ],
+  "expect": {
+   "counted_total": 100000,
+   "income_total": 0
+  }
+ },
+ {
+  "id": "scn3_c2",
+  "type": "scenario",
+  "tags": [
+   "audit3"
+  ],
+  "setup": {
+   "self_names": "Arjun Mehta"
+  },
+  "note": "C2 delivered + refund mail: spend 1146 once, refund 146",
+  "steps": [
+   {
+    "email": {
+     "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+     "subject": "You have done a UPI txn. Check details!",
+     "date": "2026-12-05T09:59+05:30",
+     "text": "Dear Customer, Rs.1146.00 has been debited from account 2222 to VPA swiggy@icici Swiggy on 05-12-26. Your UPI transaction reference number is 433600000700."
+    }
+   },
+   {
+    "email": {
+     "sender": "Swiggy Instamart <noreply@swiggy.in>",
+     "subject": "Your Instamart order was delivered",
+     "date": "2026-12-05T10:00+05:30",
+     "text": "Your order has been delivered. Total paid: Rs 1,146.00. 1 item was unavailable; refund of Rs 146.00 has been initiated to your original payment method."
+    }
+   },
+   {
+    "email": {
+     "sender": "Swiggy Instamart <noreply@swiggy.in>",
+     "subject": "Refund for missing item",
+     "date": "2026-12-05T12:00+05:30",
+     "text": "Sorry, an item was missing from your order delivered today. Refund of Rs 146.00 has been processed to your UPI account. Total paid Rs 1,146.00."
+    }
+   }
+  ],
+  "expect": {
+   "counted_total": 100000,
+   "income_total": 0
+  }
+ },
+ {
+  "id": "scn3_c3",
+  "type": "scenario",
+  "tags": [
+   "audit3"
+  ],
+  "setup": {
+   "self_names": "Arjun Mehta"
+  },
+  "note": "C3 amazonpay card topup+spend: spend 500 once; wallet pairing removed 2026-12-06; owner question later",
+  "steps": [
+   {
+    "email": {
+     "sender": "ICICI Bank <alerts@icicibank.com>",
+     "subject": "Transaction alert",
+     "date": "2026-12-06T10:00+05:30",
+     "text": "Dear Customer, your ICICI Bank Debit Card XX9988 has been used for a transaction of INR 500.00 on Dec 06, 2026 at 10:00:02. Info: AMAZON PAY INDIA PRIVA."
+    }
+   },
+   {
+    "email": {
+     "sender": "Amazon Pay <no-reply@amazonpay.in>",
+     "subject": "Money added to Amazon Pay balance",
+     "date": "2026-12-06T10:00+05:30",
+     "text": "Rs 500.00 has been added to your Amazon Pay balance using your ICICI Bank Debit Card ending 9988."
+    }
+   },
+   {
+    "email": {
+     "sender": "Amazon Pay <no-reply@amazonpay.in>",
+     "subject": "Payment successful",
+     "date": "2026-12-06T18:00+05:30",
+     "text": "You paid Rs 500.00 to Blinkit using Amazon Pay balance."
+    }
+   }
+  ],
+  "expect": {
+   "counted_total": 100000,
+   "income_total": 0
+  }
+ },
+ {
+  "id": "scn3_c4",
+  "type": "scenario",
+  "tags": [
+   "audit3"
+  ],
+  "setup": {
+   "self_names": "Arjun Mehta"
+  },
+  "note": "C4 paytm card topup ADD MONEY: spend 250 once, income 0",
+  "steps": [
+   {
+    "email": {
+     "sender": "ICICI Bank <alerts@icicibank.com>",
+     "subject": "Transaction alert",
+     "date": "2026-12-13T10:00+05:30",
+     "text": "Dear Customer, your ICICI Bank Debit Card XX9988 has been used for a transaction of INR 250.00 on Dec 13, 2026 at 10:00:02. Info: PAYTM ADD MONEY."
+    }
+   },
+   {
+    "email": {
+     "sender": "Paytm <no-reply@paytm.com>",
+     "subject": "Money added to your Paytm Wallet",
+     "date": "2026-12-13T10:00+05:30",
+     "text": "Rs. 250.00 has been added to your Paytm Wallet using your ICICI Debit Card XX9988."
+    }
+   },
+   {
+    "email": {
+     "sender": "Paytm <no-reply@paytm.com>",
+     "subject": "Payment successful",
+     "date": "2026-12-14T10:00+05:30",
+     "text": "Rs. 250.00 paid to Cafe Coffee Day."
+    }
+   }
+  ],
+  "expect": {
+   "counted_total": 25000,
+   "income_total": 0
+  }
+ },
+ {
+  "id": "scn3_c4b",
+  "type": "scenario",
+  "tags": [
+   "audit3"
+  ],
+  "setup": {
+   "self_names": "Arjun Mehta"
+  },
+  "note": "C4b paytm card topup ONE97: spend 250 once; wallet pairing removed 2026-12-06; owner question later",
+  "steps": [
+   {
+    "email": {
+     "sender": "ICICI Bank <alerts@icicibank.com>",
+     "subject": "Transaction alert",
+     "date": "2026-12-13T10:00+05:30",
+     "text": "Dear Customer, your ICICI Bank Debit Card XX9988 has been used for a transaction of INR 250.00 on Dec 13, 2026 at 10:00:02. Info: ONE97 COMMUNICATIONS."
+    }
+   },
+   {
+    "email": {
+     "sender": "Paytm <no-reply@paytm.com>",
+     "subject": "Money added to your Paytm Wallet",
+     "date": "2026-12-13T10:00+05:30",
+     "text": "Rs. 250.00 has been added to your Paytm Wallet using your ICICI Debit Card XX9988."
+    }
+   },
+   {
+    "email": {
+     "sender": "Paytm <no-reply@paytm.com>",
+     "subject": "Payment successful",
+     "date": "2026-12-14T10:00+05:30",
+     "text": "Rs. 250.00 paid to Cafe Coffee Day."
+    }
+   }
+  ],
+  "expect": {
+   "counted_total": 50000,
+   "income_total": 0
+  }
+ },
+ {
+  "id": "scn3_c5",
+  "type": "scenario",
+  "tags": [
+   "audit3"
+  ],
+  "setup": {
+   "self_names": "Arjun Mehta"
+  },
+  "note": "C5 amazon refund mail + card credit: refund 1299 once",
+  "steps": [
+   {
+    "email": {
+     "sender": "Amazon <return@amazon.in>",
+     "subject": "Your refund has been processed",
+     "date": "2026-12-07T10:00+05:30",
+     "text": "Hi, we have processed a refund of Rs 1,299.00 for your return. The amount will be credited to your original payment method in 3-5 business days."
+    }
+   },
+   {
+    "email": {
+     "sender": "Axis Bank <alerts@axisbank.com>",
+     "subject": "Refund credited",
+     "date": "2026-12-09T10:00+05:30",
+     "text": "INR 1299.00 refund from AMAZON has been credited to your Axis Bank Credit Card no. XX4321 on 09-12-26."
+    }
+   }
+  ],
+  "expect": {
+   "counted_total": 0,
+   "income_total": 129900
+  }
+ },
+ {
+  "id": "scn3_c6",
+  "type": "scenario",
+  "tags": [
+   "audit3"
+  ],
+  "setup": {
+   "self_names": "Arjun Mehta"
+  },
+  "note": "C6 flipkart one-line refund only: refund 799",
+  "steps": [
+   {
+    "email": {
+     "sender": "Flipkart <no-reply@flipkart.com>",
+     "subject": "Refund update",
+     "date": "2026-12-07T10:00+05:30",
+     "text": "Refund of Rs 799.00 has been initiated and will be credited to your account within 5-7 days."
+    }
+   }
+  ],
+  "expect": {
+   "counted_total": 0,
+   "income_total": 79900
+  }
+ },
+ {
+  "id": "scn3_c7",
+  "type": "scenario",
+  "tags": [
+   "audit3"
+  ],
+  "setup": {
+   "self_names": "Arjun Mehta"
+  },
+  "note": "C7 nykaa order no bank alert: spend 1499",
+  "steps": [
+   {
+    "email": {
+     "sender": "Nykaa <orders@nykaa.com>",
+     "subject": "Order confirmed #NYK123",
+     "date": "2026-12-08T10:00+05:30",
+     "text": "Your order is confirmed. Order total Rs 1,499.00 paid via UPI. If any item is out of stock, refund will be processed within 7 days."
+    }
+   }
+  ],
+  "expect": {
+   "counted_total": 149900
+  }
+ },
+ {
+  "id": "scn3_c8",
+  "type": "scenario",
+  "tags": [
+   "audit3"
+  ],
+  "setup": {
+   "self_names": "Arjun Mehta"
+  },
+  "note": "C8 bescom receipt: spend 1840",
+  "steps": [
+   {
+    "email": {
+     "sender": "BESCOM <bills@bescom.co.in>",
+     "subject": "Payment receipt - electricity bill",
+     "date": "2026-12-05T10:00+05:30",
+     "text": "Your bill for Nov has been generated and paid. Bill amount Rs 1,840.00. Paid on 05-Dec-26. Next due date 05-Jan-27."
+    }
+   }
+  ],
+  "expect": {
+   "counted_total": 184000
+  }
+ },
+ {
+  "id": "scn3_c9",
+  "type": "scenario",
+  "tags": [
+   "audit3"
+  ],
+  "setup": {
+   "self_names": "Arjun Mehta"
+  },
+  "note": "C9 cred cashback + bank credit: income 75 once",
+  "steps": [
+   {
+    "email": {
+     "sender": "CRED <protect@cred.club>",
+     "subject": "cashback credited",
+     "date": "2026-12-05T10:00+05:30",
+     "text": "Rs 75 cashback has been credited to your bank account linked to UPI."
+    }
+   },
+   {
+    "email": {
+     "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+     "subject": "Account credited",
+     "date": "2026-12-05T10:01+05:30",
+     "text": "Dear Customer, Rs.75.00 has been credited to your account 2222 by VPA cred.cashback@axisb CRED on 05-12-26. UPI ref 433600000999."
+    }
+   }
+  ],
+  "expect": {
+   "counted_total": 0,
+   "income_total": 7500
+  }
+ },
+ {
+  "id": "scn3_c10",
+  "type": "scenario",
+  "tags": [
+   "audit3"
+  ],
+  "setup": {
+   "self_names": "Arjun Mehta"
+  },
+  "note": "C10 imps self out + in: no spend, no income",
+  "steps": [
+   {
+    "email": {
+     "sender": "SBI <donotreply.sbiatm@alerts.sbi.co.in>",
+     "subject": "Transaction alert",
+     "date": "2026-12-05T10:00+05:30",
+     "text": "Your a/c no. XXXX1234 is debited for Rs.20,000.00 on 05Dec26. IMPS to ARJUN MEHTA (Ref 433600000889)."
+    }
+   },
+   {
+    "email": {
+     "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+     "subject": "Account credited",
+     "date": "2026-12-05T10:02+05:30",
+     "text": "Dear Customer, Rs.20000.00 has been credited to your account 2222 by IMPS from ARJUN MEHTA on 05-12-26."
+    }
+   }
+  ],
+  "expect": {
+   "counted_total": 0,
+   "income_total": 0
+  }
+ }
+]

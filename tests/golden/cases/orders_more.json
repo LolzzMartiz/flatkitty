@@ -1,0 +1,184 @@
+[
+ {
+  "id": "o_amazon_order_confirm",
+  "tags": [
+   "order"
+  ],
+  "msg": {
+   "sender": "Amazon.in <order-update@amazon.in>",
+   "subject": "Ordered: Boat Airdopes",
+   "date": "2026-12-16T11:00+05:30",
+   "text": "Thank you for your order. Order 408-1111111-2222222. Order Total: ₹ 1,299.00. Arriving Friday."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 129900,
+   "merchant": "Amazon",
+   "kind": "invoice"
+  }
+ },
+ {
+  "id": "o_amazon_order_total_inr",
+  "tags": [
+   "order"
+  ],
+  "msg": {
+   "sender": "Amazon.in <auto-confirm@amazon.in>",
+   "subject": "Your Amazon.in order",
+   "date": "2026-12-16T12:00+05:30",
+   "text": "Hello, your order has been placed. Order Total: INR 549.00. Payment method: Pay on Delivery."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 54900,
+   "merchant": "Amazon",
+   "kind": "invoice"
+  }
+ },
+ {
+  "id": "o_swiggy_order_bill",
+  "tags": [
+   "order",
+   "food"
+  ],
+  "msg": {
+   "sender": "Swiggy <noreply@swiggy.in>",
+   "subject": "Your Swiggy order summary",
+   "date": "2026-12-17T10:00+05:30",
+   "text": "Thank you for ordering from Truffles. Item Total ₹ 420.00 Delivery Fee ₹ 25.00 Taxes ₹ 21.00 Bill Total ₹ 466.00 Paid via UPI"
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 46600,
+   "merchant": "Swiggy",
+   "kind": "invoice"
+  }
+ },
+ {
+  "id": "o_swiggy_instamart",
+  "tags": [
+   "order",
+   "food"
+  ],
+  "msg": {
+   "sender": "Swiggy Instamart <noreply@swiggy.in>",
+   "subject": "Your Instamart order has been delivered",
+   "date": "2026-12-17T11:00+05:30",
+   "text": "Order delivered. Item total ₹ 310.00 Handling ₹ 5.00 Grand Total ₹ 335.00 Paid via card."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 33500,
+   "merchant": "Swiggy",
+   "kind": "invoice"
+  }
+ },
+ {
+  "id": "o_zomato_order_cod",
+  "tags": [
+   "order",
+   "food"
+  ],
+  "msg": {
+   "sender": "Zomato <noreply@zomato.com>",
+   "subject": "Your Zomato order from Burger King",
+   "date": "2026-12-17T12:00+05:30",
+   "text": "Thanks for ordering from Burger King. Item total ₹ 280.00 Delivery ₹ 20.00 Total paid ₹ 320.00 Paid via Cash on delivery"
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 32000,
+   "merchant": "Zomato",
+   "kind": "invoice"
+  }
+ },
+ {
+  "id": "o_zomato_gold_fee",
+  "tags": [
+   "order",
+   "food"
+  ],
+  "msg": {
+   "sender": "Zomato <noreply@zomato.com>",
+   "subject": "Your Zomato Gold membership",
+   "date": "2026-12-17T13:00+05:30",
+   "text": "Welcome to Zomato Gold. Membership fee: Total paid ₹ 149.00 Paid via UPI"
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 14900,
+   "merchant": "Zomato"
+  }
+ },
+ {
+  "id": "o_blinkit_order_delivered",
+  "tags": [
+   "order",
+   "food"
+  ],
+  "msg": {
+   "sender": "Blinkit <noreply@blinkit.com>",
+   "subject": "Your order has been delivered",
+   "date": "2026-12-18T10:00+05:30",
+   "text": "Hi, your Blinkit order was delivered. Items ₹ 250.00 Handling charge ₹ 4.00 Bill total ₹ 264.00 Paid via UPI"
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 26400,
+   "merchant": "Blinkit",
+   "kind": "invoice"
+  }
+ },
+ {
+  "id": "o_blinkit_order_small_cart",
+  "tags": [
+   "order",
+   "food"
+  ],
+  "msg": {
+   "sender": "Blinkit <noreply@blinkit.com>",
+   "subject": "Your order has been delivered",
+   "date": "2026-12-18T11:00+05:30",
+   "text": "Order delivered in 9 minutes. Bill total ₹ 87.00 incl. small cart fee ₹ 20.00. Paid via card"
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 8700,
+   "merchant": "Blinkit",
+   "kind": "invoice"
+  }
+ },
+ {
+  "id": "o_amazon_order_cancel",
+  "tags": [
+   "order",
+   "noise"
+  ],
+  "msg": {
+   "sender": "Amazon.in <order-update@amazon.in>",
+   "subject": "Your order has been cancelled",
+   "date": "2026-12-18T12:00+05:30",
+   "text": "Your order 408-3333333-4444444 for Boat Airdopes (₹ 1,299.00) has been cancelled. No charge was made."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ }
+]

@@ -1,0 +1,256 @@
+[
+ {
+  "id": "a3n_fut1",
+  "tags": [
+   "audit3",
+   "neighbour"
+  ],
+  "msg": {
+   "sender": "Myntra <updates@myntra.com>",
+   "subject": "Refund processed",
+   "text": "Your refund of Rs 899.00 has been issued and will be credited to your card in 5 days."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "direction": "in",
+   "amount": 89900,
+   "merchant": "Myntra"
+  }
+ },
+ {
+  "id": "a3n_fut2",
+  "tags": [
+   "audit3",
+   "neighbour"
+  ],
+  "msg": {
+   "sender": "Nykaa <orders@nykaa.com>",
+   "subject": "Order confirmed #NYK9",
+   "text": "Order total Rs 749.00 paid via card. Refund will be initiated if an item is unavailable."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 74900,
+   "merchant": "Nykaa"
+  }
+ },
+ {
+  "id": "a3n_fut3",
+  "tags": [
+   "audit3",
+   "neighbour"
+  ],
+  "msg": {
+   "sender": "Amazon.in <return@amazon.in>",
+   "subject": "Return scheduled",
+   "text": "Refund of Rs 540 will be processed after the pickup is completed."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "a3n_part1",
+  "tags": [
+   "audit3",
+   "neighbour"
+  ],
+  "msg": {
+   "sender": "Zepto <noreply@zeptonow.com>",
+   "subject": "Refund for unavailable item",
+   "text": "An item was unavailable in your order delivered today. Refund of Rs 60.00 has been processed to your UPI account. Total paid Rs 480.00."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "direction": "in",
+   "amount": 6000,
+   "merchant": "Zepto"
+  }
+ },
+ {
+  "id": "a3n_part2",
+  "tags": [
+   "audit3",
+   "neighbour"
+  ],
+  "msg": {
+   "sender": "Zepto <noreply@zeptonow.com>",
+   "subject": "Your Zepto order was delivered",
+   "text": "Your order has been delivered. Total paid: Rs 480.00. 1 item was unavailable; refund of Rs 60.00 has been initiated."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 48000,
+   "merchant": "Zepto"
+  }
+ },
+ {
+  "id": "a3n_part3",
+  "tags": [
+   "audit3",
+   "neighbour"
+  ],
+  "msg": {
+   "sender": "Swiggy Instamart <noreply@swiggy.in>",
+   "subject": "Refund processed",
+   "text": "Refund of Rs 90.00 has been processed for the missing item in your order."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "direction": "in",
+   "amount": 9000,
+   "merchant": "Swiggy"
+  }
+ },
+ {
+  "id": "a3n_bill1",
+  "tags": [
+   "audit3",
+   "neighbour"
+  ],
+  "msg": {
+   "sender": "Tata Power <bills@tatapower.com>",
+   "subject": "Your bill is generated",
+   "text": "Your electricity bill of Rs 2,210.00 has been generated. Due date 18-Dec-26. Please pay by the due date to avoid late fee."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "a3n_bill2",
+  "tags": [
+   "audit3",
+   "neighbour"
+  ],
+  "msg": {
+   "sender": "Jio <ebill@jio.com>",
+   "subject": "Payment successful",
+   "text": "Your Jio bill has been generated and paid. Bill amount Rs 399.00. Payment received on 05-Dec-26. Next due date 05-Jan-27."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 39900,
+   "merchant": "Jio"
+  }
+ },
+ {
+  "id": "a3n_bill3",
+  "tags": [
+   "audit3",
+   "neighbour"
+  ],
+  "msg": {
+   "sender": "Hathway <billing@hathway.com>",
+   "subject": "Payment receipt",
+   "text": "Your Hathway bill for Nov was generated. Amount Rs 650.00 paid on 04-Dec-26. Due date for next bill 04-Jan-27."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 65000,
+   "merchant": "Hathway"
+  }
+ },
+ {
+  "id": "a3n_cb1",
+  "tags": [
+   "audit3",
+   "neighbour"
+  ],
+  "msg": {
+   "sender": "PhonePe <noreply@phonepe.com>",
+   "subject": "Cashback coming",
+   "text": "Cashback of Rs 20 will be credited to your wallet by tomorrow."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "a3n_cb2",
+  "tags": [
+   "audit3",
+   "neighbour"
+  ],
+  "msg": {
+   "sender": "CRED <protect@cred.club>",
+   "subject": "cashback credited",
+   "text": "Rs 40 cashback has been credited to your bank account linked to UPI."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "income",
+   "direction": "in",
+   "amount": 4000
+  }
+ },
+ {
+  "id": "a3n_tc1",
+  "tags": [
+   "audit3",
+   "neighbour"
+  ],
+  "msg": {
+   "sender": "ICICI Bank <alerts@icicibank.com>",
+   "subject": "Transaction alert",
+   "text": "Dear Customer, your ICICI Bank Debit Card XX9988 has been used for a transaction of INR 900.00 on Dec 06, 2026 at 10:00:02. Info: AMAZON PAY INDIA PRIVATE LIMITED GROCERIES."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 90000
+  }
+ },
+ {
+  "id": "a3n_tc2",
+  "tags": [
+   "audit3",
+   "neighbour"
+  ],
+  "msg": {
+   "sender": "ICICI Bank <alerts@icicibank.com>",
+   "subject": "Transaction alert",
+   "text": "Dear Customer, your ICICI Bank Debit Card XX9988 has been used for a transaction of INR 300.00 on Dec 06, 2026 at 10:00:02. Info: ONE97 COMMUNICATIONS."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 30000
+  }
+ },
+ {
+  "id": "a3n_tc3",
+  "tags": [
+   "audit3",
+   "neighbour"
+  ],
+  "msg": {
+   "sender": "ICICI Bank <alerts@icicibank.com>",
+   "subject": "Transaction alert",
+   "text": "Dear Customer, your ICICI Bank Debit Card XX9988 has been used for a transaction of INR 120.00 on Dec 06, 2026 at 10:00:02. Info: BLINKIT."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 12000,
+   "merchant": "Blinkit"
+  }
+ }
+]

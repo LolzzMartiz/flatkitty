@@ -1,0 +1,768 @@
+[
+ {
+  "id": "scn5_A_real_amzpay_other_card_plus_topup",
+  "type": "scenario",
+  "setup": {
+   "self_names": "Arjun Mehta"
+  },
+  "note": "real purchase via AMAZON PAY on card 4471 + topup leg+wallet on 9988; wallet pairing removed 2026-12-06; owner question later",
+  "steps": [
+   {
+    "email": {
+     "sender": "ICICI Bank <alerts@icicibank.com>",
+     "subject": "Transaction alert",
+     "date": "2026-12-06T13:00+05:30",
+     "text": "Dear Customer, your ICICI Bank Debit Card XX4471 has been used for a transaction of INR 500.00 on Dec 06, 2026 at 13:00:11. Info: AMAZON PAY INDIA PRIVA."
+    }
+   },
+   {
+    "email": {
+     "sender": "ICICI Bank <alerts@icicibank.com>",
+     "subject": "Transaction alert",
+     "date": "2026-12-06T15:00+05:30",
+     "text": "Dear Customer, your ICICI Bank Debit Card XX9988 has been used for a transaction of INR 500.00 on Dec 06, 2026 at 15:00:11. Info: AMAZON PAY INDIA PRIVA."
+    }
+   },
+   {
+    "email": {
+     "sender": "Amazon Pay <no-reply@amazonpay.in>",
+     "subject": "Money added to your Amazon Pay balance",
+     "date": "2026-12-06T15:01+05:30",
+     "text": "Rs 500.00 has been added to your Amazon Pay balance using your ICICI Bank Debit Card ending 9988."
+    }
+   }
+  ],
+  "expect": {
+   "spend_total": 100000
+  },
+  "tags": [
+   "audit5"
+  ]
+ },
+ {
+  "id": "scn5_B_amazon_in_purchase_then_topup",
+  "type": "scenario",
+  "setup": {
+   "self_names": "Arjun Mehta"
+  },
+  "note": "real AMAZON IN purchase 11:00 then topup leg+wallet 15:00 same amount; wallet pairing removed 2026-12-06; owner question later",
+  "steps": [
+   {
+    "email": {
+     "sender": "ICICI Bank <alerts@icicibank.com>",
+     "subject": "Transaction alert",
+     "date": "2026-12-06T11:00+05:30",
+     "text": "Dear Customer, your ICICI Bank Debit Card XX9988 has been used for a transaction of INR 500.00 on Dec 06, 2026 at 11:00:11. Info: AMAZON IN."
+    }
+   },
+   {
+    "email": {
+     "sender": "ICICI Bank <alerts@icicibank.com>",
+     "subject": "Transaction alert",
+     "date": "2026-12-06T15:00+05:30",
+     "text": "Dear Customer, your ICICI Bank Debit Card XX9988 has been used for a transaction of INR 500.00 on Dec 06, 2026 at 15:00:11. Info: AMAZON PAY INDIA PRIVA."
+    }
+   },
+   {
+    "email": {
+     "sender": "Amazon Pay <no-reply@amazonpay.in>",
+     "subject": "Money added to your Amazon Pay balance",
+     "date": "2026-12-06T15:01+05:30",
+     "text": "Rs 500.00 has been added to your Amazon Pay balance using your ICICI Bank Debit Card ending 9988."
+    }
+   }
+  ],
+  "expect": {
+   "spend_total": 100000
+  },
+  "tags": [
+   "audit5"
+  ]
+ },
+ {
+  "id": "scn5_C_two_topups_same_amount",
+  "type": "scenario",
+  "setup": {
+   "self_names": "Arjun Mehta"
+  },
+  "note": "leg,wallet,leg,wallet; wallet pairing removed 2026-12-06; owner question later",
+  "steps": [
+   {
+    "email": {
+     "sender": "ICICI Bank <alerts@icicibank.com>",
+     "subject": "Transaction alert",
+     "date": "2026-12-06T15:00+05:30",
+     "text": "Dear Customer, your ICICI Bank Debit Card XX9988 has been used for a transaction of INR 500.00 on Dec 06, 2026 at 15:00:11. Info: AMAZON PAY INDIA PRIVA."
+    }
+   },
+   {
+    "email": {
+     "sender": "Amazon Pay <no-reply@amazonpay.in>",
+     "subject": "Money added to your Amazon Pay balance",
+     "date": "2026-12-06T15:01+05:30",
+     "text": "Rs 500.00 has been added to your Amazon Pay balance using your ICICI Bank Debit Card ending 9988."
+    }
+   },
+   {
+    "email": {
+     "sender": "ICICI Bank <alerts@icicibank.com>",
+     "subject": "Transaction alert",
+     "date": "2026-12-06T18:00+05:30",
+     "text": "Dear Customer, your ICICI Bank Debit Card XX9988 has been used for a transaction of INR 500.00 on Dec 06, 2026 at 18:00:11. Info: AMAZON PAY INDIA PRIVA."
+    }
+   },
+   {
+    "email": {
+     "sender": "Amazon Pay <no-reply@amazonpay.in>",
+     "subject": "Money added to your Amazon Pay balance",
+     "date": "2026-12-06T18:01+05:30",
+     "text": "Rs 500.00 has been added to your Amazon Pay balance using your ICICI Bank Debit Card ending 9988. Reference 2."
+    }
+   }
+  ],
+  "expect": {
+   "spend_total": 100000
+  },
+  "tags": [
+   "audit5"
+  ]
+ },
+ {
+  "id": "scn5_C2_two_legs_one_wallet",
+  "type": "scenario",
+  "setup": {
+   "self_names": "Arjun Mehta"
+  },
+  "note": "leg 15:00 + leg 18:00 (real purchase via amazon pay) + one wallet mail; wallet pairing removed 2026-12-06; owner question later",
+  "steps": [
+   {
+    "email": {
+     "sender": "ICICI Bank <alerts@icicibank.com>",
+     "subject": "Transaction alert",
+     "date": "2026-12-06T15:00+05:30",
+     "text": "Dear Customer, your ICICI Bank Debit Card XX9988 has been used for a transaction of INR 500.00 on Dec 06, 2026 at 15:00:11. Info: AMAZON PAY INDIA PRIVA."
+    }
+   },
+   {
+    "email": {
+     "sender": "ICICI Bank <alerts@icicibank.com>",
+     "subject": "Transaction alert",
+     "date": "2026-12-06T18:00+05:30",
+     "text": "Dear Customer, your ICICI Bank Debit Card XX9988 has been used for a transaction of INR 500.00 on Dec 06, 2026 at 18:00:11. Info: AMAZON PAY INDIA PRIVA."
+    }
+   },
+   {
+    "email": {
+     "sender": "Amazon Pay <no-reply@amazonpay.in>",
+     "subject": "Money added to your Amazon Pay balance",
+     "date": "2026-12-06T15:01+05:30",
+     "text": "Rs 500.00 has been added to your Amazon Pay balance using your ICICI Bank Debit Card ending 9988."
+    }
+   }
+  ],
+  "expect": {
+   "spend_total": 100000
+  },
+  "tags": [
+   "audit5"
+  ]
+ },
+ {
+  "id": "scn5_E_paytm_upi_topup_plus_one97_movie",
+  "type": "scenario",
+  "setup": {
+   "self_names": "Arjun Mehta"
+  },
+  "note": "UPI addmoney + paytm wallet mail + separate ONE97 card movie purchase",
+  "steps": [
+   {
+    "email": {
+     "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+     "subject": "You have done a UPI txn. Check details!",
+     "date": "2026-12-07T19:55+05:30",
+     "text": "Dear Customer, Rs.649.00 has been debited from account 2222 to VPA paytm-addmoney@paytm Paytm Add Money on 07-12-26. Your UPI transaction reference number is 433600000771."
+    }
+   },
+   {
+    "email": {
+     "sender": "Paytm <no-reply@paytm.com>",
+     "subject": "Money added to your Paytm Wallet",
+     "date": "2026-12-07T19:55+05:30",
+     "text": "Rs. 649.00 has been added to your Paytm Wallet from your bank account."
+    }
+   },
+   {
+    "email": {
+     "sender": "ICICI Bank <alerts@icicibank.com>",
+     "subject": "Transaction alert",
+     "date": "2026-12-07T20:00+05:30",
+     "text": "Dear Customer, your ICICI Bank Debit Card XX9988 has been used for a transaction of INR 649.00 on Dec 07, 2026 at 20:00:11. Info: ONE97 COMMUNICATIONS LTD"
+    }
+   }
+  ],
+  "expect": {
+   "spend_total": 64900
+  },
+  "tags": [
+   "audit5"
+  ]
+ },
+ {
+  "id": "scn5_F_two_refunds_same_amount",
+  "type": "scenario",
+  "setup": {
+   "self_names": "Arjun Mehta"
+  },
+  "note": "two orders, two refund mails, two refund-VPA credits",
+  "steps": [
+   {
+    "email": {
+     "sender": "Amazon.in <auto-confirm@amazon.in>",
+     "subject": "Your Amazon.in order",
+     "date": "2026-12-01T10:00+05:30",
+     "text": "Hello Arjun, thank you for your order. Order #402-5550001-5550001. Item. Order Total: Rs 499.00. Paid by UPI."
+    }
+   },
+   {
+    "email": {
+     "sender": "Amazon.in <auto-confirm@amazon.in>",
+     "subject": "Your Amazon.in order",
+     "date": "2026-12-02T10:00+05:30",
+     "text": "Hello Arjun, thank you for your order. Order #402-5550002-5550002. Item. Order Total: Rs 499.00. Paid by UPI."
+    }
+   },
+   {
+    "email": {
+     "sender": "Amazon <return@amazon.in>",
+     "subject": "Your refund has been processed",
+     "date": "2026-12-03T10:00+05:30",
+     "text": "Hi, we have processed a refund of Rs 499.00 for your return of order #402-5550001-5550001. The amount will be credited to your original payment method in 3-5 business days."
+    }
+   },
+   {
+    "email": {
+     "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+     "subject": "Account credited",
+     "date": "2026-12-04T09:00+05:30",
+     "text": "Dear Customer, Rs.499.00 has been credited to your account 2222 by VPA amazonrefunds@apl AMAZON on 04-12-26. UPI ref 433611119001."
+    }
+   },
+   {
+    "email": {
+     "sender": "Amazon <return@amazon.in>",
+     "subject": "Your refund has been processed",
+     "date": "2026-12-05T10:00+05:30",
+     "text": "Hi, we have processed a refund of Rs 499.00 for your return of order #402-5550002-5550002. The amount will be credited to your original payment method in 3-5 business days."
+    }
+   },
+   {
+    "email": {
+     "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+     "subject": "Account credited",
+     "date": "2026-12-06T09:00+05:30",
+     "text": "Dear Customer, Rs.499.00 has been credited to your account 2222 by VPA amazonrefunds@apl AMAZON on 06-12-26. UPI ref 433611119002."
+    }
+   }
+  ],
+  "expect": {
+   "counted_total": 0,
+   "income_total": 0
+  },
+  "tags": [
+   "audit5"
+  ]
+ },
+ {
+  "id": "scn5_G_flatmate_vpa_refund_word",
+  "type": "scenario",
+  "setup": {
+   "self_names": "Arjun Mehta"
+  },
+  "note": "order 499 + flatmate credit from rohan.refund@ 499",
+  "steps": [
+   {
+    "email": {
+     "sender": "Amazon.in <auto-confirm@amazon.in>",
+     "subject": "Your Amazon.in order",
+     "date": "2026-12-01T10:00+05:30",
+     "text": "Hello Arjun, thank you for your order. Order #402-5550001-5550001. Item. Order Total: Rs 499.00. Paid by UPI."
+    }
+   },
+   {
+    "email": {
+     "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+     "subject": "Account credited",
+     "date": "2026-12-04T12:00+05:30",
+     "text": "Dear Customer, Rs.499.00 has been credited to your account 2222 by VPA rohan.refund@okaxis ROHAN VERMA on 04-12-26. UPI ref 433611119003."
+    }
+   }
+  ],
+  "expect": {
+   "counted_total": 49900,
+   "income_total": 49900
+  },
+  "tags": [
+   "audit5"
+  ]
+ },
+ {
+  "id": "scn5_H_two_cashbacks_two_credits",
+  "type": "scenario",
+  "setup": {
+   "self_names": "Arjun Mehta"
+  },
+  "note": "cashback mail, credit, cashback mail, credit",
+  "steps": [
+   {
+    "email": {
+     "sender": "CRED <protect@cred.club>",
+     "subject": "cashback credited",
+     "date": "2026-12-05T11:00+05:30",
+     "text": "Rs 120 cashback has been credited to your bank account linked to UPI."
+    }
+   },
+   {
+    "email": {
+     "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+     "subject": "Account credited",
+     "date": "2026-12-05T11:01+05:30",
+     "text": "Dear Customer, Rs.120.00 has been credited to your account 2222 by VPA cred.cashback@axisb CRED on 05-12-26. UPI ref 433611119004."
+    }
+   },
+   {
+    "email": {
+     "sender": "CRED <protect@cred.club>",
+     "subject": "cashback credited",
+     "date": "2026-12-05T15:00+05:30",
+     "text": "Rs 120 cashback has been credited to your bank account linked to UPI. Reference 2."
+    }
+   },
+   {
+    "email": {
+     "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+     "subject": "Account credited",
+     "date": "2026-12-05T15:01+05:30",
+     "text": "Dear Customer, Rs.120.00 has been credited to your account 2222 by VPA cred.cashback@axisb CRED on 05-12-26. UPI ref 433611119007."
+    }
+   }
+  ],
+  "expect": {
+   "income_total": 24000,
+   "txn_total": 4
+  },
+  "tags": [
+   "audit5"
+  ]
+ },
+ {
+  "id": "scn5_I_meera.synth_upi",
+  "type": "scenario",
+  "setup": {
+   "self_names": "Arjun Mehta"
+  },
+  "note": "UPI debit+credit with VPA meera.synth",
+  "steps": [
+   {
+    "email": {
+     "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+     "subject": "You have done a UPI txn. Check details!",
+     "date": "2026-12-05T12:00+05:30",
+     "text": "Dear Customer, Rs.2500.00 has been debited from account 2222 to VPA meera.synth@okicici MEERA PINTO on 05-12-26. Your UPI transaction reference number is 433611119005."
+    }
+   },
+   {
+    "email": {
+     "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+     "subject": "Account credited",
+     "date": "2026-12-05T13:00+05:30",
+     "text": "Dear Customer, Rs.2500.00 has been credited to your account 2222 by VPA meera.synth@okicici MEERA PINTO on 05-12-26. UPI ref 433611119006."
+    }
+   }
+  ],
+  "expect": {
+   "income_total": 250000,
+   "counted_total": 250000
+  },
+  "tags": [
+   "audit5"
+  ]
+ },
+ {
+  "id": "scn5_J_paytm_refund_vs_meera.synth",
+  "type": "scenario",
+  "setup": {
+   "self_names": "Arjun Mehta"
+  },
+  "steps": [
+   {
+    "email": {
+     "sender": "Paytm <no-reply@paytm.com>",
+     "subject": "Refund processed",
+     "date": "2026-12-05T10:00+05:30",
+     "text": "Your refund of Rs 2,500.00 has been processed. It will reflect in your bank account in 5-7 business days."
+    }
+   },
+   {
+    "email": {
+     "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+     "subject": "Account credited",
+     "date": "2026-12-06T10:00+05:30",
+     "text": "Dear Customer, Rs.2500.00 has been credited to your account 2222 by VPA meera.synth@okicici MEERA PINTO on 06-12-26. UPI ref 433611119008."
+    }
+   }
+  ],
+  "expect": {
+   "income_total": 500000,
+   "txn_total": 2
+  },
+  "tags": [
+   "audit5"
+  ]
+ },
+ {
+  "id": "scn5_r1_other_card",
+  "type": "scenario",
+  "tags": [
+   "audit5"
+  ],
+  "setup": {
+   "self_names": "Arjun Mehta"
+  },
+  "note": "topup leg+wallet name card 1111 vs 2222: leg stays a spend",
+  "steps": [
+   {
+    "email": {
+     "sender": "ICICI Bank <alerts@icicibank.com>",
+     "subject": "Transaction alert",
+     "date": "2026-12-03T10:00+05:30",
+     "text": "Dear Customer, your ICICI Bank Debit Card XX1111 has been used for a transaction of INR 700.00 on Dec 03, 2026 at 10:00:11. Info: AMAZON PAY INDIA PRIVA."
+    }
+   },
+   {
+    "email": {
+     "sender": "Amazon Pay <no-reply@amazonpay.in>",
+     "subject": "Money added to your Amazon Pay balance",
+     "date": "2026-12-03T10:02+05:30",
+     "text": "Rs 700.00 has been added to your Amazon Pay balance using your ICICI Bank Debit Card ending 2222."
+    }
+   }
+  ],
+  "expect": {
+   "spend_total": 70000
+  }
+ },
+ {
+  "id": "scn5_r1_same_card",
+  "type": "scenario",
+  "tags": [
+   "audit5"
+  ],
+  "setup": {
+   "self_names": "Arjun Mehta"
+  },
+  "note": "topup leg+wallet same card: demoted; wallet pairing removed 2026-12-06; owner question later",
+  "steps": [
+   {
+    "email": {
+     "sender": "ICICI Bank <alerts@icicibank.com>",
+     "subject": "Transaction alert",
+     "date": "2026-12-03T10:00+05:30",
+     "text": "Dear Customer, your ICICI Bank Debit Card XX1111 has been used for a transaction of INR 300.00 on Dec 03, 2026 at 10:00:11. Info: AMAZON PAY INDIA PRIVA."
+    }
+   },
+   {
+    "email": {
+     "sender": "Amazon Pay <no-reply@amazonpay.in>",
+     "subject": "Money added to your Amazon Pay balance",
+     "date": "2026-12-03T10:02+05:30",
+     "text": "Rs 300.00 has been added to your Amazon Pay balance using your ICICI Bank Debit Card ending 1111."
+    }
+   }
+  ],
+  "expect": {
+   "spend_total": 30000
+  }
+ },
+ {
+  "id": "scn5_r1_closest",
+  "type": "scenario",
+  "tags": [
+   "audit5"
+  ],
+  "setup": {
+   "self_names": "Arjun Mehta"
+  },
+  "note": "two legs one wallet: only the closest demoted; wallet pairing removed 2026-12-06; owner question later",
+  "steps": [
+   {
+    "email": {
+     "sender": "ICICI Bank <alerts@icicibank.com>",
+     "subject": "Transaction alert",
+     "date": "2026-12-03T08:00+05:30",
+     "text": "Dear Customer, your ICICI Bank Debit Card XX1111 has been used for a transaction of INR 800.00 on Dec 03, 2026 at 08:00:11. Info: AMAZON PAY INDIA PRIVA."
+    }
+   },
+   {
+    "email": {
+     "sender": "ICICI Bank <alerts@icicibank.com>",
+     "subject": "Transaction alert",
+     "date": "2026-12-03T09:00+05:30",
+     "text": "Dear Customer, your ICICI Bank Debit Card XX1111 has been used for a transaction of INR 800.00 on Dec 03, 2026 at 09:00:11. Info: AMAZON PAY INDIA PRIVA."
+    }
+   },
+   {
+    "email": {
+     "sender": "Amazon Pay <no-reply@amazonpay.in>",
+     "subject": "Money added to your Amazon Pay balance",
+     "date": "2026-12-03T09:01+05:30",
+     "text": "Rs 800.00 has been added to your Amazon Pay balance using your ICICI Bank Debit Card ending 1111."
+    }
+   }
+  ],
+  "expect": {
+   "spend_total": 160000
+  }
+ },
+ {
+  "id": "scn5_r2_bank_one97",
+  "type": "scenario",
+  "tags": [
+   "audit5"
+  ],
+  "setup": {
+   "self_names": "Arjun Mehta"
+  },
+  "note": "bank-funded paytm wallet mail must not demote ONE97 card alert",
+  "steps": [
+   {
+    "email": {
+     "sender": "ICICI Bank <alerts@icicibank.com>",
+     "subject": "Transaction alert",
+     "date": "2026-12-03T10:00+05:30",
+     "text": "Dear Customer, your ICICI Bank Debit Card XX1111 has been used for a transaction of INR 900.00 on Dec 03, 2026 at 10:00:11. Info: ONE97 COMMUNICATIONS LTD"
+    }
+   },
+   {
+    "email": {
+     "sender": "Paytm <no-reply@paytm.com>",
+     "subject": "Money added to your Paytm Wallet",
+     "date": "2026-12-03T10:02+05:30",
+     "text": "Rs. 900.00 has been added to your Paytm Wallet from your bank account."
+    }
+   }
+  ],
+  "expect": {
+   "spend_total": 90000
+  }
+ },
+ {
+  "id": "scn5_r2_card_one97",
+  "type": "scenario",
+  "tags": [
+   "audit5"
+  ],
+  "setup": {
+   "self_names": "Arjun Mehta"
+  },
+  "note": "card-funded wallet mail naming same card demotes; wallet pairing removed 2026-12-06; owner question later",
+  "steps": [
+   {
+    "email": {
+     "sender": "ICICI Bank <alerts@icicibank.com>",
+     "subject": "Transaction alert",
+     "date": "2026-12-03T10:00+05:30",
+     "text": "Dear Customer, your ICICI Bank Debit Card XX1111 has been used for a transaction of INR 950.00 on Dec 03, 2026 at 10:00:11. Info: ONE97 COMMUNICATIONS LTD"
+    }
+   },
+   {
+    "email": {
+     "sender": "Amazon Pay <no-reply@amazonpay.in>",
+     "subject": "Money added",
+     "date": "2026-12-03T10:02+05:30",
+     "text": "Rs 950.00 has been added to your Amazon Pay balance using your ICICI Bank Debit Card ending 1111."
+    }
+   }
+  ],
+  "expect": {
+   "spend_total": 95000
+  }
+ },
+ {
+  "id": "scn5_r3_wallet_first_twice",
+  "type": "scenario",
+  "tags": [
+   "audit5"
+  ],
+  "setup": {
+   "self_names": "Arjun Mehta"
+  },
+  "note": "wallet,leg,wallet,leg both pair; wallet pairing removed 2026-12-06; owner question later",
+  "steps": [
+   {
+    "email": {
+     "sender": "Amazon Pay <no-reply@amazonpay.in>",
+     "subject": "Money added to your Amazon Pay balance",
+     "date": "2026-12-03T10:00+05:30",
+     "text": "Rs 650.00 has been added to your Amazon Pay balance using your ICICI Bank Debit Card ending 1111."
+    }
+   },
+   {
+    "email": {
+     "sender": "ICICI Bank <alerts@icicibank.com>",
+     "subject": "Transaction alert",
+     "date": "2026-12-03T10:01+05:30",
+     "text": "Dear Customer, your ICICI Bank Debit Card XX1111 has been used for a transaction of INR 650.00 on Dec 03, 2026 at 10:01:11. Info: AMAZON PAY INDIA PRIVA."
+    }
+   },
+   {
+    "email": {
+     "sender": "Amazon Pay <no-reply@amazonpay.in>",
+     "subject": "Money added to your Amazon Pay balance",
+     "date": "2026-12-03T15:00+05:30",
+     "text": "Rs 650.00 has been added to your Amazon Pay balance using your ICICI Bank Debit Card ending 1111. Reference 2."
+    }
+   },
+   {
+    "email": {
+     "sender": "ICICI Bank <alerts@icicibank.com>",
+     "subject": "Transaction alert",
+     "date": "2026-12-03T15:01+05:30",
+     "text": "Dear Customer, your ICICI Bank Debit Card XX1111 has been used for a transaction of INR 650.00 on Dec 03, 2026 at 15:01:11. Info: AMAZON PAY INDIA PRIVA."
+    }
+   }
+  ],
+  "expect": {
+   "spend_total": 130000
+  }
+ },
+ {
+  "id": "scn5_r3_wallet_one_leg",
+  "type": "scenario",
+  "tags": [
+   "audit5"
+  ],
+  "setup": {
+   "self_names": "Arjun Mehta"
+  },
+  "note": "one wallet mail, two legs after: second leg is a spend; wallet pairing removed 2026-12-06; owner question later",
+  "steps": [
+   {
+    "email": {
+     "sender": "Amazon Pay <no-reply@amazonpay.in>",
+     "subject": "Money added to your Amazon Pay balance",
+     "date": "2026-12-03T10:00+05:30",
+     "text": "Rs 650.00 has been added to your Amazon Pay balance using your ICICI Bank Debit Card ending 1111."
+    }
+   },
+   {
+    "email": {
+     "sender": "ICICI Bank <alerts@icicibank.com>",
+     "subject": "Transaction alert",
+     "date": "2026-12-03T10:01+05:30",
+     "text": "Dear Customer, your ICICI Bank Debit Card XX1111 has been used for a transaction of INR 650.00 on Dec 03, 2026 at 10:01:11. Info: AMAZON PAY INDIA PRIVA."
+    }
+   },
+   {
+    "email": {
+     "sender": "ICICI Bank <alerts@icicibank.com>",
+     "subject": "Transaction alert",
+     "date": "2026-12-03T10:30+05:30",
+     "text": "Dear Customer, your ICICI Bank Debit Card XX1111 has been used for a transaction of INR 650.00 on Dec 03, 2026 at 10:30:11. Info: AMAZON PAY INDIA PRIVA."
+    }
+   }
+  ],
+  "expect": {
+   "spend_total": 130000
+  }
+ },
+ {
+  "id": "scn5_r4_flatmate_refund_word",
+  "type": "scenario",
+  "tags": [
+   "audit5"
+  ],
+  "setup": {
+   "self_names": "Arjun Mehta"
+  },
+  "note": "flatmate refund-word VPA after an order is income",
+  "steps": [
+   {
+    "email": {
+     "sender": "Amazon.in <auto-confirm@amazon.in>",
+     "subject": "Your Amazon.in order",
+     "date": "2026-12-01T10:00+05:30",
+     "text": "Hello Arjun, thank you for your order. Order #402-5550001-5550001. Item. Order Total: Rs 499.00. Paid by UPI."
+    }
+   },
+   {
+    "email": {
+     "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+     "subject": "Account credited",
+     "date": "2026-12-04T12:00+05:30",
+     "text": "Dear Customer, Rs.350.00 has been credited to your account 2222 by VPA rahul.refund@okaxis RAHUL SHAH on 04-12-26. UPI ref 433611119101."
+    }
+   }
+  ],
+  "expect": {
+   "counted_total": 49900,
+   "income_total": 35000
+  }
+ },
+ {
+  "id": "scn5_r4_merchant_refund",
+  "type": "scenario",
+  "tags": [
+   "audit5"
+  ],
+  "setup": {
+   "self_names": "Arjun Mehta"
+  },
+  "note": "merchant refund handle still a refund",
+  "steps": [
+   {
+    "email": {
+     "sender": "Amazon.in <auto-confirm@amazon.in>",
+     "subject": "Your Amazon.in order",
+     "date": "2026-12-01T10:00+05:30",
+     "text": "Hello Arjun, thank you for your order. Order #402-5550001-5550001. Item. Order Total: Rs 499.00. Paid by UPI."
+    }
+   },
+   {
+    "email": {
+     "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+     "subject": "Account credited",
+     "date": "2026-12-04T09:00+05:30",
+     "text": "Dear Customer, Rs.499.00 has been credited to your account 2222 by VPA amazonrefunds@apl AMAZON on 04-12-26. UPI ref 433611119001."
+    }
+   }
+  ],
+  "expect": {
+   "counted_total": 0,
+   "income_total": 0
+  }
+ },
+ {
+  "id": "scn5_r4_flatmate_known_refunds",
+  "type": "scenario",
+  "tags": [
+   "audit5"
+  ],
+  "setup": {
+   "self_names": "Arjun Mehta"
+  },
+  "note": "known flatmate with refunds@ handle",
+  "steps": [
+   {
+    "email": {
+     "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+     "subject": "Account credited",
+     "date": "2026-12-04T12:00+05:30",
+     "text": "Dear Customer, Rs.352.00 has been credited to your account 2222 by VPA flat.refunds@okicici PRIYA NAIR on 04-12-26. UPI ref 433611119103."
+    }
+   }
+  ],
+  "expect": {
+   "income_total": 35200
+  }
+ }
+]

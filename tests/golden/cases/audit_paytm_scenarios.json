@@ -1,0 +1,142 @@
+[
+ {
+  "id": "scn_paytm_bank_topup_then_wallet_spend",
+  "type": "scenario",
+  "tags": [
+   "audit",
+   "paytm"
+  ],
+  "steps": [
+   {
+    "email": {
+     "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+     "subject": "You have done a UPI txn. Check details!",
+     "date": "2026-12-13T10:00+05:30",
+     "text": "Dear Customer, Rs.1000.00 has been debited from account 2222 to VPA paytm-addmoney@paytm Paytm Add Money on 13-12-26. Your UPI transaction reference number is 433600000199."
+    }
+   },
+   {
+    "email": {
+     "sender": "Paytm <no-reply@paytm.com>",
+     "subject": "Money added to your Paytm Wallet",
+     "date": "2026-12-13T10:01+05:30",
+     "text": "Rs. 1,000.00 has been added to your Paytm Wallet from your bank account."
+    }
+   },
+   {
+    "email": {
+     "sender": "Paytm <no-reply@paytm.com>",
+     "subject": "Payment successful",
+     "date": "2026-12-14T10:00+05:30",
+     "text": "Rs. 300.00 paid to Cafe Coffee Day."
+    }
+   }
+  ],
+  "expect": {
+   "counted_total": 30000,
+   "income_total": 0,
+   "txn_total": 2
+  }
+ },
+ {
+  "id": "scn_paytm_topup_mail_before_leg",
+  "type": "scenario",
+  "tags": [
+   "audit",
+   "paytm"
+  ],
+  "steps": [
+   {
+    "email": {
+     "sender": "Paytm <no-reply@paytm.com>",
+     "subject": "Money added to your Paytm Wallet",
+     "date": "2026-12-13T10:01+05:30",
+     "text": "Rs. 1,000.00 has been added to your Paytm Wallet from your bank account."
+    }
+   },
+   {
+    "email": {
+     "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+     "subject": "You have done a UPI txn. Check details!",
+     "date": "2026-12-13T10:00+05:30",
+     "text": "Dear Customer, Rs.1000.00 has been debited from account 2222 to VPA paytm-addmoney@paytm Paytm Add Money on 13-12-26. Your UPI transaction reference number is 433600000199."
+    }
+   },
+   {
+    "email": {
+     "sender": "Paytm <no-reply@paytm.com>",
+     "subject": "Payment successful",
+     "date": "2026-12-14T10:00+05:30",
+     "text": "Rs. 300.00 paid to Cafe Coffee Day."
+    }
+   }
+  ],
+  "expect": {
+   "counted_total": 30000,
+   "income_total": 0,
+   "txn_total": 2
+  }
+ },
+ {
+  "id": "scn_paytm_card_topup_then_wallet_spend",
+  "type": "scenario",
+  "tags": [
+   "audit",
+   "paytm"
+  ],
+  "steps": [
+   {
+    "email": {
+     "sender": "Paytm <no-reply@paytm.com>",
+     "subject": "Money added to your Paytm Wallet",
+     "date": "2026-12-13T10:01+05:30",
+     "text": "Rs. 1,000.00 has been added to your Paytm Wallet using your HDFC Credit Card XX1234."
+    }
+   },
+   {
+    "email": {
+     "sender": "Paytm <no-reply@paytm.com>",
+     "subject": "Payment successful",
+     "date": "2026-12-14T10:00+05:30",
+     "text": "Rs. 300.00 paid to Cafe Coffee Day."
+    }
+   }
+  ],
+  "expect": {
+   "counted_total": 30000,
+   "income_total": 0,
+   "txn_total": 2
+  }
+ },
+ {
+  "id": "scn_paytm_topup_only",
+  "type": "scenario",
+  "tags": [
+   "audit",
+   "paytm"
+  ],
+  "steps": [
+   {
+    "email": {
+     "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+     "subject": "You have done a UPI txn. Check details!",
+     "date": "2026-12-13T10:00+05:30",
+     "text": "Dear Customer, Rs.1000.00 has been debited from account 2222 to VPA paytm-addmoney@paytm Paytm Add Money on 13-12-26. Your UPI transaction reference number is 433600000199."
+    }
+   },
+   {
+    "email": {
+     "sender": "Paytm <no-reply@paytm.com>",
+     "subject": "Money added to your Paytm Wallet",
+     "date": "2026-12-13T10:01+05:30",
+     "text": "Rs. 1,000.00 has been added to your Paytm Wallet from your bank account."
+    }
+   }
+  ],
+  "expect": {
+   "counted_total": 0,
+   "income_total": 0,
+   "txn_total": 1
+  }
+ }
+]

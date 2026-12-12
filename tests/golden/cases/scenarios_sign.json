@@ -1,0 +1,32 @@
+[
+ {"id": "scn_reversal_cancels_debit", "type": "scenario", "tags": ["reversal"],
+  "steps": [
+   {"email": {"sender": "alerts@hdfcbank.net", "subject": "Alert : Update on your HDFC Bank Credit Card", "date": "2026-11-12T10:00+05:30",
+              "text": "Rs. 500.00 has been debited from your HDFC Bank Credit Card ending 1111 towards AMAZON on 12 Nov, 2026 at 09:59:00."}},
+   {"email": {"sender": "alerts@hdfcbank.net", "subject": "Alert : Transaction reversal", "date": "2026-11-14T10:00+05:30",
+              "text": "Your transaction of Rs 500.00 on your HDFC Bank Credit Card ending 1111 at AMAZON on 12-11-26 has been reversed and credited back."}}],
+  "expect": {"counted_total": 0, "income_total": 0}},
+ {"id": "scn_failed_cancels_earlier_debit", "type": "scenario", "tags": ["failed"],
+  "steps": [
+   {"email": {"sender": "alerts@yesbank.in", "subject": "Debit alert", "date": "2026-11-15T12:00+05:30",
+              "text": "Rs 349.00 debited from A/c XX7788 to ZOMATO on 15-11-26. Avl bal: Rs 8,000.00"}},
+   {"email": {"sender": "alerts@yesbank.in", "subject": "Transaction failed", "date": "2026-11-15T12:20+05:30",
+              "text": "Your transaction of Rs 349.00 from A/c XX7788 to ZOMATO on 15-11-26 has failed. The amount will be refunded to your account."}}],
+  "expect": {"counted_total": 0, "income_total": 0}},
+ {"id": "scn_reversal_other_merchant_not_cancelled", "type": "scenario", "tags": ["reversal"],
+  "steps": [
+   {"email": {"sender": "alerts@hdfcbank.net", "subject": "Alert : Update on your HDFC Bank Credit Card", "date": "2026-11-12T10:00+05:30",
+              "text": "Rs. 500.00 has been debited from your HDFC Bank Credit Card ending 1111 towards SWIGGY on 12 Nov, 2026 at 09:59:00."}},
+   {"email": {"sender": "alerts@hdfcbank.net", "subject": "Alert : Transaction reversal", "date": "2026-11-14T10:00+05:30",
+              "text": "Your transaction of Rs 500.00 on your HDFC Bank Credit Card ending 1111 at AMAZON on 12-11-26 has been reversed and credited back."}}],
+  "expect": {"counted": [["Swiggy", 50000]], "income_total": 50000}},
+ {"id": "scn_reversal_ambiguous_goes_to_review", "type": "scenario", "tags": ["reversal"],
+  "steps": [
+   {"email": {"sender": "alerts@yesbank.in", "subject": "Debit alert", "date": "2026-11-12T10:00+05:30",
+              "text": "Rs 200.00 debited from A/c XX7788 to RAHUL KUMAR on 12-11-26."}},
+   {"email": {"sender": "alerts@yesbank.in", "subject": "Debit alert", "date": "2026-11-12T18:00+05:30",
+              "text": "Rs 200.00 debited from A/c XX7788 to PRIYA SHARMA on 12-11-26."}},
+   {"email": {"sender": "alerts@yesbank.in", "subject": "Reversal credited", "date": "2026-11-13T10:00+05:30",
+              "text": "Rs 200.00 has been reversed to your A/c XX7788."}}],
+  "expect": {"counted_total": 40000, "review": 1}}
+]

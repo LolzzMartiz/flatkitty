@@ -1,0 +1,247 @@
+/* Lagoon icons & avatars: styles for what static/lagoon-icons.js draws. Every rule is scoped to the Lagoon themes,
+   so Classic and Classic Dark never change.
+   Motion has two tiers (owner: "icons not emotional enough, not every icon is animated"):
+     idle  (.lgi-on)  every icon that is on screen (IntersectionObserver) does its own small thing: a whole-icon
+                      sway / rock / flip / tilt / bob (a transform on the <svg>, so the browser composites it), blinks,
+                      and its signature detail (steam, twinkle, flutter, rising heart) at a calm tempo.
+     act   (.lgi-act) the icon you point at, focus or tap: the face turns delighted, the icon boings with a 3D flick,
+                      details speed up and a little burst (heart, star, glint) pops out.
+   Off screen nothing runs; on screen a spotlight budget caps the idle (see "idle" below); prefers-reduced-motion
+   stops all of it (the delighted face still answers you). */
+
+:root[data-theme^="lagoon"] {
+  --lgi-lift: 0 3px 0 rgba(6, 42, 58, .22), 0 8px 16px -8px rgba(6, 42, 58, .45);
+}
+:root[data-theme^="lagoon"] .lgi { display: block; overflow: visible; transform-origin: 50% 60%; }
+:root[data-theme^="lagoon"] .lgi :is(.lgi-tw, .lgi-eye, .lgi-ch, .lgi-note, .lgi-pop, .lgi-beat, .lgi-rise, .lgi-wave, .lgi-flap, .lgi-steam, .lgi-drop,
+  .lgi-flame, .lgi-glow, .lgi-conf, .lgi-b, .lgi-flut, .lgi-claw, .lgi-spin, .lgi-spin2, .lgi-sway2, .lgi-toss, .lgi-ask, .lgi-sweat, .lgi-strum) {
+  transform-box: fill-box; transform-origin: center; }  /* only animated parts: drawn transforms stay untouched */
+:root[data-theme^="lagoon"] .lgi .lgi-flut { transform-origin: 0 50%; }
+:root[data-theme^="lagoon"] .lgi .lgi-sway2 { transform-origin: 50% 100%; }
+:root[data-theme^="lagoon"] .lgi .lgi-claw { transform-origin: 80% 100%; }
+:root[data-theme^="lagoon"] .lgi-hide { display: none !important; }
+:root[data-theme^="lagoon"] .lgi-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* the "?" a to-assign row asks turns into "!" when you point at it */
+:root[data-theme^="lagoon"] .lgi .lgi-q1 { display: none; }
+:root[data-theme^="lagoon"] .lgi.lgi-act .lgi-q0 { display: none; }
+:root[data-theme^="lagoon"] .lgi.lgi-act .lgi-q1 { display: inline; }
+:root[data-theme^="lagoon"] .lgi .lgi-ask { transform-origin: 20% 90%; }
+:root[data-theme^="lagoon"] .lgi .lgi-strum { transform-origin: 30% 30%; }
+
+/* two faces in every face: everyday and delighted */
+:root[data-theme^="lagoon"] .lgi .lgi-f1 { display: none; }
+:root[data-theme^="lagoon"] .lgi.lgi-act .lgi-f0 { display: none; }
+:root[data-theme^="lagoon"] .lgi.lgi-act .lgi-f1 { display: inline; }
+:root[data-theme^="lagoon"] .lgi .lgi-b { opacity: 0; }
+
+/* ---------- placements ---------- */
+:root[data-theme^="lagoon"] .nav a .lgi-nav { width: 28px; height: 28px; margin: -5px -3px -5px -5px; flex: none; filter: drop-shadow(0 1.5px 0 rgba(6, 42, 58, .18)); }
+:root[data-theme^="lagoon"] .bottom-nav a .lgi-nav { width: 27px; height: 27px; margin: -3px 0 -2px; flex: none; filter: drop-shadow(0 1.5px 0 rgba(6, 42, 58, .2)); }
+
+/* category tiles */
+:root[data-theme^="lagoon"] .exp-icon.lgi-host {
+  position: relative; overflow: visible;
+  background-image: radial-gradient(circle at 30% 22%, rgba(255, 255, 255, .85), rgba(255, 255, 255, 0) 55%);
+  box-shadow: inset 0 -3px 0 rgba(6, 42, 58, .08), var(--lgi-lift);
+}
+:root[data-theme^="lagoon"] .exp-icon.lgi-host > .lgi { width: 100%; height: 100%; margin: -2px 0 0; filter: drop-shadow(0 1px 0 rgba(6, 42, 58, .15)); }
+:root[data-theme^="lagoon"] .lgi-host:not(.exp-icon) { display: inline-grid !important; place-items: center; position: relative; }
+:root[data-theme^="lagoon"] .lgi-host:not(.exp-icon) > .lgi { width: 1.7em; height: 1.7em; margin: -.3em 0; }
+
+/* list rows (expenses, top merchants, statements, Nebula): a bigger, feeling icon per merchant */
+:root[data-theme^="lagoon"] .li > .exp-icon.lgi-row { width: 44px !important; height: 44px !important; border-radius: 14px; flex: none; }
+:root[data-theme^="lagoon"] .exp-head > .exp-icon.lgi-row { width: 50px; height: 50px; }
+@media (max-width: 760px) { :root[data-theme^="lagoon"] .li > .exp-icon.lgi-row { width: 40px !important; height: 40px !important; border-radius: 13px; } }
+
+/* inline emoji / glyphs in text: chips, titles, 3D labels, tooltips, toasts, buttons */
+:root[data-theme^="lagoon"] .lgi-inl { display: inline-block; vertical-align: middle; width: 1.6em; height: 1.6em; margin: -.42em .08em -.38em -.12em; line-height: 0; }
+:root[data-theme^="lagoon"] .lgi-inl > .lgi { width: 100%; height: 100%; filter: drop-shadow(0 1px 0 rgba(6, 42, 58, .2)); }
+:root[data-theme^="lagoon"] :is(.world-chip, .prop-title) > .lgi-inl:first-child { width: 1.75em; height: 1.75em; margin-left: -.3em; }
+:root[data-theme^="lagoon"] .w3-badge .lgi-inl { width: 1.75em; height: 1.75em; margin: -.5em .1em -.45em -.35em; }
+:root[data-theme^="lagoon"] .world-tip .lgi-inl { width: 1.5em; height: 1.5em; }
+:root[data-theme^="lagoon"] .big > .lgi-inl { width: 72px; height: 72px; margin: 0 auto 4px; display: block; }
+:root[data-theme^="lagoon"] .lgi-gbtn { display: inline-grid; place-items: center; }
+:root[data-theme^="lagoon"] .lgi-gbtn > .lgi-inl { width: 1.55em; height: 1.55em; margin: -.3em -.2em; }
+:root[data-theme^="lagoon"] .lgi-btn { display: inline-block; flex: none; width: 1.55em; height: 1.55em; margin: -.35em .18em -.35em -.25em; vertical-align: middle;
+  filter: drop-shadow(0 1px 0 rgba(6, 42, 58, .22)); }
+:root[data-theme^="lagoon"] :is(#theme, .mic, .send, .chat-fab) > .lgi-btn { margin: -.3em; width: 1.7em; height: 1.7em; }
+:root[data-theme^="lagoon"] .chat-fab > .lgi-btn { width: 30px; height: 30px; margin: -6px 2px -6px -4px; }
+
+/* statuses and empty states */
+:root[data-theme^="lagoon"] .lgi-pill { display: inline-block; width: 2em; height: 2em; margin: -.6em .16em -.55em -.28em; vertical-align: middle; line-height: 0; }
+:root[data-theme^="lagoon"] .lgi-pill > .lgi { width: 100%; height: 100%; }
+:root[data-theme^="lagoon"] .lgi-empty { display: block; width: 58px; height: 58px; margin: 2px auto 6px; }
+:root[data-theme^="lagoon"] .lgi-empty > .lgi { width: 100%; height: 100%; filter: drop-shadow(0 2px 0 rgba(6, 42, 58, .15)); }
+:root[data-theme^="lagoon"] .lgi-emp { text-align: center; }
+
+/* ---------- avatars ---------- */
+:root[data-theme^="lagoon"] .lgi-av { position: relative; overflow: hidden; padding: 0; isolation: isolate;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .45), var(--lgi-lift); }
+:root[data-theme^="lagoon"] .lgi-av > .lgi-avs { width: 100%; height: 100%; display: block; transform-origin: 50% 100%; }
+:root[data-theme^="lagoon"] .lgi-av::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .35), rgba(255, 255, 255, 0) 38%, rgba(6, 42, 58, 0) 70%, rgba(6, 42, 58, .18)); }
+:root[data-theme^="lagoon"] .card.person .ico.lgi-av { border: 2px solid var(--line, #07303b); }
+:root[data-theme^="lagoon"] .lgi-anim { animation: lgi-in .55s cubic-bezier(.3, 1.6, .5, 1) both; }
+:root[data-theme^="lagoon-night"] .lgi-av { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .3), 0 0 14px -4px rgba(143, 227, 255, .55), var(--lgi-lift); }
+:root[data-theme^="lagoon"] .card.person .ico.lgi-av { width: 56px; height: 56px; border-radius: 18px; }
+@media (max-width: 760px) { :root[data-theme^="lagoon"] .card.person .ico.lgi-av { width: 48px; height: 48px; border-radius: 15px; } }
+:root[data-theme^="lagoon"] .pcard .avatar.lgi-av { width: 50px; height: 50px; border-radius: 16px; }
+/* "At home now": each person as a 30 px avatar acting out what they're doing (lagoon-icons.js doVigFig) */
+:root[data-theme^="lagoon"] .lg-vig .lgi-vav { display: block; flex: none; width: 32px; height: 32px; border-radius: 10px; border: 1.5px solid var(--line, #07303b); }
+:root[data-theme^="lagoon"] .lg-vig .lgi-vav > .lgi-avs { transform-origin: 50% 90%; }
+/* the phone's gliding "at home" strip: the same avatars, drawn still (the strip moves; no animation of their own) */
+:root[data-theme^="lagoon"] .lg-mini-p .lgi-mav { display: inline-block; flex: none; width: 22px; height: 22px; border-radius: 7px; vertical-align: middle;
+  border: 1.2px solid var(--line, #07303b); box-shadow: none; }
+:root[data-theme^="lagoon"] .lgi-still { display: block; width: 100%; height: 100%; }
+:root[data-theme^="lagoon"] .lgi-still .lgi-f1, :root[data-theme^="lagoon"] .lgi-still .lgi-q1 { display: none; }
+:root[data-theme^="lagoon"] .lgi-still .lgi-b { opacity: 0; }
+
+/* ---------- idle loop: every icon on screen is alive ----------
+   Owner: "not every icon is animated". Every icon the IntersectionObserver sees (.lgi-on) breathes, bobs or sways
+   on its own: one transform-only animation on the <svg> root (composited, no layout, no paint), 3–6 s with a random
+   phase and tempo (--lgi-d / --lgi-lt from lagoon-icons.js), gentle enough that 25 of them read as a calm sea, not
+   a jitter. Off screen it is removed (no .lgi-on); a hidden tab pauses it (.lgi-paused); reduced motion turns it off.
+   The spotlight, a calm blink-breath and the act below replace it while they play (same element, later rule). */
+:root[data-theme^="lagoon"] .lgi { --lgi-loop: lgi-ibreathe; --lgi-loop2: lgi-ibreathe2; }
+:root[data-theme^="lagoon"] :is(.lgi-m-sway, .lgi-m-rock, .lgi-m-wobble, .lgi-m-scuttle) { --lgi-loop: lgi-isway; --lgi-loop2: lgi-isway2; }
+:root[data-theme^="lagoon"] :is(.lgi-m-fly, .lgi-m-bob, .lgi-m-still) { --lgi-loop: lgi-ibob; --lgi-loop2: lgi-ibob2; }
+:root[data-theme^="lagoon"] :is(.lgi-m-tilt, .lgi-m-flip, .lgi-m-pulse) { --lgi-loop: lgi-ibreathe; --lgi-loop2: lgi-ibreathe2; }
+:root[data-theme^="lagoon"] .lgi-avs { --lgi-loop: lgi-ibob; --lgi-loop2: lgi-ibob2; }
+/* finite loop (--lgi-li half-cycles, ending where it began), then lagoon-icons.js lets it rest a beat and re-arms it
+   by swapping to the identical twin keyframes (.lgi-alt) from phase 0 (.lgi-re): always moving while on screen,
+   but never an endless animation, so the compositor's always-running count stays tiny (brief item 48) */
+:root[data-theme^="lagoon"] .lgi.lgi-on { animation: var(--lgi-loop) var(--lgi-lt, 4.2s) ease-in-out var(--lgi-d0, var(--lgi-d, 0s)) var(--lgi-li, 6) alternate both; }
+:root[data-theme^="lagoon"] .lgi.lgi-on.lgi-alt:not(.lgi-spot):not(.lgi-act):not(.lgi-tip) { animation-name: var(--lgi-loop2); }
+:root[data-theme^="lagoon"] .lgi.lgi-re { --lgi-d0: 0s; }
+:root[data-theme^="lagoon"] :is(.nav, .bottom-nav) a.on .lgi-nav.lgi-on { --lgi-loop: lgi-iproud; --lgi-loop2: lgi-iproud2; }
+/* the nav is happy and blinks along with its loop (re-armed with it) */
+:root[data-theme^="lagoon"] :is(.nav, .bottom-nav) .lgi-nav.lgi-on:not(.lgi-spot):not(.lgi-act) .lgi-f0 .lgi-eye { animation: lgi-blink 3.6s ease-in-out var(--lgi-d0, var(--lgi-d, 0s)) var(--lgi-nb, 7); }
+:root[data-theme^="lagoon"] :is(.nav, .bottom-nav) .lgi-nav.lgi-on.lgi-alt:not(.lgi-spot):not(.lgi-act) .lgi-f0 .lgi-eye { animation-name: lgi-blink2; }
+@keyframes lgi-ibreathe { from { transform: scale(1); } to { transform: scale(1.045) translateY(-.6px); } }
+@keyframes lgi-ibreathe2 { from { transform: scale(1); } to { transform: scale(1.045) translateY(-.6px); } }
+@keyframes lgi-ibob { from { transform: translateY(.6px); } to { transform: translateY(-1.6px); } }
+@keyframes lgi-ibob2 { from { transform: translateY(.6px); } to { transform: translateY(-1.6px); } }
+@keyframes lgi-isway { from { transform: rotate(-3deg); } to { transform: rotate(3deg) translateY(-.4px); } }
+@keyframes lgi-isway2 { from { transform: rotate(-3deg); } to { transform: rotate(3deg) translateY(-.4px); } }
+@keyframes lgi-iproud { from { transform: scale(1.08); } to { transform: scale(1.13) translateY(-1px); } }
+@keyframes lgi-iproud2 { from { transform: scale(1.08); } to { transform: scale(1.13) translateY(-1px); } }
+@keyframes lgi-blink2 { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.12); } }
+
+/* ---------- idle: on screen only, on a budget ----------
+   .lgi-on   = on screen and in the rotation (no animation by itself: 50 endless idles were the choppiness)
+   .lgi-spot = this icon has the spotlight: its full idle plays for two cycles (--lgi-n), then the JS hands it on
+   .lgi-calm = a quiet icon's turn to blink (and, with .lgi-calm-b, breathe) once
+   .lgi-act / .lgi-tip = pointed at, focused, tapped, or in the 3D tooltip: everything plays, endlessly
+   Only transform and opacity are animated. */
+:root[data-theme^="lagoon"] .lgi { --lgi-n: 2; --lgi-nd: 3; }
+:root[data-theme^="lagoon"] .lgi:is(.lgi-act, .lgi-tip) { --lgi-n: infinite; --lgi-nd: infinite; }
+:root[data-theme^="lagoon"] .lgi.lgi-spot,
+:root[data-theme^="lagoon"] .lgi.lgi-tip:not(.lgi-act) { animation: var(--lgi-idle, lgi-bob) var(--lgi-t, 3.6s) ease-in-out 0s var(--lgi-n); }
+:root[data-theme^="lagoon"] .lgi.lgi-calm:not(.lgi-spot):not(.lgi-act) .lgi-f0 .lgi-eye,
+:root[data-theme^="lagoon"] .lgi.lgi-calm:not(.lgi-spot):not(.lgi-act) > .lgi-eye { animation: lgi-blink1 .42s ease-in-out .1s 1; }
+/* (a calm icon no longer breathes once on its own: the idle loop above already keeps it breathing) */
+:root[data-theme^="lagoon"] .lgi-m-sway { --lgi-idle: lgi-sway; --lgi-t: 3.8s; transform-origin: 50% 92%; }
+:root[data-theme^="lagoon"] .lgi-m-rock { --lgi-idle: lgi-rock; --lgi-t: 2.8s; transform-origin: 50% 85%; }
+:root[data-theme^="lagoon"] .lgi-m-fly { --lgi-idle: lgi-fly; --lgi-t: 3.2s; }
+:root[data-theme^="lagoon"] .lgi-m-flip { --lgi-idle: lgi-flip; --lgi-t: 5.2s; }
+:root[data-theme^="lagoon"] .lgi-m-tilt { --lgi-idle: lgi-tilt; --lgi-t: 4.6s; }
+:root[data-theme^="lagoon"] .lgi-m-pulse { --lgi-idle: lgi-pulse; --lgi-t: 2.4s; }
+:root[data-theme^="lagoon"] .lgi-m-scuttle { --lgi-idle: lgi-scuttle; --lgi-t: 2.6s; }
+:root[data-theme^="lagoon"] .lgi-m-wobble { --lgi-idle: lgi-wobble; --lgi-t: 3.4s; }
+:root[data-theme^="lagoon"] .lgi-m-still { --lgi-idle: lgi-bob; --lgi-t: 3s; }
+:root[data-theme^="lagoon"] .lgi-avs { --lgi-idle: lgi-breathe; --lgi-t: 3.6s; }
+/* the page you are on: its nav icon stands a little prouder, and bounces when it gets the spot */
+:root[data-theme^="lagoon"] :is(.nav, .bottom-nav) a.on .lgi-nav { transform: scale(1.08); --lgi-idle: lgi-proud; --lgi-t: 2.2s; }
+
+/* details: only inside the performer, or the icon you point at */
+:root[data-theme^="lagoon"] .lgi:is(.lgi-spot, .lgi-act, .lgi-tip) .lgi-f0 .lgi-eye,
+:root[data-theme^="lagoon"] .lgi:is(.lgi-spot, .lgi-act, .lgi-tip) > .lgi-eye { animation: lgi-blink 4.6s var(--lgi-d, 0s) var(--lgi-nd); }
+:root[data-theme^="lagoon"] .lgi:is(.lgi-spot, .lgi-act, .lgi-tip) .lgi-tw { animation: lgi-twinkle calc(2.6s * var(--lgi-k, 1)) ease-in-out var(--lgi-d, 0s) var(--lgi-nd); }
+:root[data-theme^="lagoon"] .lgi:is(.lgi-spot, .lgi-act, .lgi-tip) :is(.lgi-rise, .lgi-note) { animation: lgi-float calc(2.8s * var(--lgi-k, 1)) ease-out var(--lgi-d, 0s) var(--lgi-nd); }
+:root[data-theme^="lagoon"] .lgi:is(.lgi-spot, .lgi-act, .lgi-tip) .lgi-beat { animation: lgi-beat calc(1.6s * var(--lgi-k, 1)) ease-in-out var(--lgi-nd); }
+:root[data-theme^="lagoon"] .lgi:is(.lgi-spot, .lgi-act, .lgi-tip) .lgi-steam { animation: lgi-steam calc(2.4s * var(--lgi-k, 1)) ease-out var(--lgi-d, 0s) var(--lgi-nd); }
+:root[data-theme^="lagoon"] .lgi:is(.lgi-spot, .lgi-act, .lgi-tip) .lgi-flut { animation: lgi-flutter calc(1.2s * var(--lgi-k, 1)) ease-in-out var(--lgi-nd) alternate; }
+:root[data-theme^="lagoon"] .lgi:is(.lgi-spot, .lgi-act, .lgi-tip) .lgi-flame { animation: lgi-flicker calc(1.1s * var(--lgi-k, 1)) ease-in-out var(--lgi-nd) alternate; transform-origin: 50% 100%; }
+:root[data-theme^="lagoon"] .lgi:is(.lgi-spot, .lgi-act, .lgi-tip) .lgi-glow { animation: lgi-glow 1.2s ease-in-out var(--lgi-nd) alternate; }
+:root[data-theme^="lagoon"] .lgi:is(.lgi-spot, .lgi-act, .lgi-tip) .lgi-spin { animation: lgi-turn calc(9s * var(--lgi-k, 1)) linear var(--lgi-n); }
+:root[data-theme^="lagoon"] .lgi:is(.lgi-spot, .lgi-act, .lgi-tip) .lgi-spin2 { animation: lgi-turn 14s linear var(--lgi-n); }
+:root[data-theme^="lagoon"] .lgi:is(.lgi-spot, .lgi-act, .lgi-tip) .lgi-sway2 { animation: lgi-sway 3.2s ease-in-out var(--lgi-d, 0s) var(--lgi-nd); }
+:root[data-theme^="lagoon"] .lgi:is(.lgi-spot, .lgi-act, .lgi-tip) .lgi-claw { animation: lgi-wave calc(1.6s * var(--lgi-k, 1)) ease-in-out var(--lgi-nd); }
+:root[data-theme^="lagoon"] .lgi:is(.lgi-spot, .lgi-act, .lgi-tip) .lgi-pop { animation: lgi-popcorn calc(2.2s * var(--lgi-k, 1)) cubic-bezier(.3, .7, .4, 1) var(--lgi-nd); }
+:root[data-theme^="lagoon"] .lgi:is(.lgi-spot, .lgi-act, .lgi-tip) .lgi-drop { animation: lgi-drop calc(2s * var(--lgi-k, 1)) ease-in var(--lgi-nd); }
+:root[data-theme^="lagoon"] .lgi:is(.lgi-spot, .lgi-act, .lgi-tip) .lgi-conf { animation: lgi-confetti calc(2s * var(--lgi-k, 1)) ease-out var(--lgi-nd); }
+:root[data-theme^="lagoon"] .lgi:is(.lgi-spot, .lgi-act, .lgi-tip) .lgi-flap { animation: lgi-flap calc(.7s * var(--lgi-k, 1)) ease-in-out var(--lgi-nd) alternate; }
+:root[data-theme^="lagoon"] .lgi:is(.lgi-spot, .lgi-act, .lgi-tip) .lgi-toss { animation: lgi-toss calc(2.4s * var(--lgi-k, 1)) ease-in-out var(--lgi-nd); }
+@keyframes lgi-ask { 0%, 100% { transform: rotate(0) scale(1); } 30% { transform: rotate(-10deg) scale(1.08); } 60% { transform: rotate(8deg) scale(1.04); } }
+@keyframes lgi-sweat { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(1.6px) scale(.92, 1.1); } }
+@keyframes lgi-strum { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-5deg); } }
+:root[data-theme^="lagoon"] .lgi:is(.lgi-spot, .lgi-act, .lgi-tip) .lgi-ask { animation: lgi-ask calc(1.8s * var(--lgi-k, 1)) ease-in-out var(--lgi-nd); }
+:root[data-theme^="lagoon"] .lgi:is(.lgi-spot, .lgi-act, .lgi-tip) .lgi-sweat { animation: lgi-sweat calc(1.4s * var(--lgi-k, 1)) ease-in-out var(--lgi-d, 0s) var(--lgi-nd); }
+:root[data-theme^="lagoon"] .lgi-avs:is(.lgi-spot, .lgi-act) .lgi-strum { animation: lgi-strum .5s ease-in-out var(--lgi-nd); }
+/* a loading spinner is information, not decoration: it turns the whole time it is on screen */
+:root[data-theme^="lagoon"] .lgi-i-loading.lgi-on .lgi-spin { animation: lgi-turn 1.6s linear infinite; }
+/* people: Kabir dances, Ravi sways, the rest wave, whenever they hold the spot (live avatars get it first) */
+:root[data-theme^="lagoon"] .lgi-avs:is(.lgi-spot, .lgi-act) .lgi-p-mitthu { animation: lgi-dance 1.1s ease-in-out var(--lgi-nd); transform-origin: 50% 100%; }
+:root[data-theme^="lagoon"] .lgi-avs:is(.lgi-spot, .lgi-act) .lgi-p-sam { animation: lgi-sway 4s ease-in-out var(--lgi-n); transform-origin: 50% 100%; }
+:root[data-theme^="lagoon"] .lgi-avs:is(.lgi-spot, .lgi-act) .lgi-wave { animation: lgi-wave 1.6s ease-in-out var(--lgi-nd); transform-origin: 20% 100%; }
+:root[data-theme^="lagoon"] .lgi-avs.lgi-spot { --lgi-nd: 6; }
+:root[data-theme^="lagoon"] .lgi-av:not(.lgi-anim) .lgi-avs.lgi-spot:not(.lgi-act) :is(.lgi-pop, .lgi-note, .lgi-rise, .lgi-tw) { animation: none; }
+/* budget: tiny icons (status pills, button glyphs) only blink and move as a whole in the spot; second and third
+   sparkles join in only when the icon is pointed at */
+:root[data-theme^="lagoon"] :is(.lgi-pill, .lgi-gbtn, .lgi-btn) .lgi.lgi-spot:not(.lgi-act) :not(.lgi-eye),
+:root[data-theme^="lagoon"] .lgi-btn.lgi-spot:not(.lgi-act) :not(.lgi-eye),
+:root[data-theme^="lagoon"] .lgi.lgi-spot:not(.lgi-act) :is(.lgi-tw.lgi-d2, .lgi-tw.lgi-d3) { animation: none; }
+:root[data-theme^="lagoon"] .lgi .lgi-d2 { animation-delay: -.8s !important; }
+:root[data-theme^="lagoon"] .lgi .lgi-d3 { animation-delay: -1.5s !important; }
+/* tab hidden: everything holds still */
+:root.lgi-paused[data-theme^="lagoon"] :is(.lgi, .lgi *) { animation-play-state: paused !important; }
+
+/* ---------- act: pointed at, focused or tapped ---------- */
+:root[data-theme^="lagoon"] .lgi.lgi-act { --lgi-k: .5; animation: lgi-boing .75s cubic-bezier(.3, 1.5, .5, 1) both, lgi-jig 1.6s ease-in-out .75s infinite; }
+:root[data-theme^="lagoon"] .lgi-avs.lgi-act { animation: lgi-breathe 3.6s ease-in-out infinite; }
+:root[data-theme^="lagoon"] .lgi-avs.lgi-act .lgi-ch { animation: lgi-hopch .7s cubic-bezier(.3, 1.5, .5, 1) both; transform-origin: 50% 100%; }
+:root[data-theme^="lagoon"] .lgi-avs.lgi-act .lgi-ch.lgi-p-mitthu { animation: lgi-dance .55s ease-in-out infinite; }
+:root[data-theme^="lagoon"] .lgi.lgi-act .lgi-b { animation: lgi-burst 1.1s cubic-bezier(.2, .9, .3, 1) both; }
+:root[data-theme^="lagoon"] .lgi.lgi-act .lgi-b2 { animation-delay: .08s; }
+:root[data-theme^="lagoon"] .lgi.lgi-act .lgi-b3 { animation-delay: .16s; }
+:root[data-theme^="lagoon"] .lgi-btn.lgi-act, :root[data-theme^="lagoon"] .lgi-nav.lgi-act { filter: drop-shadow(0 3px 2px rgba(6, 42, 58, .28)); }
+
+@keyframes lgi-in { 0% { transform: scale(.55) rotate(-8deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes lgi-bob { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-1.6px) scale(1.025); } }
+@keyframes lgi-proud { 0%, 100% { transform: translateY(0) scale(1.08); } 40% { transform: translateY(-2.4px) scale(1.14) rotate(-4deg); } 70% { transform: translateY(0) scale(1.06, 1.1); } }
+@keyframes lgi-sway { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }
+@keyframes lgi-rock { 0%, 100% { transform: none; } 25% { transform: rotate(-5deg); } 50% { transform: translateY(-1.4px); } 75% { transform: rotate(5deg); } }
+@keyframes lgi-fly { 0%, 100% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(1.6px, -2px) rotate(-4deg); } }
+@keyframes lgi-flip { 0%, 72% { transform: perspective(160px) rotateY(0); } 90% { transform: perspective(160px) rotateY(200deg) translateY(-2px); } 100% { transform: perspective(160px) rotateY(360deg); } }
+@keyframes lgi-tilt { 0%, 100% { transform: perspective(140px) rotateY(0); } 25% { transform: perspective(140px) rotateY(-16deg) rotateX(4deg); } 75% { transform: perspective(140px) rotateY(16deg) rotateX(-2deg) translateY(-1px); } }
+@keyframes lgi-pulse { 0%, 100% { transform: scale(1); } 18% { transform: scale(1.08); } 32% { transform: scale(.97); } 46% { transform: scale(1.05); } 60% { transform: scale(1); } }
+@keyframes lgi-scuttle { 0%, 100% { transform: none; } 25% { transform: translateX(-1.6px) rotate(-2deg); } 75% { transform: translateX(1.6px) rotate(2deg); } }
+@keyframes lgi-wobble { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-9deg); } 40% { transform: rotate(7deg); } 60% { transform: rotate(-3deg); } 75% { transform: rotate(0); } }
+@keyframes lgi-boing { 0% { transform: none; } 18% { transform: scale(1.16, .82) translateY(2px); } 45% { transform: perspective(160px) rotateY(24deg) scale(.92, 1.14) translateY(-6px); }
+  70% { transform: perspective(160px) rotateY(-8deg) scale(1.08, .94) translateY(0); } 85% { transform: scale(.97, 1.03); } 100% { transform: scale(1.06); } }
+@keyframes lgi-jig { 0%, 100% { transform: scale(1.06) rotate(0); } 25% { transform: scale(1.1) rotate(-6deg) translateY(-1.5px); } 75% { transform: scale(1.1) rotate(6deg) translateY(-1.5px); } }
+@keyframes lgi-hopch { 0% { transform: none; } 30% { transform: scale(1.08, .9); } 60% { transform: translateY(-4px) scale(.96, 1.06); } 100% { transform: none; } }
+@keyframes lgi-burst { 0% { opacity: 0; transform: scale(0) translate(0, 0); } 30% { opacity: 1; transform: scale(1.35) translate(0, -2px); } 100% { opacity: 0; transform: scale(.8) translate(0, -7px); } }
+@keyframes lgi-twinkle { 0%, 100% { transform: scale(.55) rotate(0); opacity: .55; } 50% { transform: scale(1.15) rotate(45deg); opacity: 1; } }
+@keyframes lgi-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.12); } }
+@keyframes lgi-blink1 { 0%, 100% { transform: scaleY(1); } 45% { transform: scaleY(.1); } }
+@keyframes lgi-toss { 0% { transform: translate(-9px, 6px) scale(.7); opacity: 0; } 18% { opacity: 1; } 50% { transform: translate(0, 0) scale(1); } 82% { opacity: 1; } 100% { transform: translate(9px, 6px) scale(.7); opacity: 0; } }
+@keyframes lgi-dance { 0%, 100% { transform: rotate(-7deg) translateY(0); } 25% { transform: rotate(0) translateY(-1.6px); } 50% { transform: rotate(7deg) translateY(0); } 75% { transform: rotate(0) translateY(-1.6px); } }
+@keyframes lgi-float { 0% { transform: translateY(2px); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(-6px); opacity: 0; } }
+@keyframes lgi-popcorn { 0%, 55% { transform: translateY(5px) scale(.6); opacity: 0; } 70% { transform: translateY(-3px) scale(1); opacity: 1; } 100% { transform: translateY(2px) scale(.9); opacity: 0; } }
+@keyframes lgi-beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.22); } 30% { transform: scale(.96); } 45% { transform: scale(1.14); } }
+@keyframes lgi-wave { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(14deg); } }
+@keyframes lgi-flap { from { transform: scaleY(1); } to { transform: scaleY(.7) translateY(1px); } }
+@keyframes lgi-flutter { from { transform: skewY(-4deg) scaleX(1); } to { transform: skewY(5deg) scaleX(.94); } }
+@keyframes lgi-steam { 0% { transform: translateY(3px); opacity: 0; } 40% { opacity: .9; } 100% { transform: translateY(-4px); opacity: 0; } }
+@keyframes lgi-drop { 0% { transform: translateY(-4px); opacity: 0; } 30% { opacity: 1; } 80% { transform: translateY(8px); opacity: 1; } 100% { transform: translateY(10px); opacity: 0; } }
+@keyframes lgi-flicker { 0% { transform: scale(1, 1) rotate(-2deg); } 50% { transform: scale(.94, 1.08) rotate(2deg); } 100% { transform: scale(1.04, .95) rotate(-1deg); } }
+@keyframes lgi-glow { from { opacity: .65; } to { opacity: 1; } }
+@keyframes lgi-confetti { 0% { transform: translate(-3px, 3px) scale(.7); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(2px, -2px) scale(1.05); opacity: .2; } }
+@keyframes lgi-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+@keyframes lgi-turn { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme^="lagoon"] .lgi, :root[data-theme^="lagoon"] .lgi *, :root[data-theme^="lagoon"] .lgi-anim { animation: none !important; transition: none !important; }
+}

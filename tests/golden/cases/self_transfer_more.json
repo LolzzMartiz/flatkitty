@@ -1,0 +1,90 @@
+[
+ {
+  "id": "s_sbi_to_own_name",
+  "tags": [
+   "self_transfer"
+  ],
+  "msg": {
+   "sender": "SBI <donotreply.sbiatm@alerts.sbi.co.in>",
+   "subject": "Transaction alert",
+   "date": "2026-12-12T11:00+05:30",
+   "text": "Dear UPI user A/C X1234 debited by 20000.00 on date 12Dec26 trf to ARJUN MEHTA Refno 433500000061. -SBI"
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "transfer",
+   "direction": "out",
+   "amount": 2000000
+  }
+ },
+ {
+  "id": "s_axis_to_own_name",
+  "tags": [
+   "self_transfer"
+  ],
+  "msg": {
+   "sender": "alerts@axisbank.com",
+   "subject": "Debit transaction alert",
+   "date": "2026-12-12T12:00+05:30",
+   "text": "INR 15000.00 debited A/c no. XX1234 12-12-26 12:00:00 UPI/P2A/433500000062/ARJUN MEHTA Not you? -Axis Bank"
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "transfer",
+   "direction": "out",
+   "amount": 1500000
+  }
+ },
+ {
+  "id": "s_hdfc_own_account_credit",
+  "tags": [
+   "self_transfer"
+  ],
+  "msg": {
+   "sender": "alerts@hdfcbank.net",
+   "subject": "You have received money!",
+   "date": "2026-12-12T13:00+05:30",
+   "text": "Dear Customer, Rs.10000.00 has been successfully credited to your HDFC Bank account ending in 2222. Details: a. Date: 12-12-26 b. Sender: ARJUN MEHTA (VPA: ***mehta@oksbi) c. UPI Ref: 533500000063"
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "transfer",
+   "direction": "in",
+   "amount": 1000000
+  }
+ },
+ {
+  "id": "s_paytm_wallet_topup",
+  "tags": [
+   "self_transfer"
+  ],
+  "msg": {
+   "sender": "Paytm <noreply@paytm.com>",
+   "subject": "Money added to your Paytm Wallet",
+   "date": "2026-12-13T10:00+05:30",
+   "text": "Rs. 1,000.00 has been added to your Paytm Wallet from your bank account."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "transfer"
+  }
+ },
+ {
+  "id": "s_hdfc_cc_bill_via_upi",
+  "tags": [
+   "card_bill"
+  ],
+  "msg": {
+   "sender": "alerts@hdfcbank.net",
+   "subject": "You have done a UPI txn. Check details!",
+   "date": "2026-12-13T11:00+05:30",
+   "text": "Dear Customer, Rs.15000.00 has been debited from account 2222 to VPA cred.club@axisb CRED on 13-12-26. Your UPI transaction reference number is 433600000064."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "card_bill",
+   "direction": "out",
+   "amount": 1500000
+  }
+ }
+]

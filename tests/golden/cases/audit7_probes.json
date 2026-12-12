@@ -1,0 +1,268 @@
+[
+ {
+  "id": "a7_f01",
+  "tags": [
+   "audit7"
+  ],
+  "msg": {
+   "sender": "Swiggy <noreply@swiggy.in>",
+   "subject": "Refund initiated for your order",
+   "text": "We have initiated a refund of Rs 212.00 for your order #18273645 to your original payment method. It should reflect within 3-5 working days.",
+   "date": "2026-12-05T10:00+05:30"
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "direction": "in",
+   "amount": 21200
+  }
+ },
+ {
+  "id": "a7_f02",
+  "tags": [
+   "audit7"
+  ],
+  "msg": {
+   "sender": "Myntra <updates@myntra.com>",
+   "subject": "Exchange request",
+   "text": "Your exchange request is confirmed. In case the exchange fails, a refund of Rs 1,499.00 will be processed to your source account.",
+   "date": "2026-12-05T10:00+05:30"
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "a7_f03",
+  "tags": [
+   "audit7"
+  ],
+  "msg": {
+   "sender": "Zomato <noreply@zomato.com>",
+   "subject": "Partial refund for your order",
+   "text": "A partial refund of Rs 85.00 has been credited for 1 missing item in your order of Rs 640.00.",
+   "date": "2026-12-05T10:00+05:30"
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "direction": "in",
+   "amount": 8500
+  }
+ },
+ {
+  "id": "a7_f04",
+  "tags": [
+   "audit7"
+  ],
+  "msg": {
+   "sender": "Airtel <ebill@airtel.com>",
+   "subject": "Your Airtel postpaid bill",
+   "text": "Your Airtel postpaid bill of Rs 699.00 for Nov 2026 is due on 20-Dec-26. Pay now to avoid late fees.",
+   "date": "2026-12-05T10:00+05:30"
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "a7_f05",
+  "tags": [
+   "audit7"
+  ],
+  "msg": {
+   "sender": "Airtel <ebill@airtel.com>",
+   "subject": "Payment received",
+   "text": "Thank you! We have received your payment of Rs 699.00 towards your Airtel postpaid bill on 06-Dec-26.",
+   "date": "2026-12-05T10:00+05:30"
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 69900
+  }
+ },
+ {
+  "id": "a7_f06",
+  "tags": [
+   "audit7"
+  ],
+  "msg": {
+   "sender": "BESCOM <noreply@bescom.co.in>",
+   "subject": "Electricity bill",
+   "text": "Your electricity bill of Rs 1,842.00 for RR No 123456 is generated. Due date 15-Dec-2026.",
+   "date": "2026-12-05T10:00+05:30"
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "a7_f07",
+  "tags": [
+   "audit7"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "IMPS debit",
+   "text": "Dear Customer, Rs 15,000.00 has been debited from your account 2222 via IMPS to PRIYA SHARMA A/c XX4410 on 05-12-26. IMPS Ref 633911223344.",
+   "date": "2026-12-05T10:00+05:30"
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 1500000,
+   "merchant": "Priya Sharma"
+  }
+ },
+ {
+  "id": "a7_f08",
+  "tags": [
+   "audit7"
+  ],
+  "msg": {
+   "sender": "SBI <donotreply.sbiatm@alerts.sbi.co.in>",
+   "subject": "IMPS credit",
+   "text": "Dear Customer, your A/c XX5521 is credited with Rs.2,500.00 on 05Dec26 by IMPS from RAHUL NAIR Ref 633922334455. -SBI",
+   "date": "2026-12-05T10:00+05:30"
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "income",
+   "direction": "in",
+   "amount": 250000
+  }
+ },
+ {
+  "id": "a7_f09",
+  "tags": [
+   "audit7"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "Account credited",
+   "date": "2026-12-05T09:00+05:30",
+   "text": "Dear Customer, Rs.212.00 has been credited to your account 2222 by VPA swiggyrefund@icici SWIGGY on 05-12-26. UPI ref 433611220001."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "direction": "in",
+   "amount": 21200
+  }
+ },
+ {
+  "id": "a7_f10",
+  "tags": [
+   "audit7"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "Account credited",
+   "date": "2026-12-05T09:00+05:30",
+   "text": "Dear Customer, Rs.1,250.00 has been credited to your account 2222 by VPA flipkartrefunds@axisbank FLIPKART on 05-12-26. UPI ref 433611220002."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "direction": "in",
+   "amount": 125000
+  }
+ },
+ {
+  "id": "a7_f11",
+  "tags": [
+   "audit7"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "Account credited",
+   "date": "2026-12-05T09:00+05:30",
+   "text": "Dear Customer, Rs.600.00 has been credited to your account 2222 by VPA refund.kumar@okaxis KUMAR S on 05-12-26. UPI ref 433611220003."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "income",
+   "direction": "in",
+   "amount": 60000,
+   "merchant": "Kumar S"
+  }
+ },
+ {
+  "id": "a7_f12",
+  "tags": [
+   "audit7"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "Account credited",
+   "date": "2026-12-05T09:00+05:30",
+   "text": "Dear Customer, Rs.50.00 has been credited to your account 2222 by VPA paytm.cashback@paytm PAYTM CASHBACK on 05-12-26. UPI ref 433611220004."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "income",
+   "direction": "in",
+   "amount": 5000
+  }
+ },
+ {
+  "id": "a7_f13",
+  "tags": [
+   "audit7"
+  ],
+  "msg": {
+   "sender": "PhonePe <noreply@phonepe.com>",
+   "subject": "Cashback received",
+   "text": "Congratulations! You have won a cashback of Rs 25.00 which has been credited to your PhonePe wallet.",
+   "date": "2026-12-05T10:00+05:30"
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "income",
+   "direction": "in",
+   "amount": 2500
+  }
+ },
+ {
+  "id": "a7_f14",
+  "tags": [
+   "audit7"
+  ],
+  "msg": {
+   "sender": "Amazon.in <auto-confirm@amazon.in>",
+   "subject": "Refund on your order",
+   "text": "Refund of Rs 349.00 for order 404-7777777-7777777 has been issued to your Amazon Pay balance.",
+   "date": "2026-12-05T10:00+05:30"
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "direction": "in",
+   "amount": 34900
+  }
+ },
+ {
+  "id": "a7_f15",
+  "tags": [
+   "audit7"
+  ],
+  "msg": {
+   "sender": "Uber Receipts <noreply@uber.com>",
+   "subject": "Your Thursday trip with Uber",
+   "text": "Total Rs 286.40. Paid by UPI. Thanks for riding, Arjun. If you were overcharged you can request a refund in the app.",
+   "date": "2026-12-05T10:00+05:30"
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 28640
+  }
+ }
+]

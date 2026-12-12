@@ -1,0 +1,231 @@
+[
+ {
+  "id": "m_sbi_upi_debit_merchant",
+  "tags": [
+   "upi_p2m"
+  ],
+  "msg": {
+   "sender": "SBI <donotreply.sbiatm@alerts.sbi.co.in>",
+   "subject": "Transaction alert",
+   "date": "2026-12-01T10:00+05:30",
+   "text": "Dear UPI user A/C X1234 debited by 349.00 on date 01Dec26 trf to ZOMATO Refno 433000000011. If not u? call 1800111109. -SBI"
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 34900,
+   "merchant": "Zomato",
+   "method": "UPI"
+  }
+ },
+ {
+  "id": "m_sbi_upi_debit_person",
+  "tags": [
+   "upi_p2p"
+  ],
+  "msg": {
+   "sender": "SBI <donotreply.sbiatm@alerts.sbi.co.in>",
+   "subject": "Transaction alert",
+   "date": "2026-12-01T11:00+05:30",
+   "text": "Dear UPI user A/C X1234 debited by 1200.00 on date 01Dec26 trf to MEERA NAIR Refno 433000000012. If not u? call 1800111109. -SBI"
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 120000,
+   "merchant": "Meera Nair",
+   "method": "UPI"
+  }
+ },
+ {
+  "id": "m_sbi_upi_credit",
+  "tags": [
+   "upi_credit"
+  ],
+  "msg": {
+   "sender": "SBI <donotreply.sbiatm@alerts.sbi.co.in>",
+   "subject": "Credit alert",
+   "date": "2026-12-01T12:00+05:30",
+   "text": "Dear UPI user A/C X1234 credited by Rs 2000.00 on date 01Dec26 by VPA ravi.s@oksbi (Ref no 433000000013). -SBI"
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "income",
+   "direction": "in",
+   "amount": 200000
+  }
+ },
+ {
+  "id": "m_hdfc_upi_debit_merchant_vpa",
+  "tags": [
+   "upi_p2m"
+  ],
+  "msg": {
+   "sender": "alerts@hdfcbank.net",
+   "subject": "You have done a UPI txn. Check details!",
+   "date": "2026-12-02T10:00+05:30",
+   "text": "Dear Customer, Rs.180.00 has been debited from account 2222 to VPA swiggy@icici SWIGGY on 02-12-26. Your UPI transaction reference number is 433100000021."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 18000,
+   "merchant": "Swiggy",
+   "method": "UPI"
+  }
+ },
+ {
+  "id": "m_hdfc_upi_credit_named",
+  "tags": [
+   "upi_credit"
+  ],
+  "msg": {
+   "sender": "alerts@hdfcbank.net",
+   "subject": "You have received money!",
+   "date": "2026-12-02T11:00+05:30",
+   "text": "Dear Customer, Rs.750.00 has been successfully credited to your HDFC Bank account ending in 2222. Details: a. Date: 02-12-26 b. Sender: KAVYA IYER (VPA: ***iyer@okaxis) c. UPI Ref: 533100000022"
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "income",
+   "direction": "in",
+   "amount": 75000,
+   "merchant": "Kavya Iyer"
+  }
+ },
+ {
+  "id": "m_hdfc_upi_large_lakh",
+  "tags": [
+   "upi_p2p"
+  ],
+  "msg": {
+   "sender": "alerts@hdfcbank.net",
+   "subject": "You have done a UPI txn. Check details!",
+   "date": "2026-12-02T12:00+05:30",
+   "text": "Dear Customer, Rs.1,25,000.00 has been debited from account 2222 to VPA 9876501234@ybl SUNIL VERMA on 02-12-26. Your UPI transaction reference number is 433100000023."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 12500000,
+   "merchant": "Sunil Verma",
+   "method": "UPI"
+  }
+ },
+ {
+  "id": "m_icici_upi_debit",
+  "tags": [
+   "upi_p2m"
+  ],
+  "msg": {
+   "sender": "ICICI Bank <customercare@icicibank.com>",
+   "subject": "Transaction alert on your ICICI Bank account",
+   "date": "2026-12-03T10:00+05:30",
+   "text": "Dear Customer, your ICICI Bank Account XX123 has been debited with INR 275.00 on 03-Dec-26 and credited to BLINKIT; UPI Ref no. 433200000031."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 27500,
+   "merchant": "Blinkit"
+  }
+ },
+ {
+  "id": "m_icici_upi_credit",
+  "tags": [
+   "upi_credit"
+  ],
+  "msg": {
+   "sender": "ICICI Bank <customercare@icicibank.com>",
+   "subject": "Credit alert on your ICICI Bank account",
+   "date": "2026-12-03T11:00+05:30",
+   "text": "Dear Customer, your ICICI Bank Account XX123 has been credited with INR 3,000.00 on 03-Dec-26. Info: UPI/433200000032/from PRIYA SHAH."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "income",
+   "direction": "in",
+   "amount": 300000
+  }
+ },
+ {
+  "id": "m_axis_upi_debit_p2m",
+  "tags": [
+   "upi_p2m"
+  ],
+  "msg": {
+   "sender": "alerts@axisbank.com",
+   "subject": "Debit transaction alert",
+   "date": "2026-12-03T12:00+05:30",
+   "text": "INR 640.00 debited A/c no. XX1234 03-12-26 12:00:00 UPI/P2M/433200000033/BIGBASKET Not you? SMS BLOCKUPI to 18004195959 -Axis Bank"
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 64000,
+   "merchant": "Bigbasket"
+  }
+ },
+ {
+  "id": "m_axis_upi_credit",
+  "tags": [
+   "upi_credit"
+  ],
+  "msg": {
+   "sender": "alerts@axisbank.com",
+   "subject": "Credit transaction alert",
+   "date": "2026-12-04T10:00+05:30",
+   "text": "INR 1500.00 credited A/c no. XX1234 04-12-26 10:00:00 UPI/P2A/433300000041/ARUN DAS. -Axis Bank"
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "income",
+   "direction": "in",
+   "amount": 150000
+  }
+ },
+ {
+  "id": "m_axis_upi_debit_p2a",
+  "tags": [
+   "upi_p2p"
+  ],
+  "msg": {
+   "sender": "alerts@axisbank.com",
+   "subject": "Debit transaction alert",
+   "date": "2026-12-04T11:00+05:30",
+   "text": "INR 300.00 debited A/c no. XX1234 04-12-26 11:00:00 UPI/P2A/433300000042/NEHA GUPTA Not you? -Axis Bank"
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 30000,
+   "merchant": "Neha Gupta",
+   "method": "UPI"
+  }
+ },
+ {
+  "id": "m_sbi_neft_debit",
+  "tags": [
+   "bank_debit"
+  ],
+  "msg": {
+   "sender": "SBI <donotreply.sbiatm@alerts.sbi.co.in>",
+   "subject": "Transaction alert",
+   "date": "2026-12-04T12:00+05:30",
+   "text": "Dear Customer, your A/c XX1234 is debited by Rs 5,000.00 on 04Dec26 and credited to RAMESH PATEL via IMPS Ref 433300000043."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 500000
+  }
+ }
+]

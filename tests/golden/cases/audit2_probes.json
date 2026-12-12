@@ -1,0 +1,1035 @@
+[
+ {
+  "id": "a2_n01_sbi_upi_credit_flatmate",
+  "tags": [
+   "audit2"
+  ],
+  "msg": {
+   "sender": "SBI <donotreply.sbiatm@alerts.sbi.co.in>",
+   "subject": "Credit alert",
+   "text": "Dear SBI UPI User, ur A/cX5521 credited by Rs1,250.00 on 05Dec26 by (Ref no 534911223344) from ROHAN VERMA. -SBI"
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "income",
+   "direction": "in",
+   "amount": 125000
+  }
+ },
+ {
+  "id": "a2_n02_hdfc_upi_debit_similar_name",
+  "tags": [
+   "audit2"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "You have done a UPI txn. Check details!",
+   "text": "Dear Customer, Rs.2500.00 has been debited from account **4471 to VPA arjun.mehra@okaxis ARJUN MEHRA on 04-12-26. Your UPI transaction reference number is 434512345678. If you did not authorize this transaction, please report it immediately."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 250000
+  }
+ },
+ {
+  "id": "a2_n03_icici_upi_debit_self_other_bank",
+  "tags": [
+   "audit2"
+  ],
+  "msg": {
+   "sender": "ICICI Bank <customercare@icicibank.com>",
+   "subject": "Transaction alert for your ICICI Bank account",
+   "text": "Dear Customer, your ICICI Bank Account XX908 has been debited with INR 20,000.00 on 03-Dec-26. Info: UPI/433812345612/ARJUN MEHTA/arjunmehta@okhdfcbank. The Available Balance is INR 41,200.11."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "transfer",
+   "direction": "out",
+   "amount": 2000000
+  }
+ },
+ {
+  "id": "a2_n04_axis_card_fx_usd",
+  "tags": [
+   "audit2"
+  ],
+  "msg": {
+   "sender": "alerts@axisbank.com",
+   "subject": "Transaction alert on Axis Bank Credit Card",
+   "text": "Transaction Amount: USD 20.00\nMerchant Name: OPENAI *CHATGPT SUBSCR\nAxis Bank Credit Card No. XX4410\nDate & Time: 02-12-2026, 08:11:45 IST\nAvailable Limit: INR 1,12,300.00"
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 2000,
+   "currency": "usd"
+  }
+ },
+ {
+  "id": "a2_n05_kotak_debit_card_pos",
+  "tags": [
+   "audit2"
+  ],
+  "msg": {
+   "sender": "Kotak Bank <bankalerts@kotak.com>",
+   "subject": "Kotak Debit Card transaction",
+   "text": "Rs.640.00 spent at RELIANCE SMART BANGALORE on your Kotak Debit Card xx7782 on 05/12/2026 19:40. Avl bal Rs.18,220.40. Not you? Call 18602662666"
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 64000
+  }
+ },
+ {
+  "id": "a2_n06_icici_emi_autodebit",
+  "tags": [
+   "audit2"
+  ],
+  "msg": {
+   "sender": "ICICI Bank <customercare@icicibank.com>",
+   "subject": "EMI debited from your account",
+   "text": "Dear Customer, EMI of INR 4,812.00 for Loan A/c XXXX3381 has been debited from your account XX908 on 05-Dec-26 via NACH. Outstanding principal INR 52,100."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 481200
+  }
+ },
+ {
+  "id": "a2_n07_flipkart_order_confirm",
+  "tags": [
+   "audit2"
+  ],
+  "msg": {
+   "sender": "Flipkart <no-reply@flipkart.com>",
+   "subject": "Your Order for Realme Buds T300 has been successfully placed",
+   "text": "Hi Arjun, Your order OD330144556677889900 has been placed. Amount Paid: Rs. 2,199. Payment mode: UPI. Delivery by Tue, 9 Dec."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 219900
+  }
+ },
+ {
+  "id": "a2_n08_ola_ride_receipt",
+  "tags": [
+   "audit2"
+  ],
+  "msg": {
+   "sender": "Ola <noreply@olacabs.com>",
+   "subject": "Your Ola ride receipt CRN 7712345678",
+   "text": "Thanks for riding with Ola. Ride on 05 Dec 2026. Total Bill Rs 287. Paid by Cash. Ride fare Rs 262, Taxes Rs 25."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 28700
+  }
+ },
+ {
+  "id": "a2_n09_bookmyshow_booking",
+  "tags": [
+   "audit2"
+  ],
+  "msg": {
+   "sender": "BookMyShow <tickets@bookmyshow.email>",
+   "subject": "Your tickets for Pushpa 3 are confirmed",
+   "text": "Booking ID: TKBG0045XY. PVR Orion Mall, Sat 6 Dec, 9:30 PM. 2 tickets (Gold J7,J8). Ticket price Rs 560.00, Convenience fee Rs 66.08. Total amount paid Rs 626.08."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 62608
+  }
+ },
+ {
+  "id": "a2_n10_irctc_booking",
+  "tags": [
+   "audit2"
+  ],
+  "msg": {
+   "sender": "IRCTC <ticketadmin@irctc.co.in>",
+   "subject": "Booking Confirmation on IRCTC, Train: 12628, 18-Dec-2026, SL",
+   "text": "PNR No: 4521367890. Train No/Name: 12628/KARNATAKA EXP. Ticket Fare: Rs 1,040.00. IRCTC Convenience Fee: Rs 17.70. Total Fare (all inclusive): Rs 1,057.70."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 105770
+  }
+ },
+ {
+  "id": "a2_n11_irctc_partial_cancel_refund",
+  "tags": [
+   "audit2"
+  ],
+  "msg": {
+   "sender": "IRCTC <ticketadmin@irctc.co.in>",
+   "subject": "Ticket Cancellation PNR 4521367890",
+   "text": "Your ticket for PNR 4521367890 has been partially cancelled for 1 passenger. Amount refunded: Rs 400.00 will be credited to your account in 3-4 working days. Cancellation charges Rs 120.00."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "direction": "in",
+   "amount": 40000
+  }
+ },
+ {
+  "id": "a2_n12_bescom_bill_paid",
+  "tags": [
+   "audit2"
+  ],
+  "msg": {
+   "sender": "BESCOM <noreply@bescom.co.in>",
+   "subject": "Payment Receipt - BESCOM Electricity Bill",
+   "text": "Dear Consumer, payment of Rs. 1,384.00 received for Account ID 7700000001 towards electricity bill for Nov-2026. Transaction ID BES20261205991. Thank you."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 138400
+  }
+ },
+ {
+  "id": "a2_n13_bescom_bill_due",
+  "tags": [
+   "audit2"
+  ],
+  "msg": {
+   "sender": "BESCOM <noreply@bescom.co.in>",
+   "subject": "Your electricity bill is generated",
+   "text": "Dear Consumer, your bill for Nov-2026 of Rs. 1,384.00 is generated. Due date 20-Dec-2026. Pay now to avoid late fee."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "a2_n14_airtel_broadband_paid",
+  "tags": [
+   "audit2"
+  ],
+  "msg": {
+   "sender": "Airtel <noreply@airtel.in>",
+   "subject": "Payment successful for your Airtel Xstream Fiber",
+   "text": "Hi Arjun, we have received your payment of Rs 1,178.82 for Airtel Xstream Fiber account 08012345678_dsl on 05-Dec-2026. Transaction ID AT991223."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 117882
+  }
+ },
+ {
+  "id": "a2_n15_amazon_refund_policy_text",
+  "tags": [
+   "audit2"
+  ],
+  "msg": {
+   "sender": "Amazon.in <order-update@amazon.in>",
+   "subject": "Your return request has been received",
+   "text": "We've received your return request for order 408-5551212-3334445. Once the item is picked up and inspected, a refund of Rs. 899.00 will be initiated. Refunds usually take 5-7 business days."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "a2_n16_amazon_refund_issued",
+  "tags": [
+   "audit2"
+  ],
+  "msg": {
+   "sender": "Amazon.in <return@amazon.in>",
+   "subject": "Refund issued for order 408-5551212-3334445",
+   "text": "Your refund of Rs. 899.00 has been issued to your original payment method on 05 Dec 2026. Refund ID R77AB."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "direction": "in",
+   "amount": 89900
+  }
+ },
+ {
+  "id": "a2_n17_swiggy_instamart_partial_cancel",
+  "tags": [
+   "audit2"
+  ],
+  "msg": {
+   "sender": "Swiggy <noreply@swiggy.in>",
+   "subject": "Your Instamart order was delivered",
+   "text": "Order #198877665544 delivered. 2 items were out of stock and removed. Item total Rs 812. Refund of Rs 146 for unavailable items has been processed to your UPI. Total paid Rs 812."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 81200
+  }
+ },
+ {
+  "id": "a2_n18_zomato_full_cancel_refund",
+  "tags": [
+   "audit2"
+  ],
+  "msg": {
+   "sender": "Zomato <noreply@zomato.com>",
+   "subject": "Your order has been cancelled",
+   "text": "Your order #6655443322 from Truffles has been cancelled by the restaurant. A refund of Rs 512.40 has been initiated to your original payment method and will reflect in 5-7 days."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "direction": "in",
+   "amount": 51240
+  }
+ },
+ {
+  "id": "a2_n19_blinkit_promo_no_payment",
+  "tags": [
+   "audit2"
+  ],
+  "msg": {
+   "sender": "Blinkit <noreply@blinkit.com>",
+   "subject": "Rs 100 off on orders above Rs 499 - today only!",
+   "text": "Hey Arjun, use code FRESH100 to get Rs 100 off on your next order above Rs 499. Valid till midnight. Order now!"
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "a2_n20_zepto_order_with_promo",
+  "tags": [
+   "audit2"
+  ],
+  "msg": {
+   "sender": "Zepto <noreply@zeptonow.com>",
+   "subject": "Order delivered! You saved Rs 75 with ZEPTO75",
+   "text": "Your order ZP-55667788 has been delivered. Item total Rs 640. Coupon discount -Rs 75. Delivery fee Rs 0. Grand total paid Rs 565 via UPI. Get 10% off your next order with code NEXT10."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 56500
+  }
+ },
+ {
+  "id": "a2_n21_hdfc_otp",
+  "tags": [
+   "audit2"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "OTP for transaction",
+   "text": "OTP is 482913 for txn of INR 3,499.00 at AMAZON PAY INDIA on HDFC Bank card ending 4471. Valid for 10 mins. Do not share with anyone."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "a2_n22_axis_statement_summary",
+  "tags": [
+   "audit2"
+  ],
+  "msg": {
+   "sender": "Axis Bank <statements@axisbank.com>",
+   "subject": "Your Axis Bank Credit Card Statement for Nov 2026",
+   "text": "Total Amount Due: Rs 18,402.55. Minimum Amount Due: Rs 920.00. Payment Due Date: 25-Dec-2026. Your statement is attached."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "a2_n23_amazonpay_wallet_topup",
+  "tags": [
+   "audit2"
+  ],
+  "msg": {
+   "sender": "Amazon Pay <no-reply@amazonpay.in>",
+   "subject": "Money added to your Amazon Pay balance",
+   "text": "Rs 2,000.00 has been added to your Amazon Pay balance using HDFC Bank debit card ending 4471. Transaction ID P01-22334455."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "transfer"
+  }
+ },
+ {
+  "id": "a2_n24_kotak_neft_self",
+  "tags": [
+   "audit2"
+  ],
+  "msg": {
+   "sender": "Kotak Bank <bankalerts@kotak.com>",
+   "subject": "NEFT transaction alert",
+   "text": "Your a/c XX7782 is debited for Rs.15,000.00 on 05-12-2026 towards NEFT to ARJUN MEHTA a/c XX1234 SBIN0001234. UTR KKBKN26339012345."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "transfer",
+   "direction": "out",
+   "amount": 1500000
+  }
+ },
+ {
+  "id": "a2_n25_sbi_imps_to_flatmate",
+  "tags": [
+   "audit2"
+  ],
+  "msg": {
+   "sender": "SBI <donotreply.sbiatm@alerts.sbi.co.in>",
+   "subject": "Transaction alert",
+   "text": "Dear Customer, Your A/C XXXXX5521 has a debit by transfer of Rs 9,500.00 on 05/12/26. IMPS to ARJUN MEHRANI. Ref 433900112233. -SBI"
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 950000,
+   "payee_key": "out:arjun mehrani"
+  }
+ },
+ {
+  "id": "a2_n26_uber_cancel_fee",
+  "tags": [
+   "audit2"
+  ],
+  "msg": {
+   "sender": "Uber Receipts <noreply@uber.com>",
+   "subject": "Your Friday trip with Uber - cancellation fee",
+   "text": "You were charged a cancellation fee. Total Rs 50.00. Paid with UPI. Your driver had already arrived at the pickup point."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 5000
+  }
+ },
+ {
+  "id": "a2_n27_icici_card_fx_eur",
+  "tags": [
+   "audit2"
+  ],
+  "msg": {
+   "sender": "credit_cards@icicibank.com",
+   "subject": "Transaction alert for your ICICI Bank Credit Card",
+   "text": "Dear Customer, your ICICI Bank Credit Card XX3001 has been used for a transaction of EUR 45.90 on Dec 03, 2026 at 14:02:11. Info: BOOKING.COM AMSTERDAM. The Available Credit Limit is INR 2,01,433.00."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 4590,
+   "currency": "eur",
+   "merchant": "Booking.com Amsterdam"
+  }
+ },
+ {
+  "id": "a2_n28_hdfc_upi_credit_refund_merchant",
+  "tags": [
+   "audit2"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "You have received money! Check details",
+   "text": "Dear Customer, Rs.512.40 is successfully credited to your account **4471 by VPA zomato.refund@hdfcbank ZOMATO LIMITED on 06-12-26. Your UPI transaction reference number is 534000998877."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "direction": "in",
+   "amount": 51240
+  }
+ },
+ {
+  "id": "a2_n29_swiggy_one_membership_promo",
+  "tags": [
+   "audit2"
+  ],
+  "msg": {
+   "sender": "Swiggy <noreply@swiggy.in>",
+   "subject": "Get Swiggy One for just Rs 1 - offer ends soon",
+   "text": "Unlock free deliveries. Join Swiggy One at Rs 1 for 3 months. Regular price Rs 299. Tap to buy now."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "a2_n30_cred_cashback",
+  "tags": [
+   "audit2"
+  ],
+  "msg": {
+   "sender": "CRED <protect@cred.club>",
+   "subject": "You received Rs 75 cashback",
+   "text": "Congrats! Rs 75 cashback has been credited to your bank account XX4471 for your credit card bill payment of Rs 18,402.55."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "income",
+   "direction": "in",
+   "amount": 7500
+  }
+ },
+ {
+  "id": "a2_r0",
+  "tags": [
+   "audit2"
+  ],
+  "msg": {
+   "sender": "Amazon.in <return@amazon.in>",
+   "subject": "Refund issued",
+   "text": "Your refund of Rs. 899.00 has been issued to your original payment method."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "direction": "in",
+   "amount": 89900
+  }
+ },
+ {
+  "id": "a2_r1",
+  "tags": [
+   "audit2"
+  ],
+  "msg": {
+   "sender": "Amazon.in <return@amazon.in>",
+   "subject": "Refund approved",
+   "text": "Your refund of Rs 450.00 has been approved and sent to your bank account."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "direction": "in",
+   "amount": 45000
+  }
+ },
+ {
+  "id": "a2_r2",
+  "tags": [
+   "audit2"
+  ],
+  "msg": {
+   "sender": "Amazon.in <return@amazon.in>",
+   "subject": "Refund for your return",
+   "text": "We have refunded Rs 1,299.00 to your Amazon Pay balance."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "direction": "in",
+   "amount": 129900
+  }
+ },
+ {
+  "id": "a2_r3",
+  "tags": [
+   "audit2"
+  ],
+  "msg": {
+   "sender": "Amazon.in <return@amazon.in>",
+   "subject": "Refund update",
+   "text": "Refund of Rs 320.00 is complete. It will reflect in 2 days."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "direction": "in",
+   "amount": 32000
+  }
+ },
+ {
+  "id": "a2_r4",
+  "tags": [
+   "audit2"
+  ],
+  "msg": {
+   "sender": "Amazon.in <return@amazon.in>",
+   "subject": "Your refund is on the way",
+   "text": "A refund of Rs 760.00 has been released to your UPI account."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "direction": "in",
+   "amount": 76000
+  }
+ },
+ {
+  "id": "a2_r5",
+  "tags": [
+   "audit2"
+  ],
+  "msg": {
+   "sender": "Amazon.in <return@amazon.in>",
+   "subject": "Refund status",
+   "text": "Rs 999 refund successfully processed to your card ending 1234."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "direction": "in",
+   "amount": 99900
+  }
+ },
+ {
+  "id": "a2_r6",
+  "tags": [
+   "audit2"
+  ],
+  "msg": {
+   "sender": "Amazon.in <return@amazon.in>",
+   "subject": "Return picked up",
+   "text": "Your return is picked up. Refund of Rs 899 will be initiated after quality check."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "a2_r7",
+  "tags": [
+   "audit2"
+  ],
+  "msg": {
+   "sender": "Amazon.in <return@amazon.in>",
+   "subject": "Order cancelled",
+   "text": "Your order has been cancelled. Refund of Rs 649 will be processed within 5-7 days if paid online."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "a2v_flipkart_refund_issued",
+  "tags": [
+   "audit2",
+   "neighbour"
+  ],
+  "msg": {
+   "sender": "Flipkart <refunds@flipkart.com>",
+   "subject": "Refund issued for your return",
+   "text": "Your refund of Rs 1,499.00 has been issued to your original payment method."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "direction": "in",
+   "amount": 149900
+  }
+ },
+ {
+  "id": "a2v_amazon_refund_sent_upi",
+  "tags": [
+   "audit2",
+   "neighbour"
+  ],
+  "msg": {
+   "sender": "Amazon.in <return@amazon.in>",
+   "subject": "Refund sent",
+   "text": "A refund of Rs 275.50 was sent to your UPI account."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "direction": "in",
+   "amount": 27550
+  }
+ },
+ {
+  "id": "a2v_amazon_refund_future_only",
+  "tags": [
+   "audit2",
+   "neighbour"
+  ],
+  "msg": {
+   "sender": "Amazon.in <return@amazon.in>",
+   "subject": "Return approved",
+   "text": "Your refund of Rs 1,100.00 will be processed once the item reaches the seller."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "a2v_flipkart_refund_after_pickup",
+  "tags": [
+   "audit2",
+   "neighbour"
+  ],
+  "msg": {
+   "sender": "Flipkart <no-reply@flipkart.com>",
+   "subject": "Return scheduled",
+   "text": "Refund of Rs 540 will be initiated after the pickup is completed."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "a2v_myntra_cancel_if_paid_online",
+  "tags": [
+   "audit2",
+   "neighbour"
+  ],
+  "msg": {
+   "sender": "Myntra <noreply@myntra.com>",
+   "subject": "Order cancelled",
+   "text": "Your order has been cancelled. Refund of Rs 1,299 will be credited within 7 days if paid online."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "a2v_zepto_delivered_partial_refund",
+  "tags": [
+   "audit2",
+   "neighbour"
+  ],
+  "msg": {
+   "sender": "Zepto <noreply@zeptonow.com>",
+   "subject": "Order delivered",
+   "text": "Order ZP-9911 delivered. 1 item was missing. Refund of Rs 60 for missing items has been credited to your UPI. Total paid Rs 420 via UPI."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 42000
+  }
+ },
+ {
+  "id": "a2v_blinkit_delivered_unavailable",
+  "tags": [
+   "audit2",
+   "neighbour"
+  ],
+  "msg": {
+   "sender": "Blinkit <noreply@blinkit.com>",
+   "subject": "Your order was delivered",
+   "text": "Order delivered. Item unavailable, so a refund of Rs 35 was processed. Grand total paid Rs 288."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 28800
+  }
+ },
+ {
+  "id": "a2v_airtel_bill_generated",
+  "tags": [
+   "audit2",
+   "neighbour"
+  ],
+  "msg": {
+   "sender": "Airtel <noreply@airtel.in>",
+   "subject": "Your Airtel bill is generated",
+   "text": "Dear customer, your bill of Rs 799.00 is generated. Due date 12-Dec-2026. Pay now to avoid late fee."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "a2v_tatapower_bill_generated",
+  "tags": [
+   "audit2",
+   "neighbour"
+  ],
+  "msg": {
+   "sender": "Tata Power <noreply@tatapower.com>",
+   "subject": "Electricity bill generated",
+   "text": "Your electricity bill for Nov-2026 is generated. Amount Rs 2,310.00, pay by 18-Dec-2026."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "a2v_airtel_bill_paid_receipt",
+  "tags": [
+   "audit2",
+   "neighbour"
+  ],
+  "msg": {
+   "sender": "Airtel <noreply@airtel.in>",
+   "subject": "Payment received",
+   "text": "Your bill of Rs 799.00 is generated and we have received your payment of Rs 799.00 on 06-Dec-2026."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 79900
+  }
+ },
+ {
+  "id": "a2v_icici_emi_ecs",
+  "tags": [
+   "audit2",
+   "neighbour"
+  ],
+  "msg": {
+   "sender": "ICICI Bank <customercare@icicibank.com>",
+   "subject": "EMI debited from your account",
+   "text": "Dear Customer, EMI of INR 12,000.00 for Loan A/c XXXX9912 has been debited from your account XX908 on 06-Dec-26 via ECS. Outstanding principal INR 3,10,000."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 1200000
+  }
+ },
+ {
+  "id": "a2v_icici_emi_small",
+  "tags": [
+   "audit2",
+   "neighbour"
+  ],
+  "msg": {
+   "sender": "ICICI Bank <customercare@icicibank.com>",
+   "subject": "EMI debited",
+   "text": "Dear Customer, EMI of INR 999.00 for Loan A/c XXXX1200 has been debited from your account XX908 on 03-Dec-26 via NACH."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 99900
+  }
+ },
+ {
+  "id": "a2v_cred_cashback_acct",
+  "tags": [
+   "audit2",
+   "neighbour"
+  ],
+  "msg": {
+   "sender": "CRED <protect@cred.club>",
+   "subject": "Cashback credited",
+   "text": "Great news! Cashback of Rs 120 has been credited to your account XX4471."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "income",
+   "direction": "in",
+   "amount": 12000
+  }
+ },
+ {
+  "id": "a2v_cred_cashback_promo",
+  "tags": [
+   "audit2",
+   "neighbour"
+  ],
+  "msg": {
+   "sender": "CRED <protect@cred.club>",
+   "subject": "Earn cashback",
+   "text": "Pay your bill on CRED and get Rs 100 cashback. Offer valid till Sunday."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "a2v_cred_cashback_coins",
+  "tags": [
+   "audit2",
+   "neighbour"
+  ],
+  "msg": {
+   "sender": "CRED <protect@cred.club>",
+   "subject": "You won coins",
+   "text": "Rs 50 cashback will be credited to your bank account within 3 days of the next bill payment."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "a2v_irctc_cancel_refunded",
+  "tags": [
+   "audit2",
+   "neighbour"
+  ],
+  "msg": {
+   "sender": "IRCTC <ticketadmin@irctc.co.in>",
+   "subject": "Ticket Cancellation PNR 2200113344",
+   "text": "Your ticket PNR 2200113344 has been cancelled. Amount refunded: Rs 1,250.50 will be credited in 4-5 days."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "direction": "in",
+   "amount": 125050
+  }
+ },
+ {
+  "id": "a2v_irctc_refund_processed",
+  "tags": [
+   "audit2",
+   "neighbour"
+  ],
+  "msg": {
+   "sender": "IRCTC <ticketadmin@irctc.co.in>",
+   "subject": "Refund processed for PNR 2200113344",
+   "text": "Refund of Rs 250.00 for your cancelled ticket has been processed."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "direction": "in",
+   "amount": 25000
+  }
+ },
+ {
+  "id": "a2v_icici_card_usd_info",
+  "tags": [
+   "audit2",
+   "neighbour"
+  ],
+  "msg": {
+   "sender": "ICICI Bank <credit_cards@icicibank.com>",
+   "subject": "Transaction alert for your ICICI Bank Credit Card",
+   "text": "Dear Customer, your ICICI Bank Credit Card XX3001 has been used for a transaction of USD 15.00 on Dec 04, 2026 at 09:15:00. Info: NETFLIX.COM. The Available Credit Limit is INR 2,00,000.00."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 1500,
+   "merchant": "Netflix",
+   "currency": "usd"
+  }
+ },
+ {
+  "id": "a2v_icici_card_inr_info",
+  "tags": [
+   "audit2",
+   "neighbour"
+  ],
+  "msg": {
+   "sender": "ICICI Bank <credit_cards@icicibank.com>",
+   "subject": "Transaction alert for your ICICI Bank Credit Card",
+   "text": "Dear Customer, your ICICI Bank Credit Card XX3001 has been used for a transaction of INR 640.00 on Dec 04, 2026 at 21:40:09. Info: SWIGGY. The Available Credit Limit is INR 1,90,000.00."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 64000,
+   "merchant": "Swiggy"
+  }
+ },
+ {
+  "id": "a2v_sbi_imps_other_name",
+  "tags": [
+   "audit2",
+   "neighbour"
+  ],
+  "msg": {
+   "sender": "SBI <donotreply.sbiatm@alerts.sbi.co.in>",
+   "subject": "Transaction alert",
+   "text": "Dear Customer, Your A/C XXXXX5521 has a debit by transfer of Rs 3,000.00 on 04/12/26. IMPS to PRIYA NAIR. Ref 433900112244. -SBI"
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 300000,
+   "payee_key": "out:priya nair"
+  }
+ },
+ {
+  "id": "a2v_sbi_neft_to_name",
+  "tags": [
+   "audit2",
+   "neighbour"
+  ],
+  "msg": {
+   "sender": "SBI <donotreply.sbiatm@alerts.sbi.co.in>",
+   "subject": "Transaction alert",
+   "text": "Dear Customer, Your A/C XXXXX5521 has a debit by transfer of Rs 7,200.00 on 04/12/26. NEFT to KARAN SHAH. Ref 433900112255. -SBI"
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 720000,
+   "payee_key": "out:karan shah"
+  }
+ },
+ {
+  "id": "a2v_amazonpay_topup_bank_acct",
+  "tags": [
+   "audit2",
+   "neighbour"
+  ],
+  "msg": {
+   "sender": "Amazon Pay <no-reply@amazonpay.in>",
+   "subject": "Money added to your Amazon Pay balance",
+   "text": "Rs 500.00 has been added to your Amazon Pay balance from your bank account."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "transfer"
+  }
+ },
+ {
+  "id": "a2v_amazonpay_topup_debit_card2",
+  "tags": [
+   "audit2",
+   "neighbour"
+  ],
+  "msg": {
+   "sender": "Amazon Pay <no-reply@amazonpay.in>",
+   "subject": "Money added to your Amazon Pay balance",
+   "text": "Rs 750.00 has been added to your Amazon Pay balance using ICICI Bank debit card ending 9988. Transaction ID P01-99887766."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "transfer"
+  }
+ }
+]

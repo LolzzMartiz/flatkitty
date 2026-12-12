@@ -1,0 +1,18 @@
+# DRAFT - NOT DEPLOYED. Owner sign-off required before any use on the VMs (only if topology B is chosen).
+# FlatSplit mesh 10.77.0.0/24. Render with `./gen-wg.sh render`; never commit the rendered file.
+# Placeholders in {{ }} are filled from the env/files that gen-wg.sh reads. No real keys live in this repo.
+#   10.77.0.1 vm-app (web+worker, or the single A+ VM)   10.77.0.2 vm-llm (layout B)
+#   10.77.0.3 micro-mon (Uptime Kuma)                    10.77.0.4 micro-bak (backup pull)
+[Interface]
+Address = {{SELF_IP}}/24
+ListenPort = 51820
+PrivateKey = {{SELF_PRIVATE_KEY}}
+
+# One [Peer] block per other node, repeated by gen-wg.sh. AllowedIPs is the peer's /32 only.
+# PersistentKeepalive keeps NAT mappings open (micros and A1 are all behind Oracle NAT).
+[Peer]
+# {{PEER_NAME}}
+PublicKey = {{PEER_PUBLIC_KEY}}
+Endpoint = {{PEER_PUBLIC_IP}}:51820
+AllowedIPs = {{PEER_IP}}/32
+PersistentKeepalive = 25

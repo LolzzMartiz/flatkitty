@@ -1,0 +1,11 @@
+[Unit]
+Description=Pull FlatSplit encrypted backups from the primary host (private IP)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+# SRC_HOST=<primary-private-ip> SRC_USER=fsbackup DEST=/srv/flatsplit-backups; ssh key via ~ubuntu/.ssh/config (fs_backup_pull)
+EnvironmentFile=-/etc/flatsplit-backup-pull.env
+ExecStart=/opt/flatsplit-micro/backup-pull.sh

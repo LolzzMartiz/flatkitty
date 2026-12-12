@@ -1,0 +1,182 @@
+[
+ {
+  "id": "n_hdfc_otp_login",
+  "tags": [
+   "noise"
+  ],
+  "msg": {
+   "sender": "alerts@hdfcbank.net",
+   "subject": "OTP for NetBanking login",
+   "date": "2026-12-13T12:00+05:30",
+   "text": "Your OTP for HDFC Bank NetBanking login is 482913. Valid for 5 minutes. Never share your OTP."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "n_sbi_otp_upi",
+  "tags": [
+   "noise"
+  ],
+  "msg": {
+   "sender": "SBI <donotreply.sbiatm@alerts.sbi.co.in>",
+   "subject": "OTP for UPI transaction",
+   "date": "2026-12-13T13:00+05:30",
+   "text": "OTP for your UPI transaction of Rs 500.00 is 774412. Valid for 3 minutes. -SBI"
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "n_axis_marketing_card",
+  "tags": [
+   "noise"
+  ],
+  "msg": {
+   "sender": "Axis Bank <offers@axisbank.com>",
+   "subject": "Pre-approved credit card offer for you",
+   "date": "2026-12-14T10:00+05:30",
+   "text": "You are pre-approved for a credit limit of Rs 2,00,000.00. Apply now and get Rs 1,000.00 cashback on first spend."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "n_icici_marketing_loan",
+  "tags": [
+   "noise"
+  ],
+  "msg": {
+   "sender": "ICICI Bank <offers@icicibank.com>",
+   "subject": "Personal loan up to Rs 10,00,000",
+   "date": "2026-12-14T11:00+05:30",
+   "text": "Get a personal loan of up to Rs 10,00,000.00 at 10.5% p.a. EMI starting Rs 2,150.00. Apply today."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "n_hdfc_statement_available",
+  "tags": [
+   "noise"
+  ],
+  "msg": {
+   "sender": "Emailstatements.cards@hdfcbank.net",
+   "subject": "Your HDFC Bank Credit Card statement for Dec 2026",
+   "date": "2026-12-14T12:00+05:30",
+   "text": "Total amount due Rs 8,450.00. Minimum amount due Rs 420.00. Payment due date 03-01-2027."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "n_sbi_balance_alert",
+  "tags": [
+   "noise"
+  ],
+  "msg": {
+   "sender": "SBI <donotreply.sbiatm@alerts.sbi.co.in>",
+   "subject": "Balance alert",
+   "date": "2026-12-14T13:00+05:30",
+   "text": "Dear Customer, your A/c XX1234 balance is Rs 12,345.00 as on 14Dec26. -SBI"
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "n_swiggy_promo_lunch",
+  "tags": [
+   "noise",
+   "food"
+  ],
+  "msg": {
+   "sender": "Swiggy <noreply@swiggy.in>",
+   "subject": "Lunch for under ₹150",
+   "date": "2026-12-15T10:00+05:30",
+   "text": "Order now and save ₹ 60.00 with code LUNCH60."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "n_zomato_rate_order",
+  "tags": [
+   "noise",
+   "food"
+  ],
+  "msg": {
+   "sender": "Zomato <noreply@zomato.com>",
+   "subject": "How was your order?",
+   "date": "2026-12-15T11:00+05:30",
+   "text": "Rate your last order from Meghana Foods and earn Zomato points. Order total ₹ 612.50."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "n_amazon_shipped",
+  "tags": [
+   "noise"
+  ],
+  "msg": {
+   "sender": "Amazon.in <shipment-tracking@amazon.in>",
+   "subject": "Shipped: your package is on the way",
+   "date": "2026-12-15T12:00+05:30",
+   "text": "Your package with order 408-7654321-7654321 has shipped. Item price ₹ 1,799.00. Arriving tomorrow."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "n_blinkit_promo",
+  "tags": [
+   "noise",
+   "food"
+  ],
+  "msg": {
+   "sender": "Blinkit <noreply@blinkit.com>",
+   "subject": "Get ₹ 100 off on groceries",
+   "date": "2026-12-15T13:00+05:30",
+   "text": "Use code FRESH100 on orders above ₹ 499."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "n_phishing_upi_collect",
+  "tags": [
+   "noise",
+   "security"
+  ],
+  "msg": {
+   "sender": "\"alerts@hdfcbank.net\" <alerts@hdfcbank.net.pay-verify.example>",
+   "subject": "Action required: collect request",
+   "date": "2026-12-16T10:00+05:30",
+   "text": "Rs.4,999.00 collect request pending. Approve in UPI app to receive refund."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ }
+]

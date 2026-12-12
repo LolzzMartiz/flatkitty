@@ -1,0 +1,10 @@
+[Unit]
+Description=Pull FlatSplit backups every 6 hours
+
+[Timer]
+OnCalendar=*-*-* 00/6:17:00
+Persistent=true
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target

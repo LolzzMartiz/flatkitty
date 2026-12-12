@@ -1,0 +1,78 @@
+# Override for an Oracle E2.1.Micro (1 OCPU, 1 GB RAM + 2 GB swap). No local LLM (rules parser only), no open ports:
+# ingress is a Cloudflare Tunnel (outbound only), so 80/443 stay closed in iptables and the OCI security list.
+#   docker compose -f docker-compose.yml -f docker-compose.micro.yml up -d
+# .env needs TUNNEL_TOKEN (Cloudflare Zero Trust > Networks > Tunnels; public hostname -> http://caddy:80).
+# Budget: web 448m + worker 256m + caddy 64m + cloudflared 64m + backup 128m = 960m (swap absorbs peaks).
+services:
+  web:
+    mem_limit: 448m
+    cpus: 0.8
+    environment:
+      FLATSPLIT_LLM_PROVIDER: "off"
+  worker:
+    mem_limit: 256m
+    cpus: 0.5
+    environment:
+      FLATSPLIT_LLM_PROVIDER: "off"
+  caddy:
+    ports: !reset []
+    environment:
+      DOMAIN: ":80"
+      ACME_EMAIL: "unused@invalid"
+      FS_PROXY_TOKEN: ${FS_PROXY_TOKEN:-}
+    volumes: !override
+      - ./deploy/Caddyfile.micro:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    mem_limit: 64m
+  backup:
+    mem_limit: 128m
+    cpus: 0.3
+    environment:
+      BACKUP_DIR: /backups
+    volumes:
+      - data:/data
+      - /srv/flatsplit/backups:/backups
+  cloudflared:
+    image: cloudflare/cloudflared:2025.11.1
+    profiles: ["tunnel"]   # off until the domain exists: --profile tunnel (needs TUNNEL_TOKEN in .env)
+    command: ["tunnel", "--no-autoupdate", "run"]
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
+    depends_on: [caddy]
+    mem_limit: 64m
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "3" }
+
+  # Free stable URL without a domain: Cloudflare QUICK tunnel (random *.trycloudflare.com, changes on restart). The edge
+  # Worker (deploy/edge-worker) is the stable front door; fs-edge-sync reads /quicktunnel on :2000 and updates it.
+  # Enabled by QUICK_TUNNEL=1 in /srv/flatsplit/.env (push.sh adds --profile quicktunnel).
+  cloudflared-quick:
+    image: cloudflare/cloudflared:2025.11.1
+    profiles: ["quicktunnel"]
+    command: ["tunnel", "--no-autoupdate", "--metrics", "0.0.0.0:2000", "--url", "http://caddy:80"]
+    depends_on: [caddy]
+    mem_limit: 64m
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "3" }
+
+# Host folders prepared on the host: data and encrypted backups live there so a second host can
+# pull /srv/flatsplit/backups with a read-only rrsync account.
+volumes:
+  data:
+    driver: local
+    driver_opts: { type: none, o: bind, device: /srv/flatsplit/data }

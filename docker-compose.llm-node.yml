@@ -1,0 +1,51 @@
+# Layout B, VM2 (LLM node): llama-server only. Bound to the WireGuard IP, NEVER published on a public address.
+#   WG_IP=10.77.0.2 LLM_API_KEY=... docker compose -f docker-compose.llm-node.yml up -d
+# The web VM sets LLM_MODE=remote, LLM_URL=http://<WG_IP>:8080/v1 and the same LLM_API_KEY.
+# Also keep the OCI security list and ufw closed for 8080: only wg0 (udp 51820) is reachable from outside.
+name: flatsplit-llm
+
+services:
+  llm:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    command:
+      - "-m"
+      - "/models/${LLM_GGUF:-qwen2.5-3b-instruct-q4_k_m.gguf}"
+      - "--alias"
+      - "${LLM_MODEL:-qwen2.5-3b-instruct-q4_k_m}"
+      - "--host"
+      - "0.0.0.0"           # inside the container only; the published port below is what limits exposure
+      - "--port"
+      - "8080"
+      - "--api-key"
+      - "${LLM_API_KEY:?set LLM_API_KEY in .env}"
+      - "-c"
+      - "4096"
+      - "-t"
+      - "${LLM_THREADS:-1}"
+      - "-np"
+      - "1"
+    volumes:
+      - ./models:/models:ro
+    # Fails to start without WG_IP: there is deliberately no 0.0.0.0 fallback.
+    ports:
+      - "${WG_IP:?set WG_IP to this VM's WireGuard address, e.g. 10.77.0.2}:8080:8080"
+    mem_limit: 4g
+    memswap_limit: 4g
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      # /health is exempt from --api-key in llama-server
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }

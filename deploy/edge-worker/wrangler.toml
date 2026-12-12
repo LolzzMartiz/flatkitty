@@ -1,0 +1,14 @@
+# FlatSplit edge Worker: stable https://flatsplit.<subdomain>.workers.dev front door that reverse-proxies to the current
+# Cloudflare quick-tunnel origin (stored in KV, pushed by the VM's edge-sync timer). deploy.sh fills in the KV id.
+name = "flatsplit"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+preview_urls = false
+
+[observability]
+enabled = false
+
+[[kv_namespaces]]
+binding = "EDGE_KV"
+id = "<KV_NAMESPACE_ID>"   # replace with: wrangler kv namespace create EDGE_KV

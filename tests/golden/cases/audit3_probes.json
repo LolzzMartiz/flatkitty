@@ -1,0 +1,385 @@
+[
+ {
+  "id": "a3_f01_refund_done_plus_future_tail",
+  "tags": [
+   "audit3"
+  ],
+  "msg": {
+   "sender": "Amazon <return@amazon.in>",
+   "subject": "Your refund has been processed",
+   "text": "Hi, we have processed a refund of Rs 1,299.00 for your return of boAt headphones. The amount will be credited to your original payment method in 3-5 business days."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "direction": "in",
+   "amount": 129900,
+   "merchant": "Amazon",
+   "currency": "INR"
+  }
+ },
+ {
+  "id": "a3_f02_refund_one_line",
+  "tags": [
+   "audit3"
+  ],
+  "msg": {
+   "sender": "Flipkart <no-reply@flipkart.com>",
+   "subject": "Refund update",
+   "text": "Refund of Rs 799.00 has been initiated and will be credited to your account within 5-7 days."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "direction": "in",
+   "amount": 79900
+  }
+ },
+ {
+  "id": "a3_f03_refund_processed_will_be_sent",
+  "tags": [
+   "audit3"
+  ],
+  "msg": {
+   "sender": "Myntra <updates@myntra.com>",
+   "subject": "Refund processed for order 123",
+   "text": "Your refund of Rs 2,150.00 has been processed. It will be sent to your HDFC card ending 4321 shortly."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "direction": "in",
+   "amount": 215000,
+   "merchant": "Myntra",
+   "currency": "INR"
+  }
+ },
+ {
+  "id": "a3_f04_refund_after_pickup_done",
+  "tags": [
+   "audit3"
+  ],
+  "msg": {
+   "sender": "Ajio <care@ajio.com>",
+   "subject": "Refund credited",
+   "text": "After pickup of your return, we have credited a refund of Rs 1,050.00 to your bank account."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "direction": "in",
+   "amount": 105000,
+   "merchant": "AJIO",
+   "currency": "INR"
+  }
+ },
+ {
+  "id": "a3_f05_bill_generated_paid_autopay",
+  "tags": [
+   "audit3"
+  ],
+  "msg": {
+   "sender": "Airtel <ebill@airtel.com>",
+   "subject": "Your Airtel bill is generated",
+   "text": "Your Airtel postpaid bill of Rs 599.00 has been generated. Due date 20-Dec-26. Amount has been auto-debited via autopay from your HDFC card. Thank you, payment successful."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 59900,
+   "merchant": "Airtel",
+   "currency": "INR"
+  }
+ },
+ {
+  "id": "a3_f06_bill_generated_paid_receipt",
+  "tags": [
+   "audit3"
+  ],
+  "msg": {
+   "sender": "BESCOM <bills@bescom.co.in>",
+   "subject": "Payment receipt - electricity bill",
+   "text": "Your bill for Nov has been generated and paid. Bill amount Rs 1,840.00. Paid on 05-Dec-26. Next due date 05-Jan-27."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 184000,
+   "merchant": "BESCOM"
+  }
+ },
+ {
+  "id": "a3_f07_bill_generated_due",
+  "tags": [
+   "audit3"
+  ],
+  "msg": {
+   "sender": "ACT Fibernet <billing@actcorp.in>",
+   "subject": "Your bill is ready",
+   "text": "Your ACT bill of Rs 1,179.00 has been generated. Please pay by 15-Dec-26 to avoid late fee."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "a3_f08_partial_refund_delivered_missing",
+  "tags": [
+   "audit3"
+  ],
+  "msg": {
+   "sender": "Swiggy Instamart <noreply@swiggy.in>",
+   "subject": "Your Instamart order was delivered",
+   "text": "Your order has been delivered. Total paid: Rs 1,146.00. 1 item was unavailable; refund of Rs 146.00 has been initiated to your original payment method."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 114600,
+   "merchant": "Swiggy",
+   "currency": "INR"
+  }
+ },
+ {
+  "id": "a3_f09_refund_only_missing_item",
+  "tags": [
+   "audit3"
+  ],
+  "msg": {
+   "sender": "Swiggy Instamart <noreply@swiggy.in>",
+   "subject": "Refund for missing item",
+   "text": "Sorry, an item was missing from your order delivered today. Refund of Rs 146.00 has been processed to your UPI account. Total paid Rs 1,146.00."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "direction": "in",
+   "amount": 14600,
+   "merchant": "Swiggy",
+   "currency": "INR"
+  }
+ },
+ {
+  "id": "a3_f10_hdfc_refund_credit_alert",
+  "tags": [
+   "audit3"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "Account credited",
+   "text": "Dear Customer, Rs.146.00 has been credited to your account 2222 by VPA swiggy@icici SWIGGY REFUND on 05-12-26. UPI ref 433600000777."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "direction": "in",
+   "amount": 14600,
+   "merchant": "Swiggy@Icici Swiggy Refund",
+   "currency": "INR"
+  }
+ },
+ {
+  "id": "a3_f11_amazonpay_topup_card",
+  "tags": [
+   "audit3"
+  ],
+  "msg": {
+   "sender": "Amazon Pay <no-reply@amazonpay.in>",
+   "subject": "Money added to Amazon Pay balance",
+   "text": "Rs 500.00 has been added to your Amazon Pay balance using your HDFC Bank Debit Card ending 1234."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "transfer"
+  }
+ },
+ {
+  "id": "a3_f12_amazonpay_topup_credit_card",
+  "tags": [
+   "audit3"
+  ],
+  "msg": {
+   "sender": "Amazon Pay <no-reply@amazonpay.in>",
+   "subject": "Money added to Amazon Pay balance",
+   "text": "Rs 500.00 has been added to your Amazon Pay balance using your ICICI Credit Card ending 5678."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "transfer",
+   "direction": "in",
+   "amount": 50000,
+   "merchant": "Amazon Pay Balance",
+   "currency": "INR"
+  }
+ },
+ {
+  "id": "a3_f13_card_debit_paytm_topup",
+  "tags": [
+   "audit3"
+  ],
+  "msg": {
+   "sender": "ICICI Bank <alerts@icicibank.com>",
+   "subject": "Transaction alert",
+   "text": "Dear Customer, your ICICI Bank Debit Card XX9988 has been used for a transaction of INR 250.00 on Dec 13, 2026 at 10:00:02. Info: PAYTM ADD MONEY."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "transfer",
+   "direction": "out",
+   "amount": 25000,
+   "merchant": "Paytm Add Money",
+   "currency": "INR"
+  }
+ },
+ {
+  "id": "a3_f14_card_debit_paytm_plain",
+  "tags": [
+   "audit3"
+  ],
+  "msg": {
+   "sender": "ICICI Bank <alerts@icicibank.com>",
+   "subject": "Transaction alert",
+   "text": "Dear Customer, your ICICI Bank Debit Card XX9988 has been used for a transaction of INR 250.00 on Dec 13, 2026 at 10:00:02. Info: PAYTM."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 25000,
+   "merchant": "Paytm",
+   "currency": "INR"
+  }
+ },
+ {
+  "id": "a3_f15_sbi_imps_person",
+  "tags": [
+   "audit3"
+  ],
+  "msg": {
+   "sender": "SBI <donotreply.sbiatm@alerts.sbi.co.in>",
+   "subject": "Transaction alert",
+   "text": "Your a/c no. XXXX1234 is debited for Rs.5,000.00 on 05Dec26. IMPS to RAVI SHARMA (Ref 433600000888)."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 500000,
+   "merchant": "Ravi Sharma",
+   "currency": "INR"
+  }
+ },
+ {
+  "id": "a3_f16_sbi_imps_self",
+  "tags": [
+   "audit3"
+  ],
+  "msg": {
+   "sender": "SBI <donotreply.sbiatm@alerts.sbi.co.in>",
+   "subject": "Transaction alert",
+   "text": "Your a/c no. XXXX1234 is debited for Rs.20,000.00 on 05Dec26. IMPS to ARJUN MEHTA (Ref 433600000889)."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "transfer",
+   "direction": "out",
+   "amount": 2000000,
+   "merchant": "Arjun Mehta",
+   "currency": "INR"
+  }
+ },
+ {
+  "id": "a3_f17_cred_cashback",
+  "tags": [
+   "audit3"
+  ],
+  "msg": {
+   "sender": "CRED <protect@cred.club>",
+   "subject": "cashback credited",
+   "text": "Rs 75 cashback has been credited to your bank account linked to UPI."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "income",
+   "direction": "in",
+   "amount": 7500,
+   "merchant": "CRED",
+   "currency": "INR"
+  }
+ },
+ {
+  "id": "a3_f18_cashback_future",
+  "tags": [
+   "audit3"
+  ],
+  "msg": {
+   "sender": "PhonePe <noreply@phonepe.com>",
+   "subject": "Cashback on its way",
+   "text": "You won Rs 50 cashback! Cashback of Rs 50 will be credited to your bank account within 48 hours."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "a3_f19_cashback_wallet",
+  "tags": [
+   "audit3"
+  ],
+  "msg": {
+   "sender": "Paytm <no-reply@paytm.com>",
+   "subject": "Cashback received",
+   "text": "Cashback of Rs 25 has been credited to your Paytm Wallet."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "income",
+   "direction": "in",
+   "amount": 2500,
+   "merchant": "Bank credit",
+   "currency": "INR"
+  }
+ },
+ {
+  "id": "a3_f20_refund_policy_order",
+  "tags": [
+   "audit3"
+  ],
+  "msg": {
+   "sender": "Nykaa <orders@nykaa.com>",
+   "subject": "Order confirmed #NYK123",
+   "text": "Your order is confirmed. Order total Rs 1,499.00 paid via UPI. If any item is out of stock, refund will be processed within 7 days."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 149900,
+   "merchant": "Nykaa"
+  }
+ },
+ {
+  "id": "a3_f21_refund_completed_cod",
+  "tags": [
+   "audit3"
+  ],
+  "msg": {
+   "sender": "Flipkart <no-reply@flipkart.com>",
+   "subject": "Refund completed",
+   "text": "Refund of Rs 499.00 completed to your bank account. For cash on delivery orders, refund will be processed to your bank if paid online."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "direction": "in",
+   "amount": 49900,
+   "merchant": "Flipkart",
+   "currency": "INR"
+  }
+ }
+]

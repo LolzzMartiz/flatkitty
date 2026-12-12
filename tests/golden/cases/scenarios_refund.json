@@ -1,0 +1,39 @@
+[
+ {"id": "scn_partial_refund_reduces_split", "type": "scenario", "tags": ["refund"],
+  "setup": {"people": ["Rahul"]},
+  "steps": [
+   {"email": {"sender": "Swiggy <noreply@swiggy.in>", "subject": "Your Swiggy order receipt", "date": "2026-11-18T20:00+05:30",
+              "text": "Order #1234567890 delivered. Grand Total ₹ 500.00"}},
+   {"split": {"merchant": "Swiggy", "people": ["Owner", "Rahul"]}},
+   {"email": {"sender": "Swiggy <noreply@swiggy.in>", "subject": "Refund processed for your order #1234567890", "date": "2026-11-19T10:00+05:30",
+              "text": "We have processed a refund of ₹100.00 to your original payment method for order #1234567890."}}],
+  "expect": {"counted": [["Swiggy", 40000]], "shares": {"Owner": 20000, "Rahul": 20000}, "income_total": 0}},
+ {"id": "scn_full_refund_cancels_alert", "type": "scenario", "tags": ["refund"],
+  "steps": [
+   {"email": {"sender": "credit_cards@icicibank.com", "subject": "Transaction alert for your ICICI Bank Credit Card", "date": "2026-11-10T21:05+05:30",
+              "text": "INR 1,299.00 spent using ICICI Bank Card XX9001 on 10-Nov-26 at AMAZON. Avl Limit: INR 2,00,000.00."}},
+   {"email": {"sender": "credit_cards@icicibank.com", "subject": "Refund credited to your card", "date": "2026-11-20T10:00+05:30",
+              "text": "Refund of Rs 1,299.00 from AMAZON has been credited to your ICICI Bank Credit Card XX9001 on 20-Nov-26."}}],
+  "expect": {"counted_total": 0, "income_total": 0}},
+ {"id": "scn_unmatched_refund_is_credit", "type": "scenario", "tags": ["refund"],
+  "steps": [
+   {"email": {"sender": "Flipkart <no-reply@flipkart.com>", "subject": "Refund processed for order OD12345678901234", "date": "2026-11-22T10:00+05:30",
+              "text": "Refund of Rs. 699 has been processed for your order OD12345678901234 to your original payment method."}}],
+  "expect": {"counted_total": 0, "income_total": 69900}},
+ {"id": "scn_refund_mail_and_bank_credit_once", "type": "scenario", "tags": ["refund"],
+  "steps": [
+   {"email": {"sender": "alerts@hdfcbank.net", "subject": "Alert : Update on your HDFC Bank Credit Card", "date": "2026-11-16T20:00+05:30",
+              "text": "Rs. 600.00 has been debited from your HDFC Bank Credit Card ending 1111 towards ZOMATO on 16 Nov, 2026 at 19:59:00."}},
+   {"email": {"sender": "Zomato <noreply@zomato.com>", "subject": "Your refund for order ID 7654321", "date": "2026-11-17T09:00+05:30",
+              "text": "Your refund of ₹150 for order ID 7654321 has been processed to your card."}},
+   {"email": {"sender": "alerts@hdfcbank.net", "subject": "Alert : Update on your HDFC Bank Credit Card", "date": "2026-11-17T10:00+05:30",
+              "text": "Rs.150.00 has been refunded to your HDFC Bank Credit Card ending 1111 by ZOMATO on 17-11-26."}}],
+  "expect": {"counted": [["Zomato", 45000]], "income_total": 0}},
+ {"id": "scn_refund_by_order_ref", "type": "scenario", "tags": ["refund"],
+  "steps": [
+   {"email": {"sender": "Domino's <do-not-reply@dominos.co.in>", "subject": "Order Confirmed - Domino's Pizza", "date": "2026-11-14T20:00+05:30",
+              "text": "Your order ID 98765432 is confirmed. Grand Total: Rs. 499.00."}},
+   {"email": {"sender": "Domino's <do-not-reply@dominos.co.in>", "subject": "Refund initiated", "date": "2026-11-15T10:00+05:30",
+              "text": "A refund of Rs. 120.00 for order ID 98765432 has been initiated for the missing item."}}],
+  "expect": {"counted": [["Domino's", 37900]], "income_total": 0}}
+]

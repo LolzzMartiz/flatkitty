@@ -1,0 +1,229 @@
+/* ============================================================================================================
+   LAGOON — a second FlatSplit theme, from an aerial photo of a tropical beach: forest canopy, a warm sand strip,
+   a white surf line, turquoise shallows over coral, fading to deep ocean.
+   The Classic theme (app.css) is untouched: everything here is scoped to data-theme="lagoon" / "lagoon-night".
+   Same neo-brutalist bones (ink outlines, sticker shadows, Archivo Black), new world: sand canvas instead of dotted
+   paper, deep-sea ink instead of black, lagoon water in the hero, a surf ticker, palm and coral accents.
+   ============================================================================================================ */
+
+:root[data-theme="lagoon"] {
+  --bg: #f6eedb; --dot: #e5d5b0; --surface: #fffdf6; --surface-2: #f1e8d3;
+  --ink: #07303b; --text: #07303b; --muted: #46616a; --faint: #84958f; --line: #07303b; --hair: #e5d9bf;
+  --purple: #0b7d87;   /* lagoon teal (white text stays readable) */
+  --pink: #e4553e;     /* coral */
+  --mint: #63e3c6;     /* seafoam */
+  --yellow: #ffcf55;   /* midday sun on sand */
+  --lime: #3c9d4e;     /* palm canopy */
+  --deep: #053a47;     /* deep water */
+  --good: #13773a; --good-soft: #d9f5e3; --bad: #c2362a; --bad-soft: #fde3dc; --warn: #a1580b; --warn-soft: #fff0cf;
+  --shadow-c: #07303b;
+  --sea-1: #8fd8ff; --sea-2: #2f9ff0; --sea-3: #1566c8; --sea-4: #0b3c8f; --foam: #ffffff; --sand: #f3dfb4; --canopy: #1f6b3a;
+  color-scheme: light;
+}
+:root[data-theme="lagoon-night"] {
+  --bg: #051922; --dot: #0f3644; --surface: #0a2530; --surface-2: #0f303d;
+  --ink: #04141b; --text: #e4fbf7; --muted: #9cc6c4; --faint: #64908f; --line: #bdf3ea; --hair: #173f4c;
+  --purple: #0c8c96; --pink: #e65f47; --mint: #4fe8c6; --yellow: #ffd062; --lime: #4fbf68; --deep: #02121a;
+  --good: #6fe2a0; --good-soft: #0f3324; --bad: #ff8e7d; --bad-soft: #3b1714; --warn: #ffd062; --warn-soft: #362a0b;
+  --shadow-c: #11b9bd;  /* bioluminescent glow instead of a black shadow */
+  --sea-1: #1f6fb8; --sea-2: #124f92; --sea-3: #0a3366; --sea-4: #041a3a; --foam: #b8fff2; --sand: #3a3a2e; --canopy: #0e3b25;
+  color-scheme: dark;
+}
+
+/* ---------- the canvas: wet sand with tiny shells, a sea haze at the top ---------- */
+:root[data-theme^="lagoon"] body {
+  background:
+    radial-gradient(ellipse 120% 340px at 50% -120px, color-mix(in srgb, var(--sea-2) 22%, transparent), transparent 70%),
+    radial-gradient(var(--dot) 1.1px, transparent 1.3px) 0 0 / 26px 26px,
+    radial-gradient(color-mix(in srgb, var(--dot) 70%, transparent) 0.9px, transparent 1.1px) 13px 13px / 26px 26px,
+    var(--bg);
+  /* no background-attachment: fixed (it repainted the whole page on every scrolled frame); the haze scrolls away */
+}
+:root[data-theme="lagoon-night"] body {
+  background:
+    radial-gradient(ellipse 120% 380px at 50% -140px, rgba(17, 185, 189, .16), transparent 70%),
+    radial-gradient(rgba(79, 232, 198, .22) 1px, transparent 1.3px) 0 0 / 34px 34px,
+    radial-gradient(var(--dot) 1px, transparent 1.2px) 17px 17px / 34px 34px,
+    var(--bg);
+}
+
+/* ---------- ticker: the surf line ---------- */
+:root[data-theme^="lagoon"] .ticker {
+  position: relative; background: linear-gradient(180deg, var(--sea-2), var(--sea-3)); color: #fff; border-bottom: 0; overflow-x: clip;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .25);
+}
+:root[data-theme^="lagoon"] .ticker::after {  /* foam scalloping along the shore */
+  content: ""; position: absolute; left: -20px; right: 0; bottom: -7px; height: 9px; z-index: 2; pointer-events: none;
+  background: radial-gradient(circle at 10px -2px, var(--foam) 7px, transparent 7.5px) 0 0 / 20px 9px repeat-x;
+  animation: lg-surf 3s linear infinite; will-change: transform;   /* slides by one 20px scallop: transform, composited */
+}
+:root[data-theme^="lagoon"] .ticker .track span::before { content: ""; }
+@keyframes lg-surf { from { transform: translateX(0); } to { transform: translateX(20px); } }
+
+/* ---------- sidebar & nav ---------- */
+:root[data-theme^="lagoon"] .wordmark i { background: var(--pink); box-shadow: 0 0 0 2px color-mix(in srgb, var(--pink) 25%, transparent); }
+:root[data-theme^="lagoon"] .nav a.on { background: var(--yellow); color: #07303b; }
+:root[data-theme^="lagoon"] .nav a:hover:not(.on) { background: color-mix(in srgb, var(--mint) 28%, var(--surface)); }
+:root[data-theme^="lagoon"] .side::after {  /* a palm frond shadow over the sand, bottom of the sidebar */
+  content: ""; position: absolute; left: -30px; bottom: 70px; width: 200px; height: 140px; pointer-events: none; opacity: .13;
+  background: radial-gradient(ellipse 90px 14px at 60% 50%, var(--canopy) 60%, transparent 62%),
+    radial-gradient(ellipse 80px 12px at 40% 30%, var(--canopy) 60%, transparent 62%),
+    radial-gradient(ellipse 70px 11px at 45% 72%, var(--canopy) 60%, transparent 62%);
+  transform: rotate(-18deg); animation: lg-sway 7s ease-in-out infinite alternate;
+}
+@keyframes lg-sway { from { transform: rotate(-21deg); } to { transform: rotate(-14deg) translateX(6px); } }
+
+/* ---------- the hero panel is a piece of lagoon: shallows → deep, with moving caustics ---------- */
+:root[data-theme^="lagoon"] .panel {
+  background:
+    radial-gradient(ellipse 60% 90% at 0% 0%, color-mix(in srgb, var(--sea-1) 70%, transparent), transparent 60%),
+    linear-gradient(135deg, var(--sea-2) 0%, var(--sea-3) 45%, var(--sea-4) 100%);
+  position: relative; overflow: hidden; isolation: isolate;
+}
+:root[data-theme^="lagoon"] .panel::before {  /* sunlight caustics */
+  content: ""; position: absolute; inset: -40%; z-index: -1; pointer-events: none; opacity: .32; mix-blend-mode: soft-light;
+  background:
+    radial-gradient(circle at 20% 30%, #fff 0 2px, transparent 30px),
+    radial-gradient(ellipse 120px 40px at 60% 20%, rgba(255, 255, 255, .9), transparent 70%),
+    radial-gradient(ellipse 90px 30px at 30% 70%, rgba(255, 255, 255, .8), transparent 70%),
+    radial-gradient(ellipse 140px 34px at 80% 60%, rgba(255, 255, 255, .7), transparent 70%),
+    repeating-radial-gradient(circle at 40% 40%, transparent 0 18px, rgba(255, 255, 255, .35) 19px 21px, transparent 22px 44px);
+  animation: lg-caustic 14s ease-in-out infinite alternate;
+}
+:root[data-theme^="lagoon"] .panel::after {  /* a white surf edge along the bottom: the beach starts here */
+  content: ""; position: absolute; left: -10px; right: -62px; bottom: -14px; height: 34px; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 40px 16px at 20px 0, rgba(255, 255, 255, .55) 60%, transparent 64%) 0 0 / 52px 34px repeat-x;
+  animation: lg-surf-back 11.7s linear infinite;   /* one 52px scallop, by transform (the panel clips the overhang) */
+}
+@keyframes lg-surf-back { from { transform: translateX(0); } to { transform: translateX(-52px); } }
+@keyframes lg-caustic { from { transform: translate(0, 0) rotate(0); } to { transform: translate(6%, 4%) rotate(8deg); } }
+:root[data-theme^="lagoon"] .panel-row { background: rgba(2, 40, 52, .28); }
+:root[data-theme^="lagoon"] .panel .pill { background: rgba(255, 255, 255, .2); }
+
+/* ---------- the sync ring is a sun; its button a coral ---------- */
+:root[data-theme^="lagoon"] .ring { background: radial-gradient(circle at 40% 35%, #fff3c4, var(--yellow) 60%, #f3a93c); color: #5a3606; }
+:root[data-theme^="lagoon"] .ring .mid { background: var(--pink); }
+
+/* ---------- cards: a hint of turquoise on hover, the sticker shadow lifts like a boat on a wave ---------- */
+:root[data-theme^="lagoon"] a.card, :root[data-theme^="lagoon"] .card.person { transition: transform .18s ease, box-shadow .18s ease; }
+:root[data-theme^="lagoon"] a.card:hover { transform: translate(-2px, -3px) rotate(-.3deg); box-shadow: 6px 7px 0 var(--shadow-c); }
+:root[data-theme^="lagoon"] .person.hl { background: linear-gradient(160deg, var(--pink), #c93d2a); }
+:root[data-theme="lagoon-night"] .card, :root[data-theme="lagoon-night"] .panel { box-shadow: 4px 4px 0 var(--shadow-c), 0 0 22px -6px rgba(17, 185, 189, .45); }
+:root[data-theme="lagoon-night"] .seg button.on { background: var(--mint); color: #04141b; }
+:root[data-theme="lagoon-night"] .ring { color: #4a2c05; }
+
+/* ---------- theme picker ---------- */
+.theme-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.theme-opt { display: flex; flex-direction: column; gap: 8px; padding: 10px; border: 2px solid var(--line); border-radius: 16px; background: var(--surface);
+  cursor: pointer; text-align: left; color: var(--text); font: 600 14px var(--body); }
+.theme-opt[aria-pressed="true"] { box-shadow: 4px 4px 0 var(--shadow-c); outline: 3px solid var(--yellow); outline-offset: 1px; }
+.theme-opt:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
+.theme-sw { height: 64px; border-radius: 10px; border: 2px solid #0a0a0a; position: relative; overflow: hidden; }
+.theme-sw i { position: absolute; display: block; }
+.theme-opt small { color: var(--muted); font-weight: 500; }
+
+/* ============================================================================================================
+   THE LITTLE FLAT — the hidden small world (static/world.js). Styled here so Classic never loads any of it.
+   ============================================================================================================ */
+.world-card { padding: 0; overflow: hidden; margin-bottom: 14px; }
+.world-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 2px solid var(--line); background: var(--surface); flex-wrap: wrap; }
+.world-head h2 { margin: 0; font-size: 18px; }
+.world-head .chips { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; min-width: 0; }
+.world-chip { font: 700 11.5px var(--body); border: 1.5px solid var(--line); border-radius: 999px; padding: 2px 9px; background: var(--surface-2); white-space: nowrap;
+  cursor: pointer; color: var(--text); }
+.world-chip:hover, .world-chip:focus-visible { background: var(--yellow); color: #07303b; outline: none; }
+.world-stage { position: relative; background: linear-gradient(180deg, var(--w-sky1, #bfeffd), var(--w-sky2, #e9fbff) 38%, var(--sea-2) 39%); }
+.world-stage svg { display: block; width: 100%; height: clamp(300px, 40vw, 500px); }
+.world-stage .hot { cursor: pointer; }
+.world-stage .hot:focus { outline: none; }
+.world-stage .hot:focus-visible > .hl, .world-stage .hot:hover > .hl { opacity: 1; }
+.world-stage .hl { opacity: 0; transition: opacity .15s; }
+.world-tip { position: absolute; pointer-events: none; z-index: 3; background: var(--surface); color: var(--text); border: 2px solid var(--line);
+  border-radius: 12px; padding: 6px 10px; font: 600 12.5px/1.35 var(--body); box-shadow: 3px 3px 0 var(--shadow-c); max-width: 240px;
+  transform: translate(-50%, calc(-100% - 12px)); opacity: 0; transition: opacity .12s; }
+.world-tip b { display: block; font-weight: 800; }
+.world-tip.on { opacity: 1; }
+.world-legend { display: flex; gap: 14px; flex-wrap: wrap; padding: 10px 16px; font-size: 12.5px; color: var(--muted); border-top: 2px solid var(--line); background: var(--surface); }
+.world-toggle { margin-left: auto; flex: none; }
+@media (max-width: 640px) {
+  .world-head { flex-wrap: nowrap; padding: 10px 12px; }
+  .world-head h2 { font-size: 15px; flex: none; }
+  .world-head .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  .world-head .chips::-webkit-scrollbar { display: none; }
+  .world-head .chips > * { flex: none; }   /* chips keep their size and the row scrolls (they were squashed to "Zep", "F") */
+  .world-stage svg { height: 300px; }
+  .world-legend { font-size: 11.5px; padding: 8px 12px; gap: 6px; }
+}
+
+/* motion — all of it stops for people who ask for less */
+.w-wave { animation: w-wave 5s ease-in-out infinite alternate; }
+.w-bob { animation: w-bob 3.2s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+.w-float { animation: w-float 2.4s ease-in-out infinite alternate; transform-box: fill-box; }
+.w-blink { animation: w-blink 1.4s steps(2, jump-none) infinite; }
+.w-blink.d2 { animation-delay: .35s; } .w-blink.d3 { animation-delay: .7s; } .w-blink.d4 { animation-delay: 1.05s; }
+.w-flame { animation: w-flame .5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+.w-plane { animation: w-plane 22s linear infinite; }
+.w-boat { animation: w-boat 40s ease-in-out infinite alternate; }
+.w-crab { animation: w-crab 16s ease-in-out infinite; }
+.w-scooter { animation: w-scooter 3.2s cubic-bezier(.2,.7,.3,1) 1 both; }
+.w-coin { animation: w-coin 2.6s ease-in-out infinite; transform-box: fill-box; }
+.w-disco { animation: w-disco 1.2s linear infinite; transform-box: fill-box; transform-origin: center; }
+.w-confetti { animation: w-confetti 2.2s linear infinite; transform-box: fill-box; }
+.w-sway { animation: w-sway 4s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+.w-coconut { transition: transform .9s cubic-bezier(.5, 0, 1, .5); transform-box: fill-box; }
+.w-lantern { animation: w-lantern 14s ease-in-out infinite; transform-box: fill-box; }
+@keyframes w-wave { from { transform: translateX(-12px); } to { transform: translateX(12px); } }
+@keyframes w-bob { from { transform: translateY(0); } to { transform: translateY(-3px); } }
+@keyframes w-float { from { transform: translateY(0); } to { transform: translateY(-5px); } }
+@keyframes w-blink { 0% { opacity: 1; } 100% { opacity: .25; } }
+@keyframes w-flame { from { transform: scaleY(1) scaleX(1); } to { transform: scaleY(1.25) scaleX(.85); } }
+@keyframes w-plane { from { transform: translate(-160px, 40px); } to { transform: translate(1120px, -30px); } }
+@keyframes w-boat { from { transform: translate(0, 0); } to { transform: translate(-120px, 14px); } }
+@keyframes w-crab { 0%, 100% { transform: translateX(0); } 45%, 55% { transform: translateX(46px); } }
+@keyframes w-scooter { from { transform: translate(-260px, 130px); } to { transform: translate(0, 0); } }
+@keyframes w-coin { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-46px); opacity: 0; } }
+@keyframes w-disco { to { transform: rotate(360deg); } }
+@keyframes w-confetti { from { transform: translateY(-12px); opacity: 1; } to { transform: translateY(34px); opacity: 0; } }
+@keyframes w-sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@keyframes w-lantern { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(8px, -10px); } }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme^="lagoon"] .ticker::after, :root[data-theme^="lagoon"] .panel::before, :root[data-theme^="lagoon"] .panel::after,
+  :root[data-theme^="lagoon"] .side::after { animation: none; }
+  .world-stage * { animation: none !important; transition: none !important; }
+}
+
+/* ---------- the 3D treehouse (static/world3d.js) ---------- */
+.w3-stage { position: relative; height: clamp(380px, 58vw, 640px); background: #0b3c8f; touch-action: none; overflow: hidden; }
+.w3-stage canvas { display: block; width: 100% !important; height: 100% !important; }
+.w3-hud { position: absolute; top: 10px; left: 10px; right: 10px; z-index: 2; display: flex; gap: 8px; flex-wrap: wrap; pointer-events: none; }
+.w3-hud > * { pointer-events: auto; box-shadow: 2px 2px 0 var(--shadow-c); }
+.w3-time { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; }
+.w3-time input { width: 120px; accent-color: var(--purple); }
+.w3-live { border: 1.5px solid var(--line); border-radius: 999px; background: var(--surface); font: 800 10.5px var(--body); padding: 1px 8px; cursor: pointer; color: var(--text); }
+.w3-live.on { background: #e4553e; color: #fff; }
+.w3-live.on::before { content: "● "; }
+.w3-labels { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.w3-name, .w3-badge { position: absolute; left: 0; top: 0; pointer-events: auto; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px;
+  font: 800 11.5px var(--body); color: #07303b; background: rgba(255, 253, 246, .92); border: 1.5px solid #07303b; border-radius: 999px; padding: 2px 9px 2px 5px;
+  box-shadow: 2px 2px 0 rgba(7, 48, 59, .55); }
+.w3-badge { padding: 2px 9px; background: #ffcf55; }
+.w3-gem { width: 11px; height: 11px; transform: rotate(45deg); border: 1.5px solid #07303b; border-radius: 2px; display: inline-block; }
+@media (max-width: 640px) { .w3-stage { height: 72vh; max-height: 620px; } .w3-time input { width: 80px; } }
+.w3-name small { display: block; font: 600 9.5px var(--body); color: #46616a; max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
+.w3-name { flex-wrap: wrap; max-width: 170px; border-radius: 12px; line-height: 1.15; padding: 3px 9px 3px 6px; }
+.w3-scene:empty { display: none; }
+.w3-scene { background: #e4553e; color: #fff; border-color: #07303b; }
+/* name tags (owner's review, item 42): gem dots in a crowd, details on hover / tap / zoom-in — never a staircase */
+.w3-name small { display: none; }
+.w3-name.detail small { display: block; }
+.w3-name.dot, .w3-badge.dot { padding: 3px; gap: 0; font-size: 0; border-radius: 50%; min-width: 0; }
+.w3-name.dot small, .w3-badge.dot small { display: none; }
+.w3-name.dot .w3-gem { margin: 0; }
+.w3-badge.dot::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #e4553e; display: block; }
+.w3-name:hover, .w3-name:focus-visible { z-index: 5; }
+.w3-zoom { display: inline-flex; gap: 4px; }
+.w3-zoom .world-chip { width: 34px; justify-content: center; padding: 2px 0; font-size: 15px; }
+/* guard: icons inside chips and HUD buttons stay chip-sized (an icon must never blow up a button) */
+:root[data-theme^="lagoon"] .world-chip svg, :root[data-theme^="lagoon"] .world-chip .lgi, :root[data-theme^="lagoon"] .world-chip img { width: 20px !important; height: 20px !important; max-width: 20px; max-height: 20px; flex: none; }
+:root[data-theme^="lagoon"] .w3-hud .world-chip, :root[data-theme^="lagoon"] .world-head .world-chip { height: auto; max-height: 36px; border-radius: 999px; overflow: hidden; }
+.w3-name[data-more]:not([data-more=""])::after { content: attr(data-more); margin-left: 5px; background: #07303b; color: #fffdf6; border-radius: 999px; font: 800 10px var(--body); padding: 1px 6px; }

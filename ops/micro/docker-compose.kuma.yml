@@ -1,0 +1,22 @@
+# micro-mon (1 GB E2 micro): Uptime Kuma, about 150 MB. Probes run every 60 s, which is the real recurring job
+# that keeps the micro out of Oracle's idle-reclaim test.
+#   docker compose -f docker-compose.kuma.yml up -d      then open http://127.0.0.1:3001 through an SSH tunnel
+# Monitors to add: https://<DOMAIN>/healthz, TLS expiry for <DOMAIN>, and (layout B) http://10.77.0.2:8080/health.
+name: flatsplit-mon
+services:
+  kuma:
+    image: louislam/uptime-kuma:1
+    ports:
+      - "127.0.0.1:3001:3001"      # never public; reach it with: ssh -L 3001:127.0.0.1:3001 micro-mon
+    volumes:
+      - kuma:/app/data
+    environment:
+      NODE_OPTIONS: --max-old-space-size=160
+    mem_limit: 256m
+    memswap_limit: 256m
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "3" }
+volumes:
+  kuma:

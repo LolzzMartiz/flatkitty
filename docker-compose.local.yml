@@ -1,0 +1,10 @@
+# Local-only run: no Caddy/TLS, the app is reachable on 127.0.0.1:8000 only.
+#   docker compose -f docker-compose.yml -f docker-compose.local.yml up -d web worker
+# Copy .env.example to .env first; set FLATSPLIT_PUBLIC=0 (plain http) and a real INBOUND_SECRET (openssl rand -hex 24).
+services:
+  web:
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      FLATSPLIT_PUBLIC: "0"
+      FLATSPLIT_TRUST_PROXY: "0"

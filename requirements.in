@@ -1,0 +1,26 @@
+# Runtime dependencies of the SaaS build. OCR (paddleocr, paddlepaddle, numpy, pillow) is an optional extra:
+# see requirements-ocr.in. Pinned versions live in requirements.lock.txt (generated: make lock).
+fastapi
+uvicorn[standard]
+pydantic
+orjson  # fast JSON responses (app/fastjson.py); optional at runtime
+python-multipart
+requests
+beautifulsoup4
+pypdf>=6.21.4
+argon2-cffi
+webauthn==3.0.1  # optional passkey login (FEATURE_PASSKEY)
+tzdata
+certifi
+# Gmail OAuth (feature flag FEATURE_GMAIL, off by default) still imports these at module load
+google-api-python-client
+google-auth
+google-auth-oauthlib
+google-auth-httplib2
+# tests
+pytest
+httpx
+# security floors for transitive deps (CVE fixes)
+oauthlib>=4.0.1
+soupsieve>=4.0.0
+opentelemetry-api>=1.45.2

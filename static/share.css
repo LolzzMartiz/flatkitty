@@ -1,0 +1,7 @@
+/* Setup → Share with your flatmates (both themes) */
+.share-card h2 { margin-top: 0; }
+.share-body { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.share-qr { width: 150px; height: 150px; flex: none; background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 6px; }
+.share-qr svg { width: 100%; height: 100%; display: block; }
+.share-url { color: var(--text) !important; font: 600 15px ui-monospace, Menlo, monospace; background: var(--surface-2); border: 1.5px solid var(--line); border-radius: 10px;
+  padding: 6px 10px; word-break: break-all; user-select: all; }

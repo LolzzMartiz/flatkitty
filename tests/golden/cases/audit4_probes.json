@@ -1,0 +1,485 @@
+[
+ {
+  "id": "a4_m01",
+  "tags": [
+   "audit4"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "Account credited",
+   "date": "2026-12-01T09:00+05:30",
+   "text": "Dear Customer, Rs.8000.00 has been credited to your account 2222 by VPA rohan.v@okicici ROHAN VERMA on 01-12-26. UPI ref 433611110001."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "income",
+   "direction": "in",
+   "amount": 800000
+  }
+ },
+ {
+  "id": "a4_m02",
+  "tags": [
+   "audit4"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "Account credited",
+   "date": "2026-12-04T10:00+05:30",
+   "text": "Dear Customer, Rs.8000.00 has been credited to your account 2222 by VPA rohan.v@okicici ROHAN VERMA on 04-12-26. UPI ref 433611110002."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "income",
+   "direction": "in",
+   "amount": 800000
+  }
+ },
+ {
+  "id": "a4_m03",
+  "tags": [
+   "audit4"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "Account credited",
+   "date": "2026-12-04T10:05+05:30",
+   "text": "Dear Customer, Rs.8000.00 has been credited to your account 2222 by VPA priya.n@okaxis PRIYA NAIR on 04-12-26. UPI ref 433611110003."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "income",
+   "direction": "in",
+   "amount": 800000
+  }
+ },
+ {
+  "id": "a4_m04",
+  "tags": [
+   "audit4"
+  ],
+  "msg": {
+   "sender": "SBI <donotreply.sbiatm@alerts.sbi.co.in>",
+   "subject": "Credit alert",
+   "date": "2026-12-04T10:12+05:30",
+   "text": "Dear SBI UPI User, ur A/cX5521 credited by Rs8,000.00 on 04Dec26 by (Ref no 534911110004) from ROHAN VERMA. -SBI"
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "income",
+   "direction": "in",
+   "amount": 800000
+  }
+ },
+ {
+  "id": "a4_m05",
+  "tags": [
+   "audit4"
+  ],
+  "msg": {
+   "sender": "Amazon <return@amazon.in>",
+   "subject": "Your refund has been processed",
+   "date": "2026-12-03T10:00+05:30",
+   "text": "Hi, we have processed a refund of Rs 499.00 for your return of USB cable. The amount will be credited to your original payment method in 3-5 business days."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "direction": "in",
+   "amount": 49900,
+   "merchant": "Amazon"
+  }
+ },
+ {
+  "id": "a4_m07",
+  "tags": [
+   "audit4"
+  ],
+  "msg": {
+   "sender": "CRED <protect@cred.club>",
+   "subject": "cashback credited",
+   "date": "2026-12-05T10:00+05:30",
+   "text": "Rs 75 cashback has been credited to your bank account linked to UPI."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "income",
+   "direction": "in",
+   "amount": 7500
+  }
+ },
+ {
+  "id": "a4_m08",
+  "tags": [
+   "audit4"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "Account credited",
+   "date": "2026-12-05T10:01+05:30",
+   "text": "Dear Customer, Rs.75.00 has been credited to your account 2222 by VPA cred.cashback@axisb CRED on 05-12-26. UPI ref 433611110008."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "income",
+   "direction": "in",
+   "amount": 7500
+  }
+ },
+ {
+  "id": "a4_m09",
+  "tags": [
+   "audit4"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "Account credited",
+   "date": "2026-12-08T19:30+05:30",
+   "text": "Dear Customer, Rs.75.00 has been credited to your account 2222 by VPA cred.cashback@axisb CRED on 08-12-26. UPI ref 433611110009."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "income",
+   "direction": "in",
+   "amount": 7500
+  }
+ },
+ {
+  "id": "a4_m10",
+  "tags": [
+   "audit4"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "Account credited",
+   "date": "2026-12-01T08:00+05:30",
+   "text": "Dear Customer, Rs.85000.00 has been credited to your account 2222 by NEFT from ACME TECHNOLOGIES PVT LTD SALARY NOV 2026 on 01-12-26."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "income",
+   "direction": "in",
+   "amount": 8500000
+  }
+ },
+ {
+  "id": "a4_m11",
+  "tags": [
+   "audit4"
+  ],
+  "msg": {
+   "sender": "SBI <donotreply.sbiatm@alerts.sbi.co.in>",
+   "subject": "Interest credited",
+   "date": "2026-12-01T06:00+05:30",
+   "text": "Dear Customer, your A/c XX5521 has been credited with Rs.312.00 on 01Dec26 towards savings interest. -SBI"
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "income",
+   "direction": "in",
+   "amount": 31200
+  }
+ },
+ {
+  "id": "a4_m12",
+  "tags": [
+   "audit4"
+  ],
+  "msg": {
+   "sender": "ICICI Bank <alerts@icicibank.com>",
+   "subject": "Transaction alert",
+   "date": "2026-12-06T15:00+05:30",
+   "text": "Dear Customer, your ICICI Bank Debit Card XX9988 has been used for a transaction of INR 2,349.00 on Dec 06, 2026 at 15:00:11. Info: AMAZON PAY INDIA PRIVA."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 234900,
+   "merchant": "Amazon",
+   "method": "Debit card"
+  }
+ },
+ {
+  "id": "a4_m13",
+  "tags": [
+   "audit4"
+  ],
+  "msg": {
+   "sender": "Amazon.in <auto-confirm@amazon.in>",
+   "subject": "Your Amazon.in order of Prestige Kettle",
+   "date": "2026-12-06T15:00+05:30",
+   "text": "Hello Arjun, thank you for your order. Order #408-1234567-1234567. Prestige Electric Kettle. Order Total: Rs 2,349.00. Paid by ICICI Debit Card ending 9988. Arriving Tuesday."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 234900,
+   "merchant": "Amazon"
+  }
+ },
+ {
+  "id": "a4_m14",
+  "tags": [
+   "audit4"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "Debit card transaction",
+   "date": "2026-12-07T20:00+05:30",
+   "text": "Thank you for using HDFC Bank Debit Card ending 1111 for Rs 649.00 at ONE97 COMMUNICATIONS on 07-12-2026 20:00:05."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 64900,
+   "method": "Debit card"
+  }
+ },
+ {
+  "id": "a4_m15",
+  "tags": [
+   "audit4"
+  ],
+  "msg": {
+   "sender": "Paytm <tickets@paytm.com>",
+   "subject": "Booking confirmed: Movie tickets",
+   "date": "2026-12-07T20:00+05:30",
+   "text": "Your movie tickets are booked. PVR Forum, 2 tickets. Amount paid Rs 649.00 using HDFC Debit Card."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 64900,
+   "merchant": "Paytm"
+  }
+ },
+ {
+  "id": "a4_m16",
+  "tags": [
+   "audit4"
+  ],
+  "msg": {
+   "sender": "Myntra <updates@myntra.com>",
+   "subject": "Refund processed",
+   "date": "2026-12-06T11:00+05:30",
+   "text": "Your refund of Rs 899.00 has been processed. It will reflect in your bank account in 5-7 business days."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "direction": "in",
+   "amount": 89900,
+   "merchant": "Myntra"
+  }
+ },
+ {
+  "id": "a4_m17",
+  "tags": [
+   "audit4"
+  ],
+  "msg": {
+   "sender": "Flipkart <no-reply@flipkart.com>",
+   "subject": "Return pickup scheduled",
+   "date": "2026-12-06T11:00+05:30",
+   "text": "Pickup for your return is scheduled for tomorrow. Refund of Rs 1,099.00 will be initiated after pickup."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "a4_m18",
+  "tags": [
+   "audit4"
+  ],
+  "msg": {
+   "sender": "Swiggy <noreply@swiggy.in>",
+   "subject": "Order cancelled",
+   "date": "2026-12-06T21:00+05:30",
+   "text": "Your order from Behrouz Biryani has been cancelled. A refund of Rs 650.00 has been processed to your original payment method."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "direction": "in",
+   "amount": 65000,
+   "merchant": "Swiggy"
+  }
+ },
+ {
+  "id": "a4_m19",
+  "tags": [
+   "audit4"
+  ],
+  "msg": {
+   "sender": "HDFC Bank <cardstatements@hdfcbank.net>",
+   "subject": "Your credit card statement has been generated",
+   "date": "2026-12-06T11:00+05:30",
+   "text": "Your HDFC Bank credit card statement for Nov 2026 has been generated. Total amount due Rs 23,450.00. Minimum due Rs 1,180.00. Payment due date 26-Dec-26."
+  },
+  "expect": {
+   "outcome": "skip",
+   "effect": "ignore"
+  }
+ },
+ {
+  "id": "a4_m20",
+  "tags": [
+   "audit4"
+  ],
+  "msg": {
+   "sender": "Zepto <noreply@zeptonow.com>",
+   "subject": "Order placed",
+   "date": "2026-12-06T19:00+05:30",
+   "text": "Order placed! Total Rs 1,250.00 paid via UPI. Your order will be delivered in 10 minutes. If any item is unavailable, refund will be processed."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 125000,
+   "merchant": "Zepto"
+  }
+ },
+ {
+  "id": "a4_m21",
+  "tags": [
+   "audit4"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "Account credited",
+   "date": "2026-12-04T09:00+05:30",
+   "text": "Dear Customer, Rs.499.00 has been credited to your account 2222 by VPA karan.s@oksbi KARAN SHAH on 04-12-26. UPI ref 433611110021."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "income",
+   "direction": "in",
+   "amount": 49900,
+   "merchant": "Karan Shah"
+  }
+ },
+ {
+  "id": "a4_m22",
+  "tags": [
+   "audit4"
+  ],
+  "msg": {
+   "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+   "subject": "Account credited",
+   "date": "2026-12-06T09:00+05:30",
+   "text": "Dear Customer, Rs.499.00 has been credited to your account 2222 by VPA amazonrefunds@apl AMAZON on 06-12-26. UPI ref 433611110022."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "direction": "in",
+   "amount": 49900
+  }
+ },
+ {
+  "id": "a4_m23",
+  "tags": [
+   "audit4"
+  ],
+  "msg": {
+   "sender": "Jio <jiobill@jio.com>",
+   "subject": "Your JioFiber bill has been generated",
+   "date": "2026-12-06T11:00+05:30",
+   "text": "Your JioFiber bill of Rs 1,178.82 for Nov 2026 has been generated. Amount has been paid via autopay on 06-Dec-26. Thank you."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 117882,
+   "merchant": "Jio"
+  }
+ },
+ {
+  "id": "a4_m24",
+  "tags": [
+   "audit4"
+  ],
+  "msg": {
+   "sender": "Amazon.in <auto-confirm@amazon.in>",
+   "subject": "Your Amazon.in order of USB cable",
+   "date": "2026-11-28T10:00+05:30",
+   "text": "Hello Arjun, thank you for your order. Order #408-7654321-7654321. USB-C cable. Order Total: Rs 499.00. Paid by UPI."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 49900,
+   "merchant": "Amazon"
+  }
+ },
+ {
+  "id": "a4n_p_info_noperiod",
+  "tags": [
+   "audit4",
+   "neighbour"
+  ],
+  "msg": {
+   "sender": "ICICI Bank <alerts@icicibank.com>",
+   "subject": "Transaction alert",
+   "date": "2026-12-06T15:00+05:30",
+   "text": "Dear Customer, your ICICI Bank Debit Card XX9988 has been used for a transaction of INR 2349.00 on Dec 06, 2026 at 15:00:11. Info: AMAZON PAY INDIA PRIVA"
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 234900,
+   "merchant": "Amazon",
+   "method": "Debit card"
+  }
+ },
+ {
+  "id": "a4n_p_info_private_limited",
+  "tags": [
+   "audit4",
+   "neighbour"
+  ],
+  "msg": {
+   "sender": "ICICI Bank <alerts@icicibank.com>",
+   "subject": "Transaction alert",
+   "date": "2026-12-06T15:00+05:30",
+   "text": "Dear Customer, your ICICI Bank Debit Card XX9988 has been used for a transaction of INR 2349.00 on Dec 06, 2026 at 15:00:11. Info: AMAZON PAY INDIA PRIVATE LIMITED."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 234900,
+   "merchant": "Amazon"
+  }
+ },
+ {
+  "id": "a4n_p_info_one97",
+  "tags": [
+   "audit4",
+   "neighbour"
+  ],
+  "msg": {
+   "sender": "ICICI Bank <alerts@icicibank.com>",
+   "subject": "Transaction alert",
+   "date": "2026-12-06T20:00+05:30",
+   "text": "Dear Customer, your ICICI Bank Debit Card XX9988 has been used for a transaction of INR 649.00 on Dec 06, 2026 at 15:00:11. Info: ONE97 COMMUNICATIONS LTD"
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 64900,
+   "merchant": "Paytm"
+  }
+ }
+]

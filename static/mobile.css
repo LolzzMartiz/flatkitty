@@ -1,0 +1,179 @@
+/* Phone layout: home, floating nav, assistant. Elements from the Dribbble reference (27939712), FlatSplit's own colours,
+   fonts and themes (only the existing CSS variables are used). Everything that changes the look sits inside
+   max-width: 640px; above that these pieces are display:none, so desktop is untouched. 4px spacing grid. */
+.m-home, .m-nav, .chat-chips, .chat-greet, .chat-in .plus, .trend { display: none; }
+.msg .trend { display: block; }
+
+@media (max-width: 640px) {
+  body:has(.ticker) main, body:has(.ticker) .member-main { padding-top: 16px; }  /* ticker already clears the notch */
+  :root { --m-dark: var(--text); --m-on: var(--bg); }
+
+  /* ---- shell: old tab bar out, floating bar in ---- */
+  .bottom-nav { display: none !important; }
+  main { padding: calc(16px + env(safe-area-inset-top)) 16px calc(64px + 16px + 16px + 24px + env(safe-area-inset-bottom)); }
+  main:has(.m-home) > .topbar { display: none; }
+  main:has(.m-home) .g-hero .panel.hero { display: none; }
+  .m-nav { display: flex; align-items: center; justify-content: space-between; position: fixed; z-index: 20; left: 16px; right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom)); height: 64px; padding: 0 12px; background: var(--m-dark); color: var(--m-on);
+    border-radius: 32px; box-shadow: 0 8px 0 -4px var(--shadow-c); }
+  .m-nav a { position: relative; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; color: var(--m-on); text-decoration: none; opacity: .72; }
+  .m-nav a, .m-nav .m-more { position: relative; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; color: var(--m-on); text-decoration: none; opacity: .72; background: none; border: 0; padding: 0; cursor: pointer; }
+  .m-nav a.on, .m-nav .m-more.on { background: var(--m-on); color: var(--m-dark); opacity: 1; }
+  .m-ico svg { width: 24px; height: 24px; display: block; }
+  .m-nav .badge:empty { display: none; }
+  .m-nav .badge { position: absolute; top: 0; right: 0; margin: 0; font-size: 12px; padding: 0 4px; min-width: 16px; text-align: center; }
+  .m-centre { width: 64px; height: 64px; margin-top: -24px; border-radius: 50%; border: 4px solid var(--bg); background: var(--pink); color: #fff;
+    display: grid; place-items: center; cursor: pointer; padding: 0; flex: none; }
+  .m-centre svg { width: 28px; height: 28px; }
+  .chat-fab { display: none !important; }
+
+  /* ---- home ---- */
+  .m-home { display: flex; flex-direction: column; gap: 16px; margin-bottom: 16px; }
+  .m-head { display: flex; align-items: center; gap: 8px; }
+  .m-who { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; background: none; border: 0; padding: 0; color: var(--text); text-align: left; cursor: pointer; font: inherit; }
+  .m-who .avatar { width: 48px; height: 48px; font-size: 18px; flex: none; }
+  .m-who span { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+  .m-who small { font-size: 12px; color: var(--muted); }
+  .m-who b { font: 800 16px var(--body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .m-round { position: relative; width: 44px; height: 44px; flex: none; border-radius: 50%; border: 2px solid var(--line); background: var(--surface);
+    color: var(--text); display: grid; place-items: center; cursor: pointer; padding: 0; }
+  .m-round.dark { background: var(--m-dark); color: var(--m-on); }
+  .m-round svg { width: 20px; height: 20px; }
+  .m-notif { position: absolute; top: 8px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--pink); border: 2px solid var(--m-dark); }
+
+  .m-hero { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .m-label { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+  .m-label select { appearance: none; background: none; border: 0; border-bottom: 2px solid var(--line); color: var(--text); font: 700 13px var(--body); padding: 0 0 2px; border-radius: 0; }
+  .m-big { font: 400 56px/1 var(--display); letter-spacing: -.02em; color: var(--text); max-width: 100%; overflow-wrap: anywhere; }
+  .m-cur, .m-dec { font-size: 28px; color: var(--faint); letter-spacing: 0; }
+  .m-cur { margin-right: 4px; }
+  .m-pill { max-width: 100%; display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 12px 0 8px; border-radius: 14px; background: var(--surface);
+    border: 2px solid var(--line); font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .m-pill b { font-weight: 800; }
+  .m-pill.up b, .m-pill.up svg { color: var(--bad); }
+  .m-pill.down b, .m-pill.down svg { color: var(--good); }
+  .m-pill svg { width: 14px; height: 14px; }
+  .m-arr { display: inline-flex; }
+  .m-arr.flip { transform: rotate(90deg); }
+
+  .m-acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .m-act { display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 12px 0 4px; min-width: 0; background: var(--surface); border: 2px solid var(--line);
+    border-radius: 24px; color: var(--text); font: 700 14px var(--body); cursor: pointer; white-space: nowrap; }
+  .m-act i { width: 36px; height: 36px; flex: none; border-radius: 50%; background: var(--m-dark); color: var(--m-on); display: grid; place-items: center; }
+  .m-act svg { width: 18px; height: 18px; }
+
+  .m-k { font: 600 13px var(--body); color: var(--muted); letter-spacing: 0; text-transform: none; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+  .m-home .card { padding: 16px; }
+
+  .m-week-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .m-week-top .m-k { margin-bottom: 4px; }
+  .m-wtot { font: 400 28px/1.1 var(--display); letter-spacing: -.01em; }
+  .m-wtot small { font: 500 12px var(--body); color: var(--muted); margin-left: 8px; letter-spacing: 0; }
+  .m-seg { display: inline-flex; flex: none; padding: 4px; gap: 0; background: var(--surface-2); border: 2px solid var(--line); border-radius: 20px; }
+  .m-seg button { height: 28px; padding: 0 12px; border: 0; border-radius: 14px; background: none; color: var(--muted); font: 700 12px var(--body); cursor: pointer; }
+  .m-seg button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: 0 0 0 2px var(--line); }
+  .m-cols { display: flex; justify-content: space-between; gap: 4px; margin-top: 8px; padding-top: 44px; }
+  .m-col { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; background: none; border: 0; padding: 0; cursor: pointer; color: var(--muted); }
+  .m-track { position: relative; width: 28px; display: flex; align-items: flex-end; justify-content: center; border-radius: 14px; background: var(--surface-2); }
+  .m-fill { display: block; width: 100%; border-radius: 14px; background: color-mix(in srgb, var(--purple) 32%, var(--surface)); }
+  .m-col.on .m-fill { background: var(--purple); }
+  .m-col.fut .m-track { opacity: .5; }
+  .m-day { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; font: 700 12px var(--body); }
+  .m-col.on .m-day { background: var(--m-dark); color: var(--m-on); }
+  .m-dot { position: absolute; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--surface); border: 3px solid var(--purple); }
+  .m-tip { position: absolute; left: 50%; transform: translateX(-50%); padding: 0 12px; height: 28px; line-height: 28px; border-radius: 14px; background: var(--m-dark); color: var(--m-on);
+    font: 700 12px var(--body); white-space: nowrap; z-index: 2; }
+  .m-col.lo .m-tip { left: 0; transform: none; }
+  .m-col.hi .m-tip { left: auto; right: 0; transform: none; }
+
+  .m-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .m-cats ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .m-cats li { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .m-ci { width: 28px; height: 28px; flex: none; border-radius: 50%; background: var(--surface-2); border: 2px solid var(--line); display: grid; place-items: center; }
+  .m-ci svg { width: 14px; height: 14px; }
+  .m-cn { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.2; }
+  .m-cn b { font: 700 13px var(--body); overflow-wrap: anywhere; }
+  .m-ch { font-size: 12px; color: var(--muted); }
+  .m-ch.up { color: var(--bad); } .m-ch.down { color: var(--good); }
+  .m-sub { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 8px; }
+  .m-ca { font: 600 12px var(--body); flex: none; }
+  .m-empty { font-size: 13px; color: var(--muted); }
+  .m-insight { display: flex; flex-direction: column; }
+  .m-ib { width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; background: var(--pink); color: #fff; }
+  .m-ib svg { width: 12px; height: 12px; }
+  .m-insight p { margin: 0 0 12px; font: 700 15px/1.3 var(--body); color: var(--text); }
+  .m-go { margin-top: auto; display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: 12px; text-decoration: none; }
+  .m-go b { width: 32px; height: 32px; border-radius: 50%; background: var(--m-dark); color: var(--m-on); display: grid; place-items: center; }
+  .m-go svg { width: 16px; height: 16px; }
+  .m-menu { display: flex; flex-direction: column; gap: 8px; }
+  .m-menu a, .m-menu button { display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 16px; border: 2px solid var(--line); border-radius: 24px;
+    background: var(--surface); color: var(--text); font: 700 15px var(--body); text-decoration: none; cursor: pointer; }
+  .m-menu svg { width: 20px; height: 20px; }
+  .m-menu small { margin-left: auto; color: var(--muted); font-weight: 500; }
+
+  /* ---- assistant: full screen ---- */
+  .chat { inset: 0; width: 100%; height: 100vh; height: 100dvh; border: 0; border-radius: 0; box-shadow: none; animation: none; background: var(--bg); padding-top: env(safe-area-inset-top); }
+  .chat-head { align-items: center; background: none; border: 0; padding: 12px 16px; position: relative; justify-content: center; min-height: 68px; }
+  .chat-head > div { text-align: center; }
+  .chat-head .tag { display: none; }
+  .chat-title { font: 800 16px var(--body); text-transform: none; margin: 0; letter-spacing: 0; }
+  .chat-head .btn { position: absolute; left: 16px; top: 12px; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); color: var(--text); display: grid; place-items: center; box-shadow: none; }
+  .chat-log { background: var(--bg); padding: 8px 16px 16px; gap: 16px; }
+  .chat-greet { display: block; margin-bottom: 24px; }
+  .chat-greet small { display: block; font-size: 13px; color: var(--muted); }
+  .chat-greet b { display: block; font: 800 16px var(--body); margin-bottom: 8px; }
+  .chat-greet h4 { margin: 0; font: 400 32px/1.1 var(--display); letter-spacing: -.01em; }
+  .chat-greet h4 span { color: var(--faint); }
+  .msg { max-width: 100%; }
+  .msg.me { max-width: 88%; }
+  .msg.me .bubble { background: var(--m-dark); color: var(--m-on); border: 0; border-radius: 20px 20px 4px 20px; padding: 12px 16px; }
+  .msg.bot > .bubble { background: none; border: 0; padding: 0; font-weight: 500; }
+  .msg.bot > .bubble.err { color: var(--bad); }
+  .msg.bot > .bubble.typing { padding: 8px 0; }
+  .hint { border-radius: 20px; box-shadow: none; padding: 8px 16px; white-space: nowrap; }
+  .chat-hints, .chat-intro p { display: none; }
+  .chat-chips { display: flex; gap: 8px; overflow-x: auto; padding: 8px 16px; scrollbar-width: none; flex: none; }
+  .chat-chips::-webkit-scrollbar { display: none; }
+  .chat-chips .hint { flex: none; background: var(--surface); }
+  .chat-in { margin: 0 16px 16px; padding: 4px; gap: 4px; border: 2px solid var(--line); border-radius: 32px; background: var(--surface); }
+  .chat-in .input { border: 0; background: none; min-height: 44px; padding: 0 8px; box-shadow: none; order: 2; }
+  .chat-in .plus { display: grid; place-items: center; order: 1; width: 44px; height: 44px; flex: none; border-radius: 50%; border: 0; background: var(--surface-2); color: var(--text); cursor: pointer; padding: 0; }
+  .chat-in .mic { order: 3; width: 44px; height: 44px; border: 0; box-shadow: none; background: none; color: var(--text); }
+  .chat-in .mic.live { background: var(--bad); color: #fff; }
+  .chat-in .send { order: 4; width: 44px; height: 44px; border: 0; box-shadow: none; background: var(--purple); }
+  .chat-in svg { width: 20px; height: 20px; }
+
+  .trend { display: block; width: 100%; background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius); padding: 16px; box-shadow: var(--sh-sm); }
+  .trend-top { display: flex; flex-wrap: wrap-reverse; align-items: flex-start; justify-content: space-between; gap: 12px 8px; }
+  .trend-top > div { min-width: 0; }
+  .trend-top .m-k { margin-bottom: 4px; }
+  .trend-v { font: 400 24px/1.2 var(--display); display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .trend-v .m-pill { font-family: var(--body); }
+  .m-seg.sm button { padding: 0 8px; }
+  .trend-plot { position: relative; margin-top: 12px; }
+  .trend-plot svg { display: block; width: 100%; height: 112px; overflow: visible; }
+  .trend-plot .g { stroke: var(--hair); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .trend-plot .l { fill: none; stroke: var(--purple); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .trend-plot .a { fill: color-mix(in srgb, var(--purple) 12%, transparent); }
+  .trend-dot { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--surface); border: 3px solid var(--purple); }
+  .trend-tip { position: absolute; right: 12px; transform: translateY(-36px); padding: 0 12px; height: 28px; line-height: 28px; border-radius: 14px; background: var(--m-dark); color: var(--m-on); font: 700 12px var(--body); white-space: nowrap; }
+  .trend-x { display: flex; justify-content: space-between; margin-top: 8px; font-size: 12px; color: var(--muted); }
+  .trend-x .skip { visibility: hidden; }
+
+  /* ---- member view (a flatmate's own balance): single column, no bottom bar, safe-area padding ---- */
+  .member-main { padding: calc(16px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom)); }
+  .member-main .topbar { gap: 12px; align-items: center; }
+  .member-main .topbar h1 { font-size: 24px; overflow-wrap: anywhere; }
+  .member-main .topbar .btn { min-height: 44px; }
+  .member-main .panel { padding: 20px; }
+  .member-main .panel .big { font-size: min(52px, 14vw); }
+  .member-main .statement { padding: 16px; }
+  .member-main .statement h2 { font: 800 16px var(--body); margin: 0 0 12px; }
+  .member-main .statement .li { gap: 12px; padding: 12px 0; min-width: 0; }
+  .member-main .statement .li .t { overflow-wrap: anywhere; }
+}
+
+/* iOS zooms on focus for inputs under 16px; keep them at 16px on phones (no maximum-scale, so pinch zoom stays) */
+@media (max-width: 640px) {
+  .input, select.input, textarea.input, .prop .input, .chat-in .input, input, select, textarea { font-size: 16px; }
+}

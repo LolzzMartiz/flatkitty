@@ -1,0 +1,154 @@
+# FlatSplit SaaS on one Oracle A1 VM (2 OCPU / 12 GB). Memory limits leave about 5 GB for the OS, Docker and spikes:
+#   web 768 MB + worker 1 GB + llm 4 GB (3B Q4 + 4k context) + caddy 256 MB + backup 384 MB  =  about 6.4 GB.
+# CPU pinning (layout A+): web, worker, caddy, backup on core 0, llm on core 1. Override per layout with env:
+#   WEB_CPUSET=0 LLM_CPUSET=1   (A+, default)   WEB_CPUSET=0-1  (layout B web VM: all cores, no local llm)
+# Start:  docker compose up -d                       (no LLM: forwarded mail is read by rules, the rest goes to review)
+#         docker compose --profile backup up -d      (adds the encrypted backup service; set BACKUP_PASSPHRASE)
+#         docker compose --profile llm up -d         (with the local llama.cpp model; run `make model` once first)
+name: flatsplit
+
+x-app: &app
+  image: flatsplit:latest
+  build:
+    context: .
+    target: web
+  env_file: .env
+  environment:
+    FLATSPLIT_MODE: saas
+    FLATSPLIT_DATA: /data
+    FLATSPLIT_TRUST_PROXY: "1"
+  volumes:
+    - data:/data
+  restart: unless-stopped
+  cpuset: ${WEB_CPUSET:-0}
+  oom_score_adj: -500
+  read_only: true
+  tmpfs:
+    - /tmp:size=64m
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+  logging:
+    driver: json-file
+    options: { max-size: "10m", max-file: "5" }
+
+services:
+  web:
+    <<: *app
+    command: ["python", "-m", "app.server"]
+    expose: ["8000"]
+    mem_limit: 768m
+    cpus: 1.0
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  worker:
+    <<: *app
+    command: ["python", "-m", "app.worker"]
+    mem_limit: 1g
+    cpus: 1.0
+    depends_on:
+      web:
+        condition: service_healthy   # web creates/migrates the control and tenant DBs first
+    healthcheck:   # the worker writes a heartbeat after every pass (app/health.py --worker)
+      test: ["CMD", "python", "-m", "app.health", "--worker"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 90s
+
+  llm:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    profiles: ["llm"]
+    command:
+      - "-m"
+      - "/models/${LLM_GGUF:-qwen2.5-3b-instruct-q4_k_m.gguf}"
+      - "--alias"
+      - "${LLM_MODEL:-qwen2.5-3b-instruct-q4_k_m}"
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "8080"
+      - "-c"
+      - "4096"
+      - "-t"
+      - "${LLM_THREADS:-1}"
+      - "-np"
+      - "1"
+    volumes:
+      - ./models:/models:ro
+    expose: ["8080"]
+    mem_limit: 4g
+    memswap_limit: 4g
+    cpus: ${LLM_CPUS:-1.0}
+    cpuset: ${LLM_CPUSET:-1}
+    oom_score_adj: 900
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN in .env}
+      ACME_EMAIL: ${ACME_EMAIL:?set ACME_EMAIL in .env}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    mem_limit: 256m
+    cpuset: ${WEB_CPUSET:-0}
+    restart: unless-stopped
+    depends_on: [web]
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+  backup:
+    profiles: ["backup"]   # opt in: docker compose --profile backup up -d (needs BACKUP_PASSPHRASE)
+    image: flatsplit-backup:latest
+    build:
+      context: .
+      target: backup
+    env_file: .env
+    environment:
+      FLATSPLIT_DATA: /data
+      BACKUP_DIR: /data/backups
+      RCLONE_CONFIG: /tmp/rclone.conf   # remotes come from RCLONE_CONFIG_* env vars; nothing is written here
+    volumes:
+      - data:/data          # read-write: sqlite needs the -shm file to read a WAL database consistently
+    mem_limit: 384m
+    cpuset: ${WEB_CPUSET:-0}
+    cpus: 0.5
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "3" }
+
+volumes:
+  data:
+  caddy_data:
+  caddy_config:

@@ -1,0 +1,25 @@
+[
+ {"id": "scn_match_gateway_alias_links", "type": "scenario", "tags": ["matching"],
+  "steps": [
+   {"email": {"sender": "Swiggy <noreply@swiggy.in>", "subject": "Your Swiggy order receipt", "date": "2026-11-20T20:10+05:30",
+              "text": "Order #5550001112 delivered. Grand Total ₹ 455.00"}},
+   {"email": {"sender": "alerts@hdfcbank.net", "subject": "You have done a UPI txn. Check details!", "date": "2026-11-20T19:40+05:30",
+              "text": "Rs.455.00 has been debited from account 2222 to VPA swiggy.bundl@icici BUNDL TECHNOLOGIES PRIVATE LIMITED on 20-11-26."}}],
+  "expect": {"counted": [["Swiggy", 45500]], "linked": 1}},
+ {"id": "scn_match_different_merchant_goes_to_review", "type": "scenario", "tags": ["matching"],
+  "steps": [
+   {"email": {"sender": "Netflix <info@account.netflix.com>", "subject": "Your Netflix receipt", "date": "2026-11-21T20:00+05:30",
+              "text": "Thanks for your payment. Total ₹ 199.00 charged to your card."}},
+   {"email": {"sender": "alerts@hdfcbank.net", "subject": "You have done a UPI txn. Check details!", "date": "2026-11-21T21:30+05:30",
+              "text": "Rs.199.00 has been debited from account 2222 to VPA swiggy.bundl@icici SWIGGY on 21-11-26."}}],
+  "expect": {"counted_total": 39800, "linked": 0, "review": 2}},
+ {"id": "scn_match_picks_right_merchant_of_two", "type": "scenario", "tags": ["matching"],
+  "steps": [
+   {"email": {"sender": "Netflix <info@account.netflix.com>", "subject": "Your Netflix receipt", "date": "2026-11-22T19:00+05:30",
+              "text": "Thanks for your payment. Total ₹ 199.00 charged to your card."}},
+   {"email": {"sender": "Swiggy <noreply@swiggy.in>", "subject": "Your Swiggy order receipt", "date": "2026-11-22T20:30+05:30",
+              "text": "Order #5550001113 delivered. Grand Total ₹ 199.00"}},
+   {"email": {"sender": "alerts@hdfcbank.net", "subject": "Alert : Update on your HDFC Bank Credit Card", "date": "2026-11-22T19:05+05:30",
+              "text": "Rs. 199.00 has been debited from your HDFC Bank Credit Card ending 1111 towards NETFLIX on 22 Nov, 2026 at 19:04:00."}}],
+  "expect": {"counted": [["Netflix", 19900], ["Swiggy", 19900]], "linked": 1}}
+]

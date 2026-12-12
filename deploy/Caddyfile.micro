@@ -1,0 +1,47 @@
+# Micro-VM edge behind a Cloudflare Tunnel: cloudflared (same compose network) is the only client, so Caddy
+# listens on plain :80 inside the network and no host port is published. Cloudflare terminates TLS.
+{
+	auto_https off
+	servers {
+		# only cloudflared on the private compose network reaches Caddy; it forwards Cloudflare's CF-Connecting-IP
+		trusted_proxies static private_ranges
+		client_ip_headers CF-Connecting-IP
+	}
+}
+
+:80 {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options nosniff
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+		X-Frame-Options DENY
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+	request_body {
+		max_size 12MB
+	}
+	handle /readyz {
+		respond 404
+	}
+	# Behind the edge Worker (deploy/edge-worker) the tunnel only ever sees Cloudflare, so the real client arrives in
+	# X-FS-Client-IP, trusted only when X-FS-Proxy-Auth carries the secret-derived token (FS_PROXY_TOKEN in .env).
+	# Any other request (e.g. straight to the trycloudflare URL) gets X-Real-IP from Caddy's own view, never a client claim.
+	@fromworker expression `{header.X-FS-Proxy-Auth} != "" && {header.X-FS-Proxy-Auth} == "{$FS_PROXY_TOKEN}"`
+	handle @fromworker {
+		reverse_proxy web:8000 {
+			header_up X-Real-IP {header.X-FS-Client-IP}
+			header_up -X-FS-Client-IP
+			header_up -X-FS-Proxy-Auth
+		}
+	}
+	handle {
+		reverse_proxy web:8000 {
+			header_up X-Real-IP {client_ip}
+			header_up -X-FS-Client-IP
+			header_up -X-FS-Proxy-Auth
+		}
+	}
+	# no access log: token-bearing paths (/inbound/<token>, /api/sms/ingest/<token>)
+}

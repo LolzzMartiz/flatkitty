@@ -1,0 +1,381 @@
+{
+ "_note": "SYNTHETIC email snippets in the formats seen in the wild. Names, card digits, order numbers, UMRNs and amounts are made up. 'expect' lists the signals recurring_rules.parse() must return (only the listed keys are asserted; amounts in paise, dates YYYY-MM-DD).",
+ "cases": [
+  {
+   "name": "cred_sbi_statement",
+   "date": "2026-11-22T09:10+05:30",
+   "sender": "CRED",
+   "subject": "New bill for your SBI card XXXX-5511",
+   "text": "Hi Asha,\nA new bill for your SBI card XXXX-5511 has been generated.\nTotal amount due ₹23,456.00\nMinimum due ₹1,180.00\nDue date December 12, 2026\nBill generated on Nov 22\nPay now on CRED to earn rewards.",
+   "expect": [
+    {
+     "kind": "statement",
+     "item_kind": "card_bill",
+     "card_bank": "SBI",
+     "card_last4": "5511",
+     "amount": 2345600,
+     "min_due": 118000,
+     "due_on": "2026-12-12",
+     "statement_on": "2026-11-22"
+    }
+   ]
+  },
+  {
+   "name": "cred_hdfc_statement",
+   "date": "2026-11-13T08:00+05:30",
+   "sender": "CRED",
+   "subject": "New bill for your HDFC Bank card XXXX-9021",
+   "text": "Hi Asha, a new bill for your HDFC Bank card XXXX-9021 is here. total amount due ₹8,765.00 minimum due ₹440.00 due date Dec 03, 2026 bill generated on Nov 13",
+   "expect": [
+    {
+     "kind": "statement",
+     "item_kind": "card_bill",
+     "card_bank": "HDFC",
+     "card_last4": "9021",
+     "amount": 876500,
+     "min_due": 44000,
+     "due_on": "2026-12-03",
+     "statement_on": "2026-11-13"
+    }
+   ]
+  },
+  {
+   "name": "sbi_card_statement",
+   "date": "2026-11-23T07:30+05:30",
+   "sender": "SBI Card",
+   "subject": "Your SBI Card Monthly Statement - Nov 2026",
+   "text": "Dear Cardholder,\nYour SBI Card ending 5511 Monthly Statement for the period 23 Oct 2026 to 22 Nov 2026 is attached.\nTotal Amount Due Rs. 23,456.00\nMinimum Amount Due Rs. 1,180.00\nPayment due date 12-Dec-2026",
+   "expect": [
+    {
+     "kind": "statement",
+     "item_kind": "card_bill",
+     "card_bank": "SBI",
+     "card_last4": "5511",
+     "amount": 2345600,
+     "min_due": 118000,
+     "due_on": "2026-12-12"
+    }
+   ]
+  },
+  {
+   "name": "hdfc_billpay_presented",
+   "date": "2026-11-23T11:00+05:30",
+   "sender": "HDFC Bank",
+   "subject": "New Bill presented for SBI Card",
+   "text": "Dear Customer, a new bill of Rs 23,456.00 for biller SBI Card, consumer number XXXXXXXXXXXX5511, has been presented under BillPay and is due by 12-Dec-2026.",
+   "expect": [
+    {
+     "kind": "statement",
+     "item_kind": "card_bill",
+     "card_bank": "SBI",
+     "card_last4": "5511",
+     "amount": 2345600,
+     "due_on": "2026-12-12"
+    }
+   ]
+  },
+  {
+   "name": "cred_due_reminder",
+   "date": "2026-11-30T10:00+05:30",
+   "sender": "CRED",
+   "subject": "Your credit card bill is due on Dec 03, 2026",
+   "text": "Reminder: your HDFC Bank card XXXX-9021 bill of ₹8,765 is due on Dec 03, 2026. Pay on CRED.",
+   "expect": [
+    {
+     "kind": "reminder",
+     "item_kind": "card_bill",
+     "card_bank": "HDFC",
+     "card_last4": "9021",
+     "due_on": "2026-12-03"
+    }
+   ]
+  },
+  {
+   "name": "nach_accepted",
+   "date": "2026-10-26T12:00+05:30",
+   "sender": "HDFC Bank InstaAlerts",
+   "subject": "NACH Debit Mandate Update",
+   "text": "Dear Customer, NACH Debit Mandate Update: the mandate with UMRN HDFC7000000012345678 Issued to AVA LIFESTYLE PRODUCTS & SERVICES P L for maximum value of Rs. 1822.03 on your A/c XX6622 has been Accepted.",
+   "expect": [
+    {
+     "kind": "mandate",
+     "brand": "rentickle",
+     "ref": "HDFC7000000012345678",
+     "amount": 182203,
+     "pay_method": "auto-debit"
+    }
+   ]
+  },
+  {
+   "name": "nach_rejected",
+   "date": "2026-10-27T12:00+05:30",
+   "sender": "HDFC Bank InstaAlerts",
+   "subject": "NACH Debit Mandate Update",
+   "text": "Dear Customer, NACH Debit Mandate Update: the mandate with UMRN HDFC7000000087654321 Issued to AVA LIFESTYLE PRODUCTS & SERVICES P L for maximum value of Rs. 777.00 on your A/c XX6622 has been Rejected. Reason: Signature mismatch.",
+   "expect": [
+    {
+     "kind": "mandate_rejected",
+     "brand": "rentickle",
+     "ref": "HDFC7000000087654321",
+     "amount": 77700,
+     "pay_method": "link",
+     "warning_contains": "signature mismatch"
+    }
+   ]
+  },
+  {
+   "name": "rentickle_order",
+   "date": "2026-10-23T09:30+05:30",
+   "sender": "Rentickle",
+   "subject": "New Order # 700200300",
+   "text": "Thank you for renting with us! New Order # 700200300\nProduct: Queen Bed with storage\nTenure 12 Months\nPayment Plan Monthly\n₹1,544.09 per month + GST\nRefundable Deposit ₹2,150\n100% off on first month",
+   "expect": [
+    {
+     "kind": "order",
+     "brand": "rentickle",
+     "ref": "700200300",
+     "amount": 182203,
+     "deposit": 215000,
+     "tenure_months": 12,
+     "item_kind": "subscription"
+    }
+   ]
+  },
+  {
+   "name": "rentickle_ecs_reminder",
+   "date": "2026-12-22T10:00+05:30",
+   "sender": "Rentickle",
+   "subject": "Upcoming ECS auto-debit reminder",
+   "text": "Dear Asha, this is a reminder of the upcoming ECS auto-debit for order 700200300 dated 27/12/2026 of Rs 1,822.03 from your bank account.",
+   "expect": [
+    {
+     "kind": "reminder",
+     "brand": "rentickle",
+     "ref": "700200300",
+     "amount": 182203,
+     "due_on": "2026-12-27",
+     "pay_method": "auto-debit"
+    }
+   ]
+  },
+  {
+   "name": "rentickle_due_reminder",
+   "date": "2026-12-20T10:00+05:30",
+   "sender": "Rentickle",
+   "subject": "Payment due for order 700200311",
+   "text": "Dear Asha, Rs 777.00/- is due for your order 700200311 on 27 December 2026. Please pay using the payment link sent to you.",
+   "expect": [
+    {
+     "kind": "reminder",
+     "brand": "rentickle",
+     "ref": "700200311",
+     "amount": 77700,
+     "due_on": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "name": "furlenco_active",
+   "date": "2026-11-14T15:00+05:30",
+   "sender": "Furlenco",
+   "subject": "Your new subscription is active!",
+   "text": "Hi Asha, your new subscription is active! Subscription ID FUR-55102, started on 14 Nov 2026. Monthly rent: ₹925.50 (first month includes a handling fee of ₹199).",
+   "expect": [
+    {
+     "kind": "started",
+     "brand": "furlenco",
+     "ref": "FUR-55102",
+     "amount": 92550,
+     "started_on": "2026-11-14",
+     "item_kind": "subscription"
+    }
+   ]
+  },
+  {
+   "name": "furlenco_renewal_reminder",
+   "date": "2026-12-06T09:00+05:30",
+   "sender": "Furlenco",
+   "subject": "Your Furlenco subscription renews soon",
+   "text": "Hi Asha, your next billing date is 2026-12-14. We will charge ₹925.50 for your subscription.",
+   "expect": [
+    {
+     "kind": "reminder",
+     "brand": "furlenco",
+     "due_on": "2026-12-14",
+     "amount": 92550
+    }
+   ]
+  },
+  {
+   "name": "furlenco_renewed",
+   "date": "2026-12-14T08:00+05:30",
+   "sender": "Furlenco",
+   "subject": "Your subscription is renewed",
+   "text": "Hi Asha, your subscription is renewed for 14 Dec 2026 - 13 Jan 2027. Amount paid ₹925.50.",
+   "expect": [
+    {
+     "kind": "renewed",
+     "brand": "furlenco",
+     "amount": 92550,
+     "due_on": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "name": "rentomojo_order_pdf",
+   "date": "2026-10-22T00:45+05:30",
+   "sender": "Rentomojo",
+   "subject": "Order Confirmed - RMJ-88231",
+   "text": "Order Confirmed! Your order RMJ-88231 is confirmed. Rent ₹3,210/mo Deposit ₹2,800. Order details are attached.",
+   "attachment_text": "ORDER DETAILS\nOrder ID RMJ-88231\nTotal Rent : Rs 3210/mo\nRefundable Deposit : Rs 2800\nAUTO-DEBIT: your rent will be auto-debited on the 7th of every month.",
+   "expect": [
+    {
+     "kind": "order",
+     "brand": "rentomojo",
+     "ref": "RMJ-88231",
+     "amount": 321000,
+     "deposit": 280000,
+     "due_day": 7,
+     "item_kind": "subscription"
+    }
+   ]
+  },
+  {
+   "name": "rentomojo_autopay_removed",
+   "date": "2026-11-02T10:00+05:30",
+   "sender": "Rentomojo",
+   "subject": "Your card has been unlisted",
+   "text": "Hi Asha, your card has been unlisted from autopay for your Rentomojo subscription. Please pay your monthly bill using the payment link.",
+   "expect": [
+    {
+     "kind": "autopay_off",
+     "brand": "rentomojo",
+     "pay_method": "link"
+    }
+   ]
+  },
+  {
+   "name": "rentomojo_closure",
+   "date": "2027-03-02T10:00+05:30",
+   "sender": "Rentomojo",
+   "subject": "Closure request received for RMJ-88231",
+   "text": "Hi Asha, we have received your closure request for order RMJ-88231. Our team will schedule the pickup.",
+   "expect": [
+    {
+     "kind": "cancelled",
+     "brand": "rentomojo",
+     "ref": "RMJ-88231"
+    }
+   ]
+  },
+  {
+   "name": "tata_annexure",
+   "date": "2026-03-14T18:00+05:30",
+   "sender": "Tata Play Fiber",
+   "subject": "Plan annexure for your account 1009988776",
+   "text": "Dear Customer, please find the plan annexure attached.",
+   "attachment_text": "PLAN ANNEXURE\nAccount 1009988776\nPeriod From Period To Plan Name Amount\n14/03/2026 12/04/2026 12M Lite Plan 786.67\n13/04/2026 12/05/2026 12M Lite Plan 786.67\n13/05/2026 11/06/2026 12M Lite Plan 786.67\n12/02/2027 10/03/2027 12M Lite Plan 786.63",
+   "expect": [
+    {
+     "kind": "order",
+     "brand": "tata play fiber",
+     "ref": "1009988776",
+     "cadence": "yearly",
+     "item_kind": "utility",
+     "started_on": "2026-03-14",
+     "due_on": "2027-03-11"
+    }
+   ]
+  },
+  {
+   "name": "tata_invoice",
+   "date": "2026-03-14T17:55+05:30",
+   "sender": "Tata Play Fiber",
+   "subject": "Your Tata Play Fiber invoice for account 1009988776",
+   "text": "Invoice for account 1009988776. Plan: 12M Lite Plan (12 Months). Total Amount Payable ₹9,440.00",
+   "expect": [
+    {
+     "kind": "order",
+     "brand": "tata play fiber",
+     "ref": "1009988776",
+     "cadence": "yearly",
+     "item_kind": "utility",
+     "amount": 944000
+    }
+   ]
+  },
+  {
+   "name": "swiggy_order_negative",
+   "date": "2026-11-20T21:00+05:30",
+   "sender": "Swiggy",
+   "subject": "Your Swiggy order was delivered",
+   "text": "Your order from Biryani House was delivered. Total paid ₹412.00. Next order: get 20% off.",
+   "expect": []
+  },
+  {
+   "name": "marketing_negative",
+   "date": "2026-11-20T21:00+05:30",
+   "sender": "StreamFlix",
+   "subject": "Get 50% off your subscription",
+   "text": "Subscribe now and save. Plans start at ₹149 per month. Due date for this offer: 30 Nov.",
+   "expect": []
+  },
+  {
+   "name": "bank_debit_alert_negative",
+   "date": "2026-11-20T21:00+05:30",
+   "sender": "HDFC Bank InstaAlerts",
+   "subject": "You have done a UPI txn",
+   "text": "Dear Customer, Rs.412.00 has been debited from account **6622 to VPA shop@okbank on 20-11-26.",
+   "expect": []
+  },
+  {
+   "name": "tata_topup_negative",
+   "date": "2026-11-18T10:20+05:30",
+   "sender": "Tata Play Fiber",
+   "subject": "Your Tata Play Fiber invoice for account 1009988776",
+   "text": "Invoice for account 1009988776. Data top-up 50 GB. Total Amount Payable ₹120.00",
+   "expect": []
+  },
+  {
+   "name": "tata_monthly_share_negative",
+   "date": "2026-03-14T18:05+05:30",
+   "sender": "Tata Play Fiber",
+   "subject": "Your monthly bill for account 1009988776",
+   "text": "Your monthly share of the plan is ₹786.67. No payment is needed.",
+   "expect": []
+  },
+  {
+   "name": "rentickle_due_with_order_details_link",
+   "date": "2026-12-20T10:00+05:30",
+   "sender": "Rentickle",
+   "subject": "Payment due for order 700200311",
+   "text": "Dear Asha, Rs 777.00/- is due for your order 700200311 on 27 December 2026. View your order details in the app.",
+   "expect": [
+    {
+     "kind": "reminder",
+     "brand": "rentickle",
+     "ref": "700200311",
+     "amount": 77700,
+     "due_on": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "name": "rentomojo_order_no_pdf",
+   "date": "2026-10-22T00:45+05:30",
+   "sender": "Rentomojo",
+   "subject": "Order Confirmed",
+   "text": "Order Confirmed! Your order RMJ-88231 is confirmed. Rent ₹3,210/mo Deposit ₹2,800.",
+   "expect": [
+    {
+     "kind": "order",
+     "brand": "rentomojo",
+     "ref": "RMJ-88231",
+     "amount": 321000,
+     "deposit": 280000,
+     "due_day": null
+    }
+   ]
+  }
+ ]
+}

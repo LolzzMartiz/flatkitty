@@ -1,0 +1,38 @@
+[
+ {"id": "scn_cancelled_booking_nets_to_zero", "type": "scenario", "tags": ["lifecycle", "refund"],
+  "setup": {"people": ["Rahul"]},
+  "steps": [
+   {"email": {"sender": "MakeMyTrip <noreply@makemytrip.com>", "subject": "Your booking is confirmed - Booking ID NF2611223344", "date": "2026-11-05T10:00+05:30",
+              "text": "Hotel booking confirmed. Booking ID NF2611223344. Total amount paid: Rs. 5,000.00"}},
+   {"split": {"merchant": "MakeMyTrip", "people": ["Owner", "Rahul"]}},
+   {"email": {"sender": "MakeMyTrip <noreply@makemytrip.com>", "subject": "Booking ID NF2611223344 cancelled", "date": "2026-11-08T10:00+05:30",
+              "text": "Your booking NF2611223344 has been cancelled. A refund of Rs. 5,000.00 has been initiated to your original payment method."}},
+   {"email": {"sender": "MakeMyTrip <noreply@makemytrip.com>", "subject": "Refund processed for Booking ID NF2611223344", "date": "2026-11-12T10:00+05:30",
+              "text": "We have processed a refund of Rs. 5,000.00 for booking NF2611223344 to your original payment method."}},
+   {"email": {"sender": "alerts@hdfcbank.net", "subject": "Alert : Update on your HDFC Bank Credit Card", "date": "2026-11-12T18:00+05:30",
+              "text": "Rs.5000.00 has been refunded to your HDFC Bank Credit Card ending 1111 by MAKEMYTRIP on 12-11-26."}}],
+  "expect": {"counted": [["MakeMyTrip", 0]], "shares": {"Owner": 0, "Rahul": 0}, "income_total": 0,
+             "lifecycle": {"state": "refunded", "charged": 500000, "refunded": 500000, "pending": 0, "net": 0}}},
+ {"id": "scn_cancelled_booking_partial_fee", "type": "scenario", "tags": ["lifecycle", "refund"],
+  "setup": {"people": ["Rahul"]},
+  "steps": [
+   {"email": {"sender": "MakeMyTrip <noreply@makemytrip.com>", "subject": "Your booking is confirmed - Booking ID NF2611229999", "date": "2026-11-05T10:00+05:30",
+              "text": "Hotel booking confirmed. Booking ID NF2611229999. Total amount paid: Rs. 5,000.00"}},
+   {"split": {"merchant": "MakeMyTrip", "people": ["Owner", "Rahul"]}},
+   {"email": {"sender": "MakeMyTrip <noreply@makemytrip.com>", "subject": "Booking ID NF2611229999 cancelled", "date": "2026-11-08T10:00+05:30",
+              "text": "Your booking NF2611229999 has been cancelled. Cancellation charges: Rs. 500.00. A refund of Rs. 4,500.00 has been initiated to your original payment method."}},
+   {"email": {"sender": "MakeMyTrip <noreply@makemytrip.com>", "subject": "Refund processed for Booking ID NF2611229999", "date": "2026-11-12T10:00+05:30",
+              "text": "We have processed a refund of Rs. 4,500.00 for booking NF2611229999 to your original payment method."}}],
+  "expect": {"counted": [["MakeMyTrip", 50000]], "shares": {"Owner": 25000, "Rahul": 25000}, "income_total": 0,
+             "lifecycle": {"state": "refunded", "charged": 500000, "refunded": 450000, "pending": 0, "net": 50000}}},
+ {"id": "scn_cancelled_booking_refund_pending", "type": "scenario", "tags": ["lifecycle", "refund"],
+  "setup": {"people": ["Rahul"]},
+  "steps": [
+   {"email": {"sender": "MakeMyTrip <noreply@makemytrip.com>", "subject": "Your booking is confirmed - Booking ID NF2611225555", "date": "2026-11-05T10:00+05:30",
+              "text": "Hotel booking confirmed. Booking ID NF2611225555. Total amount paid: Rs. 5,000.00"}},
+   {"split": {"merchant": "MakeMyTrip", "people": ["Owner", "Rahul"]}},
+   {"email": {"sender": "MakeMyTrip <noreply@makemytrip.com>", "subject": "Booking ID NF2611225555 cancelled", "date": "2026-11-08T10:00+05:30",
+              "text": "Your booking NF2611225555 has been cancelled. Cancellation charges: Rs. 500.00. A refund of Rs. 4,500.00 has been initiated to your original payment method."}}],
+  "expect": {"counted": [["MakeMyTrip", 50000]], "shares": {"Owner": 25000, "Rahul": 25000}, "income_total": 0,
+             "lifecycle": {"charged": 500000, "refunded": 0, "pending": 450000, "net": 500000, "projected_net": 50000}}}
+]

@@ -1,0 +1,98 @@
+[
+ {
+  "id": "x_hdfc_sgd_grab",
+  "tags": [
+   "multi_currency"
+  ],
+  "msg": {
+   "sender": "alerts@hdfcbank.net",
+   "subject": "Alert : Update on your HDFC Bank Credit Card",
+   "date": "2026-12-11T09:00+05:30",
+   "text": "SGD 18.40 has been debited from your HDFC Bank Credit Card ending 1111 towards GRAB SINGAPORE on 11 Dec, 2026 at 08:58:00."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 1840,
+   "currency": "SGD"
+  }
+ },
+ {
+  "id": "x_icici_usd_openai",
+  "tags": [
+   "multi_currency"
+  ],
+  "msg": {
+   "sender": "credit_cards@icicibank.com",
+   "subject": "Transaction alert for your ICICI Bank Credit Card",
+   "date": "2026-12-11T10:00+05:30",
+   "text": "Dear Customer, USD 20.00 spent using ICICI Bank Card XX9001 on 11-Dec-26 at OPENAI. Avl Limit: INR 1,40,000.00."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 2000,
+   "currency": "USD"
+  }
+ },
+ {
+  "id": "x_axis_usd_aws",
+  "tags": [
+   "multi_currency"
+  ],
+  "msg": {
+   "sender": "alerts@axisbank.com",
+   "subject": "Transaction alert on Axis Bank Credit Card no. XX4321",
+   "date": "2026-12-11T11:00+05:30",
+   "text": "Thank you for using your Axis Bank Credit Card no. XX4321 for USD 7.35 at AMAZON WEB SERVICES on 11-12-26 11:00:00. Available limit INR 70,000."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 735,
+   "currency": "USD"
+  }
+ },
+ {
+  "id": "x_sbi_card_sgd",
+  "tags": [
+   "multi_currency"
+  ],
+  "msg": {
+   "sender": "SBI Card <cbssbi.cardalert@sbicard.com>",
+   "subject": "Transaction alert from SBI Card",
+   "date": "2026-12-11T12:00+05:30",
+   "text": "SGD 42.00 spent on your SBI Credit Card ending 5678 at CHANGI AIRPORT on 11/12/26. Avl Limit Rs 85,000.00."
+  },
+  "expect": {
+   "outcome": "spend",
+   "effect": "spend",
+   "direction": "out",
+   "amount": 4200,
+   "currency": "SGD"
+  }
+ },
+ {
+  "id": "x_hdfc_usd_refund",
+  "tags": [
+   "multi_currency",
+   "refund"
+  ],
+  "msg": {
+   "sender": "alerts@hdfcbank.net",
+   "subject": "Refund credited to your credit card",
+   "date": "2026-12-12T10:00+05:30",
+   "text": "USD 15.99 has been credited to your HDFC Bank Credit Card ending 1111 on 12 Dec, 2026 as a refund from NETFLIX.COM."
+  },
+  "expect": {
+   "outcome": "money",
+   "effect": "refund",
+   "direction": "in",
+   "amount": 1599,
+   "currency": "USD"
+  }
+ }
+]

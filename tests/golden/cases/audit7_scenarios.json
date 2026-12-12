@@ -1,0 +1,225 @@
+[
+ {
+  "id": "a7_L1_partial_refund_mail_+_matching_bank_credit_nets_once",
+  "type": "scenario",
+  "tags": [
+   "audit7"
+  ],
+  "steps": [
+   {
+    "email": {
+     "sender": "Amazon.in <auto-confirm@amazon.in>",
+     "subject": "Your Amazon.in order",
+     "text": "Hello Arjun, thank you for your order. Order #405-1111111-1111111. Item. Order Total: Rs 1,200.00. Paid by UPI.",
+     "date": "2026-12-01T10:00+05:30"
+    }
+   },
+   {
+    "email": {
+     "sender": "Amazon.in <auto-confirm@amazon.in>",
+     "subject": "Partial refund processed",
+     "text": "A partial refund of Rs 300.00 for order 405-1111111-1111111 has been processed to your original payment method.",
+     "date": "2026-12-03T10:00+05:30"
+    }
+   },
+   {
+    "email": {
+     "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+     "subject": "Account credited",
+     "date": "2026-12-04T09:00+05:30",
+     "text": "Dear Customer, Rs.300.00 has been credited to your account 2222 by VPA amazonrefunds@apl AMAZON on 04-12-26. UPI ref 433611229001."
+    }
+   },
+   {
+    "rescan": 1
+   },
+   {
+    "reprocess": 1
+   }
+  ],
+  "expect": {
+   "counted_total": 90000,
+   "income_total": 0
+  }
+ },
+ {
+  "id": "a7_L2_future-clause_order_mail_stays_full_spend",
+  "type": "scenario",
+  "tags": [
+   "audit7"
+  ],
+  "steps": [
+   {
+    "email": {
+     "sender": "Zepto <noreply@zeptonow.com>",
+     "subject": "Order placed",
+     "text": "Order placed! Total Rs 820.00 paid via UPI. If any item is unavailable, a refund of the item value will be processed.",
+     "date": "2026-12-02T10:00+05:30"
+    }
+   },
+   {
+    "rescan": 1
+   },
+   {
+    "reprocess": 1
+   }
+  ],
+  "expect": {
+   "spend_total": 82000
+  }
+ },
+ {
+  "id": "a7_L3_flatmate_refund-word_VPA_is_income_not_refund",
+  "type": "scenario",
+  "tags": [
+   "audit7"
+  ],
+  "steps": [
+   {
+    "email": {
+     "sender": "Amazon.in <auto-confirm@amazon.in>",
+     "subject": "Your Amazon.in order",
+     "text": "Hello Arjun, thank you for your order. Order #405-2222222-2222222. Item. Order Total: Rs 750.00. Paid by UPI.",
+     "date": "2026-12-01T10:00+05:30"
+    }
+   },
+   {
+    "email": {
+     "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+     "subject": "Account credited",
+     "date": "2026-12-03T09:00+05:30",
+     "text": "Dear Customer, Rs.750.00 has been credited to your account 2222 by VPA refund.rohan@okhdfcbank ROHAN VERMA on 03-12-26. UPI ref 433611229002."
+    }
+   },
+   {
+    "rescan": 1
+   },
+   {
+    "reprocess": 1
+   }
+  ],
+  "expect": {
+   "counted_total": 75000,
+   "income_total": 75000
+  }
+ },
+ {
+  "id": "a7_L4_Swiggy_refund_mail_+_bank_credit_+_later_unrelated_Swiggy",
+  "type": "scenario",
+  "tags": [
+   "audit7"
+  ],
+  "steps": [
+   {
+    "email": {
+     "sender": "Swiggy <noreply@swiggy.in>",
+     "subject": "Refund processed",
+     "text": "Your refund of Rs 212.00 has been processed.",
+     "date": "2026-12-02T10:00+05:30"
+    }
+   },
+   {
+    "email": {
+     "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+     "subject": "Account credited",
+     "date": "2026-12-03T09:00+05:30",
+     "text": "Dear Customer, Rs.212.00 has been credited to your account 2222 by VPA swiggyrefund@icici SWIGGY on 03-12-26. UPI ref 433611229003."
+    }
+   },
+   {
+    "email": {
+     "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+     "subject": "Account credited",
+     "date": "2026-12-07T09:00+05:30",
+     "text": "Dear Customer, Rs.212.00 has been credited to your account 2222 by VPA swiggyrefund@icici SWIGGY on 07-12-26. UPI ref 433611229004."
+    }
+   },
+   {
+    "rescan": 1
+   },
+   {
+    "reprocess": 1
+   }
+  ],
+  "expect": {
+   "income_total": 42400,
+   "spend_total": 0
+  }
+ },
+ {
+  "id": "a7_L5_bill_generated_+_paid_same_amount_counts_once",
+  "type": "scenario",
+  "tags": [
+   "audit7"
+  ],
+  "steps": [
+   {
+    "email": {
+     "sender": "Airtel <ebill@airtel.com>",
+     "subject": "Your Airtel postpaid bill",
+     "text": "Your Airtel postpaid bill of Rs 699.00 for Nov 2026 is due on 20-Dec-26.",
+     "date": "2026-12-01T10:00+05:30"
+    }
+   },
+   {
+    "email": {
+     "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+     "subject": "Debit alert",
+     "text": "Dear Customer, Rs 699.00 has been debited from account 2222 to VPA airtel@ybl AIRTEL on 06-12-26. UPI ref 433611229005.",
+     "date": "2026-12-06T10:00+05:30"
+    }
+   },
+   {
+    "rescan": 1
+   },
+   {
+    "reprocess": 1
+   }
+  ],
+  "expect": {
+   "spend_total": 69900
+  }
+ },
+ {
+  "id": "a7_L6_CRED_cashback_mail_+_credit,_then_IMPS_from_flatmate",
+  "type": "scenario",
+  "tags": [
+   "audit7"
+  ],
+  "steps": [
+   {
+    "email": {
+     "sender": "CRED <protect@cred.club>",
+     "subject": "cashback credited",
+     "text": "Rs 120 cashback has been credited to your bank account linked to UPI.",
+     "date": "2026-12-04T10:00+05:30"
+    }
+   },
+   {
+    "email": {
+     "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+     "subject": "Account credited",
+     "date": "2026-12-04T09:00+05:30",
+     "text": "Dear Customer, Rs.120.00 has been credited to your account 2222 by VPA cred.cashback@axisb CRED on 04-12-26. UPI ref 433611229006."
+    }
+   },
+   {
+    "email": {
+     "sender": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+     "subject": "IMPS credit",
+     "text": "Dear Customer, Rs 120.00 has been credited to your account 2222 via IMPS from ROHAN VERMA on 05-12-26. IMPS Ref 633911229007.",
+     "date": "2026-12-05T10:00+05:30"
+    }
+   },
+   {
+    "rescan": 1
+   },
+   {
+    "reprocess": 1
+   }
+  ],
+  "expect": {
+   "income_total": 24000
+  }
+ }
+]
